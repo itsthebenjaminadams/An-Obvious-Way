@@ -147,3 +147,15 @@ for (const query of ['what does a diagnostic cover for a Mac', 'what does a diag
   'what does a diagnostic cover' + ' '.repeat(60) + ' for Mac']) {
   assert.equal(search(query)?.length, 0, query);
 }
+
+for (const [queries, url] of [
+  [['Workload calculator', 'workflow estimate', 'Estimate time spent on a task', 'How much time does that task take?'], '/services/#workflow-time'],
+  [['Quote walkthrough', 'Try the quote flow yourself', 'Try the live quote chooser'], '/portfolio/#live-quote-proof'],
+  [['Project handoff', 'What does a project handoff include?', 'See what a project handoff includes'], '/about/#handoff-check']
+]) {
+  for (const query of queries) assert.deepEqual(Array.from(search(query), result => result.url), [url], query);
+}
+for (const query of ['workload calculator for payroll', 'quote walkthrough without email app',
+  'project handoff with guaranteed maintenance', 'project handoff' + ' '.repeat(65) + ' for payroll']) {
+  assert.equal(search(query)?.length, 0, query);
+}

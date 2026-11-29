@@ -30,6 +30,12 @@
   // Only match these whole questions or named tools. An unrelated qualification should not
   // route someone to a generic answer, and terse service searches retain their ranking.
   const guidance = [
+    [new Set(['workload calculator', 'workflow estimate', 'workflow time estimate', 'estimate time spent on a task', 'how much time does that task take']),
+      { url: '/services/#workflow-time', title: 'Estimate time spent on a task', description: 'Calculate current weekly or monthly workload, not projected savings.' }],
+    [new Set(['quote walkthrough', 'live quote walkthrough', 'try the quote flow yourself', 'live quote chooser', 'try the live quote chooser']),
+      { url: '/portfolio/#live-quote-proof', title: 'Try the quote flow yourself', description: 'Start the live walkthrough without opening email or sending anything.' }],
+    [new Set(['project handoff', 'project handoff checklist', 'what a project handoff includes', 'what does a project handoff include', 'see what a project handoff includes']),
+      { url: '/about/#handoff-check', title: 'What a project handoff includes', description: 'See what to check before calling the work finished.' }],
     [new Set(['diagnostic scope', 'diagnostic vs repair', 'diagnostic versus repair', 'what does a diagnostic cover', 'what does the diagnostic cover', 'what is included in a diagnostic', 'what s included in a diagnostic', 'what s included in the 49 diagnostic', 'what does the 49 diagnostic cover', 'is 49 the repair price']),
       { url: '/services/#tech-support', title: 'What a tech support diagnostic covers', description: 'See what the diagnostic includes and why it is not a fixed repair price.' }],
     [new Set(['does requesting a quote book a diagnostic', 'does a quote book a diagnostic', 'does requesting a quote approve a repair', 'does a tech support quote book a diagnostic']),
