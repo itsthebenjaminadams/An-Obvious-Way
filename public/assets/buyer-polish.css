@@ -1,0 +1,47 @@
+.footer-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .18rem .72rem;
+  margin-bottom: .38rem;
+}
+.footer-routes a, .footer-routes span, .footer-top, .home-choice a {
+  display: inline-flex;
+  align-items: center;
+  gap: .34rem;
+  min-height: 44px;
+}
+.footer-routes a, .footer-routes span { color: var(--muted); padding-inline: .2rem; }
+.footer-routes [aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: .24em; }
+.footer-routes a:hover { color: var(--text); }
+.home-choice { margin-block: .45rem 0; }
+.deliverable-note {
+  padding: .58rem .72rem;
+  border-inline-start: 2px solid var(--accent);
+  background: color-mix(in srgb,var(--accent) 6%,transparent);
+}
+.buyer-choices {
+  margin-block: .8rem;
+  padding: .18rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+.buyer-choices summary { padding-block: .66rem; cursor: pointer; color: var(--accent); }
+.buyer-choices dt { font-weight: 700; }
+.buyer-choices dd { margin: .12rem 0 .58rem; }
+.buyer-tool-actions { margin-block: .6rem; align-items: center; }
+.buyer-tool-actions .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+[data-workload-example] { margin-bottom: .65rem; }
+.buyer-draft { display:grid; gap:.6rem; max-width:48rem; }
+.buyer-draft textarea { width:100%; resize:vertical; min-height:4.2rem; white-space:pre-wrap; }
+.buyer-draft select { max-width:100%; min-height:44px; }
+.buyer-draft [data-draft-import], .buyer-draft [data-draft-preview] { padding:.65rem; border:1px solid var(--line); border-radius:.35rem; }
+.buyer-draft [data-draft-remove] { margin-top:.3rem; }
+.buyer-draft :is(button,select,textarea):focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.proof-return { display:inline-flex; align-items:center; min-height:44px; margin-inline-start:.2rem; }
+.handoff-checklist { min-width:0; padding:.65rem .8rem; margin-block:.8rem; border:1px solid var(--line); border-radius:.35rem; }
+.handoff-checklist legend { padding-inline:.3rem; color:var(--accent); font-weight:700; }
+.handoff-checklist ul { margin:.1rem 0 .6rem; padding-inline-start:1.2rem; }
+.handoff-checklist label { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; cursor:pointer; }
+.handoff-checklist input { margin:0; flex:none; accent-color:var(--accent); }
+.handoff-checklist input:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
+.handoff-checklist [role="status"]:not([hidden]) { margin-block:.4rem 0; }

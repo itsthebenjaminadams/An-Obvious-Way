@@ -26,7 +26,7 @@ const document = {querySelector: () => opener, createElement: tag => new Element
 const code = fs.readFileSync(path.join(__dirname, '../public/assets/quick-find.js'), 'utf8');
 vm.runInNewContext(code, {document});
 const [dialog] = document.body.children;
-const [header, , input, , status, hits, empty, recovery] = dialog.children;
+const [header, , input, clear, , examples, status, hits, empty, recovery] = dialog.children;
 const open = () => opener.events.click();
 const type = value => { input.value = value; input.events.input(); };
 const click = (target, options = {}) => recovery.events.click({button: 0, target, ...options});
@@ -108,3 +108,23 @@ for (const [query, target, heading] of [
   assert(page.includes('id="' + id + '" tabindex="-1"'));
   assert(page.includes(heading));
 }
+
+open();
+assert.equal(examples.hidden, false);
+assert.equal(clear.hidden,true);
+const sample = examples.children[2];
+sample.events.click();
+assert.equal(active,input);
+assert.equal(input.value,'Fix my website on mobile');
+assert.equal(hits.children[0].children[0].href,'/services/#web-development');
+assert(examples.hidden && !clear.hidden);
+clear.events.click();
+assert.equal(active,input);
+assert.equal(input.value,'');
+assert(!examples.hidden && clear.hidden);
+type('website quote');
+let escaped = false;
+dialog.events.keydown({key:'Escape', isComposing:true});
+assert(dialog.open);
+dialog.events.keydown({key:'Escape', preventDefault() { escaped = true; }});
+assert(escaped && !dialog.open && active === opener);

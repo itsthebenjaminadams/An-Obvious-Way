@@ -23,8 +23,8 @@ test('the clearly labeled missing-page walkthrough offers a route back to quotes
   const end = portfolio.indexOf('id="example-projects"');
   assert.ok(start > 0 && end > start);
   const proof = portfolio.slice(start, end);
-  assert.match(proof, /same recovery screen a visitor sees/);
-  assert.match(proof, /href="\/404\.html">Try the missing-page recovery example/);
+  assert.match(proof, /opens a real missing address/);
+  assert.match(proof, /href="\/portfolio\/old-quote-demo\/">Try the missing-page recovery example/);
   assert.doesNotMatch(proof, /mailto:/);
   const recovery = readFileSync(join(__dirname, '../public/404.html'), 'utf8');
   assert.match(recovery, /href="\/contact\/#quote-choices">Request a quote/);
@@ -32,7 +32,7 @@ test('the clearly labeled missing-page walkthrough offers a route back to quotes
 
 test('case-study shortcuts sit outside the closable panel and reach focusable proof before the demos', () => {
   const portfolio = page('portfolio');
-  const start = portfolio.indexOf('<nav class="service-chooser" aria-label="Explore the live case study">');
+  const start = portfolio.indexOf('<nav class="service-chooser" id="proof-chooser" tabindex="-1" aria-label="Explore the live case study">');
   const finish = portfolio.indexOf('</nav>', start);
   const panel = portfolio.indexOf('data-window-panel="Featured project"');
   const examples = portfolio.indexOf('id="example-projects"');

@@ -222,7 +222,23 @@
     li.append(link);
     recovery.append(li);
   }
-  dialog.append(header, label, input, hint, status, list, empty, recovery);
+  const clear = make('button', 'quick-find-utility', 'Clear search');
+  clear.type = 'button';
+  const examples = make('div', 'quick-find-examples');
+  examples.setAttribute('role', 'group');
+  examples.setAttribute('aria-label', 'Try an example search');
+  examples.append(make('span', 'small', 'Try an example:'));
+  for (const text of ['Wi-Fi keeps dropping', 'Fix my website on mobile', 'Workload calculator']) {
+    const chip = make('button', 'quick-find-utility', text);
+    chip.type = 'button';
+    chip.addEventListener('click', () => {
+      input.value = text;
+      render();
+      input.focus({ preventScroll: true });
+    });
+    examples.append(chip);
+  }
+  dialog.append(header, label, input, clear, hint, examples, status, list, empty, recovery);
   document.body.append(dialog);
   opener.hidden = false;
 
@@ -230,6 +246,8 @@
 
   function render() {
     const query = input.value.trim();
+    clear.hidden = !input.value;
+    examples.hidden = !!query;
     const matches = search(query);
     const results = !query || matches === null ? featured : matches;
     singleResult = null;
@@ -261,7 +279,18 @@
     input.focus();
   });
   close.addEventListener('click', () => dialog.close());
+  clear.addEventListener('click', () => {
+    input.value = '';
+    render();
+    input.focus({ preventScroll: true });
+  });
   input.addEventListener('input', render);
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+    // Normalize engines that use the first Escape to silently clear a populated search input.
+    event.preventDefault();
+    dialog.close();
+  });
   input.addEventListener('keydown', event => {
     if (!dialog.open || !singleResult || event.key !== 'Enter' ||
         event.defaultPrevented || event.repeat || event.isComposing || event.keyCode === 229 ||

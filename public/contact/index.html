@@ -16,17 +16,19 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://anobviousway.com/assets/aow-social.jpg">
   <meta name="twitter:image:alt" content="An Obvious Way terminal mark on a radar grid. Tech support, websites and automation.">
-<link rel="stylesheet" href="/assets/page-interactions.css">  <link rel="stylesheet" href="/assets/quick-find.css?v=2">
-  <script src="/assets/quick-find.js?v=17" defer></script>
+<link rel="stylesheet" href="/assets/page-interactions.css">  <link rel="stylesheet" href="/assets/quick-find.css?v=3">
+  <script src="/assets/quick-find.js?v=18" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/contact-copy-feedback.css?v=5">
   <script src="/assets/contact-affordances.js?v=8" defer></script>
   <link rel="stylesheet" href="/assets/window-panels.css?v=1">
+  <script src="/assets/private-quote-draft.js?v=1" defer></script>
   <script src="/assets/window-panels.js?v=4" defer></script>
+  <link rel="stylesheet" href="/assets/buyer-polish.css?v=1">
 </head><body data-page="contact"><a class="skip-link" href="#main-content">Skip to content</a><header class="top"><div class="wrap nav"><div class="quick-find-brand"><a href="/" class="brand" aria-label="AOW Home">AOW<span>_</span></a><button class="quick-find-toggle" data-quick-find type="button" aria-haspopup="dialog" aria-controls="quick-find" hidden><svg focusable="false" aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.15"/><path d="m10 10 4 4"/></svg><span>Find</span></button></div><nav class="links" aria-label="Main navigation"><a href="/" >Home</a><a href="/services/" >Services</a><a href="/portfolio/" >Portfolio</a><a href="/about/" >About</a><a href="/contact/" aria-current="page">Contact</a></nav><div class="settings" role="group" aria-label="Appearance" hidden><button type="button" class="theme-btn" data-theme="green" aria-label="Green theme" title="Green theme"><span aria-hidden="true">G</span></button><button type="button" class="theme-btn" data-theme="amber" aria-label="Amber theme" title="Amber theme"><span aria-hidden="true">A</span></button><button type="button" class="theme-btn" data-theme="cyan" aria-label="Cyan theme" title="Cyan theme"><span aria-hidden="true">C</span></button><button type="button" class="theme-btn" data-theme="purple" aria-label="Purple theme" title="Purple theme"><span aria-hidden="true">P</span></button><button type="button" class="motion-switch" data-motion-switch aria-label="FX: Reduce site motion" aria-pressed="false" title="Reduce site motion"><span data-motion-state aria-hidden="true">FX ON</span><span id="motion-reason" data-motion-reason hidden><span aria-hidden="true">Device</span><span class="sr-only">Reduced by your device setting</span></span></button></div></div></header><main class="wrap" id="main-content" tabindex="-1">
   <header class="page-intro">
     <p class="eyebrow">AOW / Contact</p>
-    <h1 class="page-title">Request a <span class="accent">quote.</span></h1>
+    <h1 id="page-title" tabindex="-1" class="page-title">Request a <span class="accent">quote.</span></h1>
     <p class="lead">Send a short email about what you need. If it’s a fit, we’ll explain the suggested work and cost before you decide.</p>
     <div class="contact-address" id="contact-email" tabindex="-1" data-contact-address>
       <a class="text-link" data-address-link href="mailto:contact@anobviousway.com">contact@anobviousway.com</a>
@@ -55,7 +57,7 @@
         <a href="#webmail-automation">Workflow automation</a>
       </nav>
     </details>
-    <div class="actions quote-guide-links"><a class="text-link" href="#preflight-title">What to include</a><a class="text-link" href="#after-email">What happens after I email?</a><a class="text-link" data-quote-walkthrough-return hidden href="/portfolio/#live-quote-proof">Back to the portfolio walkthrough</a></div>
+    <div class="actions quote-guide-links"><a class="text-link" href="#preflight-title">What to include</a><a class="text-link" href="#quote-compose-title" data-draft-entry hidden>Build a draft here</a><a class="text-link" href="#after-email">What happens after I email?</a><a class="text-link" data-quote-walkthrough-return hidden href="/portfolio/#live-quote-proof">Back to the portfolio walkthrough</a></div>
     <article class="quote-topic card" id="quote-general" tabindex="-1">
   <h3>Describe your project</h3><p>Not sure which service fits? A few sentences are enough. Leave out passwords and payment details.</p>
   <a class="btn primary" href="mailto:contact@anobviousway.com?subject=AOW%20quote%20request&amp;body=Hi%20AOW%2C%0D%0A%0D%0AWhat%20I%20want%20to%20accomplish%3A%0D%0AWhere%20I%20need%20help%20and%20what%20a%20good%20result%20looks%20like%3A%0D%0ADeadline%2C%20if%20any%3A%0D%0A%0D%0AThanks%21">Open general quote draft</a>
@@ -143,6 +145,7 @@ Thanks!</textarea>
 </article>
 <article class="quote-topic card" id="quote-automation" tabindex="-1">
   <h3>Workflow automation</h3><p>Describe the steps, the tools you use, and the result you need. Use sample data if an example helps. Don’t attach files or include private records in your first email.</p>
+  <p class="static-note" data-draft-import-entry hidden><a class="text-link" href="#quote-compose-title">Use your workload summary in a draft <span aria-hidden="true">↓</span></a></p>
   <a class="btn primary" href="mailto:contact@anobviousway.com?subject=AOW%20quote%20request%3A%20Workflow%20automation&amp;body=Hi%20AOW%2C%0D%0A%0D%0ATools%20or%20file%20types%3A%0D%0ASteps%20I%20repeat%20and%20how%20often%20%28describe%20only%3B%20no%20attachments%20or%20private%20records%29%3A%0D%0ADesired%20output%20or%20result%3A%0D%0A%0D%0AThanks%21">Open automation quote draft</a>
   <details class="quote-template" data-quote-template>
     <summary id="webmail-automation-label">Use webmail for automation</summary>
@@ -169,6 +172,25 @@ Thanks!</textarea>
   <div class="actions quote-guide-links"><a class="text-link" href="/services/#workflow-automation">Automation scope and starting price</a><a class="text-link quote-return" href="#quote-choices">Choose another template</a><a class="text-link" data-quote-walkthrough-return hidden href="/portfolio/#live-quote-proof">Back to the portfolio walkthrough</a></div>
 </article></div>
   </section>
+  <section class="section" aria-labelledby="quote-compose-title" data-private-quote hidden>
+    <h2 id="quote-compose-title" tabindex="-1">Build a short quote draft</h2>
+    <p>Optional. Put your project into words here, then copy the draft or save a text file. This page doesn’t submit the draft or keep a copy. Leave out passwords, payment details and confidential records.</p>
+    <form class="buyer-draft" autocomplete="off">
+      <div class="field"><label for="draft-topic">Type of help</label><select id="draft-topic" data-draft-topic><option value="general">Not sure yet</option><option value="support">Tech support</option><option value="web">Web development</option><option value="automation">Workflow automation</option></select></div>
+      <div class="field"><label for="draft-need">What needs to change?</label><textarea id="draft-need" data-draft-need rows="3" maxlength="600" required></textarea></div>
+      <div class="field"><label for="draft-result">What would a good result look like? (optional)</label><textarea id="draft-result" data-draft-result rows="3" maxlength="500"></textarea></div>
+      <div class="field" data-draft-import hidden>
+        <label for="draft-workload">Workload summary from this tab</label><textarea id="draft-workload" data-draft-workload rows="3" readonly></textarea>
+        <button class="btn secondary" type="button" data-draft-remove>Remove workload summary</button>
+      </div>
+      <div class="actions buyer-tool-actions"><button class="btn primary" type="submit">Build draft</button><button class="btn secondary" type="reset">Clear draft</button></div>
+      <div class="field" data-draft-preview hidden>
+        <label for="draft-preview">Draft preview</label><textarea id="draft-preview" data-draft-text rows="10" readonly></textarea>
+        <div class="actions buyer-tool-actions"><button class="btn secondary" type="button" data-draft-copy>Copy draft</button><button class="btn secondary" type="button" data-draft-save>Save text file</button></div>
+      </div>
+      <p class="small" data-draft-status role="status" aria-atomic="true"></p>
+    </form>
+  </section>
   <section class="section" aria-labelledby="preflight-title">
     <div class="window" data-window-panel="What to expect"><div class="window-head"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>aow / what to expect</div>
     <div class="window-body">
@@ -179,4 +201,4 @@ Thanks!</textarea>
       <div class="actions quote-guide-links"><a class="text-link quote-return" href="#quote-choices">Back to quote choices</a><a class="text-link" data-quote-walkthrough-return hidden href="/portfolio/#live-quote-proof">Back to the portfolio walkthrough</a></div>
     </div></div>
   </section>
-</main><footer class="footer"><div class="wrap foot"><span>© 2026 AOW · An Obvious Way</span><span>TECHNOLOGY, WITHOUT THE UNNECESSARY COMPLEXITY.</span></div></footer></body></html>
+</main><footer class="footer"><div class="wrap"><nav class="footer-routes" aria-label="Footer navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/portfolio/">Portfolio</a><a href="/about/">About</a><span aria-current="page">Contact</span></nav><div class="foot"><span>© 2026 AOW · An Obvious Way</span><a class="text-link footer-top" href="#page-title">Back to page title <span aria-hidden="true">↑</span></a></div></div></footer></body></html>
