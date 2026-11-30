@@ -17,9 +17,11 @@
 
 /* Quote input keeps pasted text intact and visibly explains the draft limit. */
 .buyer-draft .draft-length{margin:.3rem 0 0;overflow-wrap:anywhere}
+.buyer-draft :is([data-draft-need],[data-draft-result]):not(:focus):not([aria-invalid=true]){border-color:#607489}
 .buyer-draft textarea[aria-invalid=true]{border-color:#efc485}
 .buyer-draft textarea[aria-invalid=true]+.draft-length{color:#efc485;font-weight:650}
 @media(forced-colors:active){
+ .buyer-draft :is([data-draft-need],[data-draft-result]):not(:focus):not([aria-invalid=true]),
  .buyer-draft textarea[aria-invalid=true]{border-color:CanvasText}
  .buyer-draft textarea[aria-invalid=true]+.draft-length{color:CanvasText}
 }

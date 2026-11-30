@@ -14,11 +14,21 @@
 
   // Keep a complete paste visible. The limits apply when building the draft.
   const limits = [[need, needLength, 600], [result, resultLength, 500]];
+  const segmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+
+  function characterCount(value) {
+    // Plain ASCII takes the fast path. Textarea line breaks are normalized to LF.
+    if (!/[^\x00-\x7f]/.test(value)) return value.length;
+    let count = 0;
+    for (const _ of segmenter ? segmenter.segment(value) : value) count++;
+    return count;
+  }
+
   function syncLengths() {
     let firstOverLimit = null;
     for (const [field, message, max] of limits) {
-      let count = 0;
-      for (const character of field.value) count++; // Count astral characters once.
+      const count = characterCount(field.value);
       const extra = count - max;
       if (extra > 0) {
         field.setAttribute('aria-invalid', 'true');
