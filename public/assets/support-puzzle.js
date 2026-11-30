@@ -8,10 +8,11 @@
   const select = get('case');
   const reset = get('reset');
   const progress = get('progress');
+  const evidenceStatus = get('evidence-status');
   const answers = get('answer');
   const check = get('check');
   const status = get('status');
-  if (![controls, select, reset, progress, answers, check, status].every(Boolean)) return;
+  if (![controls, select, reset, progress, evidenceStatus, answers, check, status].every(Boolean)) return;
   const clues = [...panel.querySelectorAll('[data-support-reveal]')];
   const directions = [...panel.querySelectorAll('input[name="support-direction"]')];
   const observations = new Map([...panel.querySelectorAll('[data-support-observation]')]
@@ -61,18 +62,21 @@
     }]
   ]);
 
-  const shown = new Set();
+  const reviewed = new Set();
+  let checkedDirection = null;
   let active = cases.get('a');
 
   function clear() {
     active = cases.get(select.value) || cases.get('a');
-    shown.clear();
-    progress.textContent = '0 of 3 observations';
+    reviewed.clear();
+    checkedDirection = null;
+    progress.textContent = '0 of 3 reviewed';
+    evidenceStatus.textContent = '';
     answers.hidden = true;
     directions.forEach(input => { input.checked = false; });
     clues.forEach(button => {
       button.setAttribute('aria-expanded', 'false');
-      button.removeAttribute('aria-disabled');
+      button.querySelector('small').textContent = 'Reveal';
     });
     observations.forEach(observation => {
       observation.hidden = true;
@@ -85,31 +89,45 @@
   clues.forEach(button => {
     button.addEventListener('click', () => {
       const key = button.dataset.supportReveal;
-      if (shown.has(key)) return;
-      shown.add(key);
       const observation = observations.get(key);
-      observation.textContent = active.results[key];
-      observation.hidden = false;
-      button.setAttribute('aria-expanded', 'true');
-      button.setAttribute('aria-disabled', 'true');
-      progress.textContent = shown.size + ' of 3 observations';
-      answers.hidden = shown.size !== 3;
-      status.textContent = observation.textContent + (shown.size === 3 ? ' Choose an investigation below.' : '');
+      const opening = observation.hidden;
+      const firstReview = opening && !reviewed.has(key);
+      if (firstReview) {
+        reviewed.add(key);
+        observation.textContent = active.results[key];
+        progress.textContent = reviewed.size + ' of 3 reviewed';
+        answers.hidden = reviewed.size !== 3;
+      }
+      observation.hidden = !opening;
+      button.setAttribute('aria-expanded', String(opening));
+      button.querySelector('small').textContent = opening ? 'Hide' : 'Review';
+      evidenceStatus.textContent = opening ? observation.textContent +
+        (firstReview && reviewed.size === 3 ? ' Choose an investigation below.' : '') : '';
     });
   });
 
   check.addEventListener('click', () => {
-    if (shown.size !== 3) return;
+    if (reviewed.size !== 3) return;
     const direction = directions.find(input => input.checked)?.value;
     if (!direction) {
       status.textContent = 'Choose an investigation first.';
-      delete status.dataset.state;
+      status.dataset.state = 'prompt';
       return;
     }
+    checkedDirection = direction;
     const correct = direction === active.answer;
     status.dataset.state = correct ? 'supported' : 'retry';
     status.textContent = correct ? 'Best-supported direction. ' + active.supported
       : 'Try another direction. ' + (active.lower[direction] || 'Review the evidence before answering.');
+  });
+
+  directions.forEach(input => {
+    input.addEventListener('change', () => {
+      if (checkedDirection === null && status.dataset.state !== 'prompt') return;
+      checkedDirection = null;
+      delete status.dataset.state;
+      status.textContent = 'Selection not checked. Choose “Check my guess” for feedback.';
+    });
   });
 
   select.value = 'a';
