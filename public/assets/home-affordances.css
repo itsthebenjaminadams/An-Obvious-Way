@@ -67,3 +67,22 @@
     color: var(--text);
   }
 }
+
+.hero-proof-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  min-height: 44px;
+  max-width: 100%;
+  margin-top: .48rem;
+  font-size: .88rem;
+  text-wrap: pretty;
+}
+.hero-proof-kicker {
+  flex: none;
+  padding: .08rem .35rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: .25rem;
+  font: 700 .6rem/1.5 var(--aow-mono, monospace);
+  letter-spacing: .08em;
+}

@@ -30,6 +30,22 @@
   // Only match these whole questions or named tools. An unrelated qualification should not
   // route someone to a generic answer, and terse service searches retain their ranking.
   const guidance = [
+    [new Set([
+      'customers can t find my quote button', 'customers cannot find my quote button',
+      'customers can t request a quote on my website', 'customers cannot request a quote on my website',
+      'make my quote button easier to find', 'my website is hard to use on a phone',
+      'my website is hard to use on mobile', 'fix my website on mobile', 'fix my mobile website',
+      'customers call instead of using my website', 'existing website improvements'
+    ]), { url: '/services/#web-development', title: 'Improve a website you already have',
+      description: 'Start with the page where customers get stuck. See scope, starting price and how to ask for a quote.' }],
+    [new Set([
+      'quote button below the fold', 'quote button on laptop', 'quote button layout',
+      'see the layout change', 'see a website layout before and after'
+    ]), { url: '/portfolio/#short-laptop-proof', title: 'See the quote button layout before and after',
+      description: 'See how AOW made the whole quote button visible on a short laptop screen.' }],
+    [new Set(['broken link recovery', 'missing page recovery', 'try missing page recovery']),
+      { url: '/portfolio/#recovery-proof', title: 'Try missing-page recovery',
+        description: 'See how a visitor can get back to Services or the quote chooser after an outdated link.' }],
     [new Set(['workload calculator', 'workflow estimate', 'workflow time estimate', 'estimate time spent on a task', 'how much time does that task take']),
       { url: '/services/#workflow-time', title: 'Estimate time spent on a task', description: 'Calculate current weekly or monthly workload, not projected savings.' }],
     [new Set(['quote walkthrough', 'live quote walkthrough', 'try the quote flow yourself', 'live quote chooser', 'try the live quote chooser']),
@@ -206,7 +222,23 @@
     li.append(link);
     recovery.append(li);
   }
-  dialog.append(header, label, input, hint, status, list, empty, recovery);
+  const clear = make('button', 'quick-find-utility', 'Clear search');
+  clear.type = 'button';
+  const examples = make('div', 'quick-find-examples');
+  examples.setAttribute('role', 'group');
+  examples.setAttribute('aria-label', 'Try an example search');
+  examples.append(make('span', 'small', 'Try an example:'));
+  for (const text of ['Wi-Fi keeps dropping', 'Fix my website on mobile', 'Workload calculator']) {
+    const chip = make('button', 'quick-find-utility', text);
+    chip.type = 'button';
+    chip.addEventListener('click', () => {
+      input.value = text;
+      render();
+      input.focus({ preventScroll: true });
+    });
+    examples.append(chip);
+  }
+  dialog.append(header, label, input, clear, hint, examples, status, list, empty, recovery);
   document.body.append(dialog);
   opener.hidden = false;
 
@@ -214,6 +246,8 @@
 
   function render() {
     const query = input.value.trim();
+    clear.hidden = !input.value;
+    examples.hidden = !!query;
     const matches = search(query);
     const results = !query || matches === null ? featured : matches;
     singleResult = null;
@@ -245,7 +279,18 @@
     input.focus();
   });
   close.addEventListener('click', () => dialog.close());
+  clear.addEventListener('click', () => {
+    input.value = '';
+    render();
+    input.focus({ preventScroll: true });
+  });
   input.addEventListener('input', render);
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+    // Normalize engines that use the first Escape to silently clear a populated search input.
+    event.preventDefault();
+    dialog.close();
+  });
   input.addEventListener('keydown', event => {
     if (!dialog.open || !singleResult || event.key !== 'Enter' ||
         event.defaultPrevented || event.repeat || event.isComposing || event.keyCode === 229 ||

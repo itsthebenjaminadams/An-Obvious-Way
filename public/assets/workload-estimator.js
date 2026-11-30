@@ -11,6 +11,8 @@
   const manual = form?.querySelector('[data-workload-manual]');
   const summary = form?.querySelector('[data-workload-summary]');
   const status = form?.querySelector('[data-workload-copy-status]');
+  const example = form?.querySelector('[data-workload-example]');
+  const forward = form?.querySelector('[data-workload-continue]');
   if (!minutes || !runs || !period || !result) return;
   const canShare = handoff && copy && manual && summary && status;
   let copyOperation = 0;
@@ -33,8 +35,7 @@
     return parts.join(' ');
   }
 
-  form.addEventListener('submit', event => {
-    event.preventDefault();
+  function calculate() {
     resetSummary();
     if (!form.checkValidity()) { result.textContent = ''; return; }
     const monthly = period.value === 'month';
@@ -53,10 +54,34 @@
       summary.value = `Current workload for one person: ${duration(minutes.valueAsNumber)} per run, ${count.toLocaleString('en-US')} ${count === 1 ? 'run' : 'runs'} per ${unit} (${duration(total)} per ${unit}). Estimate of time spent today, not savings.`;
       handoff.hidden = false;
     }
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    calculate();
   });
-  form.addEventListener('input', () => {
+  const clear = () => {
     result.textContent = '';
     resetSummary();
+  };
+  form.addEventListener('input', clear);
+  form.addEventListener('reset', clear);
+  example?.addEventListener('click', () => {
+    minutes.value = '90';
+    runs.value = '1';
+    period.value = 'month';
+    calculate();
+  });
+  forward?.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!summary?.value || handoff.hidden) return;
+    try { sessionStorage.setItem('aow-workload-handoff', summary.value); }
+    catch {
+      event.preventDefault();
+      manual.hidden = false;
+      summary.focus();
+      summary.select();
+      status.textContent = 'This tab cannot carry the estimate. Copy the selected summary, then use the workflow quote link below.';
+    }
   });
   if (canShare) copy.addEventListener('click', async () => {
     if (handoff.hidden || !summary.value) return;

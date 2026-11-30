@@ -26,7 +26,7 @@ const document = {querySelector: () => opener, createElement: tag => new Element
 const code = fs.readFileSync(path.join(__dirname, '../public/assets/quick-find.js'), 'utf8');
 vm.runInNewContext(code, {document});
 const [dialog] = document.body.children;
-const [header, , input, , status, hits, empty, recovery] = dialog.children;
+const [header, , input, clear, , examples, status, hits, empty, recovery] = dialog.children;
 const open = () => opener.events.click();
 const type = value => { input.value = value; input.events.input(); };
 const click = (target, options = {}) => recovery.events.click({button: 0, target, ...options});
@@ -88,3 +88,43 @@ assert.equal(enter(), false);
 open(); type('website webmail'); type('pricing');
 assert.equal(enter(), false); // A changed query cannot activate a stale link.
 dialog.close();
+
+// A prospect can enter a problem in their own words or ask for concrete proof.
+// Exercise the actual input and Enter handlers, not just the search index.
+for (const [query, target, heading] of [
+  ["Customers can't find my quote button", '/services/#web-development', 'Web development'],
+  ['Fix my website on mobile', '/services/#web-development', 'Web development'],
+  ['See the layout change', '/portfolio/#short-laptop-proof', 'The quote button fits on a shorter laptop screen'],
+  ['Try missing-page recovery', '/portfolio/#recovery-proof', 'An outdated link doesn’t have to end the visit']
+]) {
+  open();
+  type(query);
+  assert.equal(hits.children.length, 1);
+  assert.equal(enter(), true);
+  assert(!dialog.open);
+  assert.equal(followed, target);
+  const [route, id] = target.slice(1).split('#');
+  const page = fs.readFileSync(path.join(__dirname, '../public', route, 'index.html'), 'utf8');
+  assert(page.includes('id="' + id + '" tabindex="-1"'));
+  assert(page.includes(heading));
+}
+
+open();
+assert.equal(examples.hidden, false);
+assert.equal(clear.hidden,true);
+const sample = examples.children[2];
+sample.events.click();
+assert.equal(active,input);
+assert.equal(input.value,'Fix my website on mobile');
+assert.equal(hits.children[0].children[0].href,'/services/#web-development');
+assert(examples.hidden && !clear.hidden);
+clear.events.click();
+assert.equal(active,input);
+assert.equal(input.value,'');
+assert(!examples.hidden && clear.hidden);
+type('website quote');
+let escaped = false;
+dialog.events.keydown({key:'Escape', isComposing:true});
+assert(dialog.open);
+dialog.events.keydown({key:'Escape', preventDefault() { escaped = true; }});
+assert(escaped && !dialog.open && active === opener);

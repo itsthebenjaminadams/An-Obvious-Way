@@ -16,22 +16,23 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://anobviousway.com/assets/aow-social.jpg">
   <meta name="twitter:image:alt" content="An Obvious Way terminal mark on a radar grid. Tech support, websites and automation.">
-  <link rel="stylesheet" href="/assets/quick-find.css?v=2">
-  <script src="/assets/quick-find.js?v=16" defer></script>
+  <link rel="stylesheet" href="/assets/quick-find.css?v=3">
+  <script src="/assets/quick-find.js?v=18" defer></script>
   <link rel="stylesheet" href="/assets/support-puzzle.css?v=1">
   <script src="/assets/support-puzzle.js?v=1" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=4">
-  <script src="/assets/portfolio-storefront.js?v=2" defer></script>
+  <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=5">
+  <script src="/assets/portfolio-storefront.js?v=3" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/window-panels.css?v=1">
   <script src="/assets/window-panels.js?v=4" defer></script>
   <link rel="stylesheet" href="/assets/section-share.css?v=1">
   <script src="/assets/section-share.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/buyer-polish.css?v=1">
 </head><body data-page="portfolio"><a class="skip-link" href="#main-content">Skip to content</a><header class="top"><div class="wrap nav"><div class="quick-find-brand"><a href="/" class="brand" aria-label="AOW Home">AOW<span>_</span></a><button class="quick-find-toggle" data-quick-find type="button" aria-haspopup="dialog" aria-controls="quick-find" hidden><svg focusable="false" aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.15"/><path d="m10 10 4 4"/></svg><span>Find</span></button></div><nav class="links" aria-label="Main navigation"><a href="/" >Home</a><a href="/services/" >Services</a><a href="/portfolio/" aria-current="page">Portfolio</a><a href="/about/" >About</a><a href="/contact/" >Contact</a></nav><div class="settings" role="group" aria-label="Appearance" hidden><button type="button" class="theme-btn" data-theme="green" aria-label="Green theme" title="Green theme"><span aria-hidden="true">G</span></button><button type="button" class="theme-btn" data-theme="amber" aria-label="Amber theme" title="Amber theme"><span aria-hidden="true">A</span></button><button type="button" class="theme-btn" data-theme="cyan" aria-label="Cyan theme" title="Cyan theme"><span aria-hidden="true">C</span></button><button type="button" class="theme-btn" data-theme="purple" aria-label="Purple theme" title="Purple theme"><span aria-hidden="true">P</span></button><button type="button" class="motion-switch" data-motion-switch aria-label="FX: Reduce site motion" aria-pressed="false" title="Reduce site motion"><span data-motion-state aria-hidden="true">FX ON</span><span id="motion-reason" data-motion-reason hidden><span aria-hidden="true">Device</span><span class="sr-only">Reduced by your device setting</span></span></button></div></div></header><main class="wrap" id="main-content" tabindex="-1">
   <div class="eyebrow">/ portfolio</div>
-  <h1 class="page-title">See what AOW <span class="accent">can build.</span></h1>
+  <h1 id="page-title" tabindex="-1" class="page-title">See what AOW <span class="accent">can build.</span></h1>
   <p class="lead">We made it easier for customers to ask for a quote on this site. Here’s what changed and what a similar update could do for your business.</p>
-  <nav class="service-chooser" aria-label="Explore the live case study">
+  <nav class="service-chooser" id="proof-chooser" tabindex="-1" aria-label="Explore the live case study">
     <a href="#live-quote-proof">Try the quote flow</a>
     <a href="#short-laptop-proof">See the layout change</a>
     <a href="#recovery-proof">Try missing-page recovery</a>
@@ -60,22 +61,28 @@
               <input id="share-live-quote-proof-url" type="url" readonly data-section-share-url>
             </div>
           </div>
+          <a class="text-link proof-return" href="#proof-chooser">Back to case study choices <span aria-hidden="true">↑</span></a>
         </div>
         <section class="portfolio-layout-proof" aria-labelledby="short-laptop-proof">
           <h3 id="short-laptop-proof" tabindex="-1">The quote button fits on a shorter laptop screen</h3>
           <p>Once the quote flow worked, the next fix was making it easier to find. At the same browser size (1265 × 537), the entire quote button went from below the first screen to visible without scrolling.</p>
-          <figure class="portfolio-layout-figure">
+          <figure class="portfolio-layout-figure" data-fold-proof>
             <figcaption>Before and after layout diagrams, not screenshots.</figcaption>
-            <dl>
-              <div>
-                <dt>Before</dt>
+            <div class="fold-proof-switch" role="group" aria-label="Compare the two layouts" hidden>
+              <button type="button" data-fold-select="before" aria-pressed="false" aria-controls="fold-proof-stages">Before</button>
+              <button type="button" data-fold-select="after" aria-pressed="true" aria-controls="fold-proof-stages">After</button>
+              <span class="small fold-proof-status" role="status" aria-atomic="true"></span>
+            </div>
+            <dl id="fold-proof-stages">
+              <div data-fold-stage="before">
+                <dt>Before · Button starts at 674 px</dt>
                 <dd>
                   <div class="portfolio-fold portfolio-fold-before" aria-hidden="true"><span class="portfolio-fold-copy"></span><span class="portfolio-fold-edge">Bottom of window</span><span class="portfolio-fold-marker">Quote button</span></div>
                   <span>Scroll to reach the button.</span>
                 </dd>
               </div>
-              <div>
-                <dt>After</dt>
+              <div data-fold-stage="after">
+                <dt>After · Button starts at 343 px</dt>
                 <dd>
                   <div class="portfolio-fold portfolio-fold-after" aria-hidden="true"><span class="portfolio-fold-copy"></span><span class="portfolio-fold-edge">Bottom of window</span><span class="portfolio-fold-marker">Quote button</span></div>
                   <span>Whole button visible at first load.</span>
@@ -84,13 +91,18 @@
             </dl>
           </figure>
           <p>You don’t need a full rebuild to fix a hard-to-find quote button. If you already have a site, start with the page where customers get stuck and the action you want them to take.</p>
-          <a class="text-link portfolio-live-link" href="/">See the live homepage <span aria-hidden="true">↗</span></a>
+          <div class="actions fold-proof-actions">
+            <a class="btn primary" href="/contact/#quote-web">Discuss a fix for your site</a>
+            <a class="text-link portfolio-live-link" href="/">See the live homepage <span aria-hidden="true">↗</span></a>
+            <a class="text-link proof-return" href="#proof-chooser">Back to case study choices <span aria-hidden="true">↑</span></a>
+          </div>
         </section>
         <section class="portfolio-layout-proof" aria-labelledby="recovery-proof">
           <h3 id="recovery-proof" tabindex="-1">An outdated link doesn’t have to end the visit</h3>
           <p>An old bookmark or a mistyped address can lead to a missing page. On this site, the recovery page gives visitors real choices: search for what they came for, browse Services, or go straight to the quote chooser.</p>
-          <p class="small">This preview opens the same recovery screen a visitor sees when a link is missing. Choose “Request a quote” there to see how a visitor gets back on track without sending anything.</p>
-          <a class="text-link portfolio-live-link" href="/404.html">Try the missing-page recovery example <span aria-hidden="true">↗</span></a>
+          <p class="small">The demo opens a real missing address on this site. Try getting back to Services or starting a quote. You won’t send anything by following those links.</p>
+          <a class="text-link portfolio-live-link" href="/portfolio/old-quote-demo/">Try the missing-page recovery example <span aria-hidden="true">↗</span></a>
+          <a class="text-link proof-return" href="#proof-chooser">Back to case study choices <span aria-hidden="true">↑</span></a>
         </section>
         <div class="actions"><a class="btn primary" href="/contact/#quote-web">Get a quote for your site</a><a class="btn secondary" href="/services/#web-development">See website services</a></div>
       </div>
@@ -266,4 +278,4 @@
   <section class="section">
     <p>Not sure which service fits? <a class="text-link portfolio-live-link" href="/contact/#quote-choices">Choose a quote template</a>, including “Not sure yet.”</p>
   </section>
-</main><footer class="footer"><div class="wrap foot"><span>© 2026 AOW · An Obvious Way</span><span>TECHNOLOGY, WITHOUT THE UNNECESSARY COMPLEXITY.</span></div></footer></body></html>
+</main><footer class="footer"><div class="wrap"><nav class="footer-routes" aria-label="Footer navigation"><a href="/">Home</a><a href="/services/">Services</a><span aria-current="page">Portfolio</span><a href="/about/">About</a><a href="/contact/">Contact</a></nav><div class="foot"><span>© 2026 AOW · An Obvious Way</span><a class="text-link footer-top" href="#page-title">Back to page title <span aria-hidden="true">↑</span></a></div></div></footer></body></html>

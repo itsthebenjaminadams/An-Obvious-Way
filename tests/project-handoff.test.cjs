@@ -18,7 +18,7 @@ test('customers can go from Services to project handoff guidance to the real cas
 test('the exact handoff fragment opens its disclosure without stealing focus or overriding cached history', () => {
   const { runInNewContext } = require('node:vm');
   const source = readFileSync(join(__dirname, '../public/assets/about-process.js'), 'utf8');
-  assert.match(page('about'), /<script src="\/assets\/about-process\.js\?v=1" defer><\/script>/);
+  assert.match(page('about'), /<script src="\/assets\/about-process\.js\?v=2" defer><\/script>/);
 
   const start = hash => {
     const listeners = {};
