@@ -30,6 +30,22 @@
   // Only match these whole questions or named tools. An unrelated qualification should not
   // route someone to a generic answer, and terse service searches retain their ranking.
   const guidance = [
+    [new Set([
+      'customers can t find my quote button', 'customers cannot find my quote button',
+      'customers can t request a quote on my website', 'customers cannot request a quote on my website',
+      'make my quote button easier to find', 'my website is hard to use on a phone',
+      'my website is hard to use on mobile', 'fix my website on mobile', 'fix my mobile website',
+      'customers call instead of using my website', 'existing website improvements'
+    ]), { url: '/services/#web-development', title: 'Improve a website you already have',
+      description: 'Start with the page where customers get stuck. See scope, starting price and how to ask for a quote.' }],
+    [new Set([
+      'quote button below the fold', 'quote button on laptop', 'quote button layout',
+      'see the layout change', 'see a website layout before and after'
+    ]), { url: '/portfolio/#short-laptop-proof', title: 'See the quote button layout before and after',
+      description: 'See how AOW made the whole quote button visible on a short laptop screen.' }],
+    [new Set(['broken link recovery', 'missing page recovery', 'try missing page recovery']),
+      { url: '/portfolio/#recovery-proof', title: 'Try missing-page recovery',
+        description: 'See how a visitor can get back to Services or the quote chooser after an outdated link.' }],
     [new Set(['workload calculator', 'workflow estimate', 'workflow time estimate', 'estimate time spent on a task', 'how much time does that task take']),
       { url: '/services/#workflow-time', title: 'Estimate time spent on a task', description: 'Calculate current weekly or monthly workload, not projected savings.' }],
     [new Set(['quote walkthrough', 'live quote walkthrough', 'try the quote flow yourself', 'live quote chooser', 'try the live quote chooser']),

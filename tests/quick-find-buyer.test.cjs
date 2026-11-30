@@ -159,3 +159,21 @@ for (const query of ['workload calculator for payroll', 'quote walkthrough witho
   'project handoff with guaranteed maintenance', 'project handoff' + ' '.repeat(65) + ' for payroll']) {
   assert.equal(search(query)?.length, 0, query);
 }
+
+for (const [query, expected] of [
+  ["Customers can't find my quote button", '/services/#web-development'],
+  ["Customers can’t request a quote on my website", '/services/#web-development'],
+  ['Make my quote button easier to find', '/services/#web-development'],
+  ['My website is hard to use on a phone', '/services/#web-development'],
+  ['Fix my website on mobile', '/services/#web-development'],
+  ['Customers call instead of using my website', '/services/#web-development'],
+  ['Existing website improvements', '/services/#web-development'],
+  ['Quote button below the fold', '/portfolio/#short-laptop-proof'],
+  ['See the layout change', '/portfolio/#short-laptop-proof'],
+  ['Try missing-page recovery', '/portfolio/#recovery-proof']
+]) assert.deepEqual(Array.from(search(query), result => result.url), [expected], query);
+for (const query of [
+  'fix my website on mobile without changing its hosting',
+  'quote button below the fold in Shopify',
+  'missing page recovery on WordPress'
+]) assert.equal(search(query)?.length, 0, query);
