@@ -42,15 +42,66 @@
     after: 'After: the quote button is visible without scrolling.'
   };
   if (!controls || !status || buttons.length !== 2 || stages.length !== 2) return;
-  function select(stage) {
+  const resizeProof = setupResize(proof, status, stages);
+  function select(stage, announce = false) {
     if (stage !== 'before' && stage !== 'after') return;
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.foldSelect === stage));
     for (const item of stages) item.hidden = item.dataset.foldStage !== stage;
-    status.textContent = outcomes[stage];
+    if (resizeProof) resizeProof(announce);
+    else status.textContent = outcomes[stage];
   }
 
   select('after');
   proof.classList.add('is-interactive');
   controls.hidden = false;
-  for (const button of buttons) button.addEventListener('click', () => select(button.dataset.foldSelect));
+  for (const button of buttons) button.addEventListener('click', () => select(button.dataset.foldSelect, true));
+
+  function setupResize(proof, status, stageItems) {
+    const resize = proof.querySelector('[data-fold-resize]');
+    if (!resize) return;
+    const slider = resize.querySelector('input[type="range"]');
+    const label = resize.querySelector('[data-fold-height-label]');
+    const presets = [...resize.querySelectorAll('[data-fold-height]')];
+    const stages = stageItems.map(item => ({
+      item,
+      top: Number(item.dataset.buttonTop),
+      caption: item.querySelector('[data-fold-outcome]')
+    }));
+    if (!slider || !label || stages.some(({top,caption}) => !Number.isFinite(top) || top <= 0 || !caption)) return;
+    // Map heights to the same vertical scale for both layout diagrams.
+    const scale = pixels => `${pixels / 9}%`;
+    for (const {item,top} of stages) item.style.setProperty('--button-top', scale(top));
+    function update(announce = false) {
+      const px = Number(slider.value);
+      proof.style.setProperty('--viewport-bottom', scale(px));
+      label.textContent = `${px} px`;
+      for (const preset of presets) {
+        preset.setAttribute('aria-pressed', String(Number(preset.dataset.foldHeight) === px));
+      }
+      let outcome = '';
+      for (const {item,top,caption} of stages) {
+        const gap = px - top;
+        const result = gap === 0 ? 'Button starts right at the bottom edge.' :
+          `Button starts ${Math.abs(gap)} px ${gap > 0 ? 'above' : 'below'} the bottom edge.`;
+        const full = item.dataset.foldStage === 'after' && px === 537 ? ' Whole button visible at the measured height.' : '';
+        caption.textContent = result + full;
+        item.dataset.foldVisibility = gap > 0 ? 'inside' : gap < 0 ? 'outside' : 'edge';
+        if (!item.hidden) outcome = result;
+      }
+      slider.setAttribute('aria-valuetext', `${px} pixels. ${outcome}`);
+      if (announce) {
+        const layout = stages[0].item.hidden ? 'After' : 'Before';
+        status.textContent = `${layout}: ${px} px window. ${outcome}`;
+      } else if (status.textContent) status.textContent = '';
+    }
+    slider.addEventListener('input', () => update());
+    for (const preset of presets) preset.addEventListener('click', () => {
+      slider.value = preset.dataset.foldHeight;
+      update(true);
+    });
+    // Only one live result at a time. Slider changes have native value announcements.
+    proof.classList.add('has-resize');
+    resize.hidden = false;
+    return update;
+  }
 })();
