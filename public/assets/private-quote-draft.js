@@ -8,8 +8,29 @@
   const remove = pick('remove'), preview = pick('preview'), output = pick('text'), status = pick('status');
   const copy = pick('copy'), save = pick('save'), back = pick('return');
   const email = pick('open'), emailNote = pick('email-note');
+  const needLength = pick('need-length'), resultLength = pick('result-length');
   const webmail = pick('webmail'), webmailSubject = pick('webmail-subject'), webmailBody = pick('webmail-body');
-  if (!form || !topic || !need || !result || !imported || !workload || !remove || !preview || !output || !status || !copy || !save) return;
+  if (!form || !topic || !need || !result || !needLength || !resultLength || !imported || !workload || !remove || !preview || !output || !status || !copy || !save) return;
+
+  // Keep a complete paste visible. The limits apply when building the draft.
+  const limits = [[need, needLength, 600], [result, resultLength, 500]];
+  function syncLengths() {
+    let firstOverLimit = null;
+    for (const [field, message, max] of limits) {
+      let count = 0;
+      for (const character of field.value) count++; // Count astral characters once.
+      const extra = count - max;
+      if (extra > 0) {
+        field.setAttribute('aria-invalid', 'true');
+        message.textContent = `${count} / ${max} characters. Remove ${extra} ${extra === 1 ? 'character' : 'characters'} to build the draft.`;
+        firstOverLimit ??= field;
+      } else {
+        field.removeAttribute('aria-invalid');
+        message.textContent = `${count} / ${max} characters.`;
+      }
+    }
+    return firstOverLimit;
+  }
 
   const subjects = new Map([
     ['general','AOW quote request'], ['support','AOW quote request: Tech support'],
@@ -68,12 +89,14 @@
     }
   }
   syncTopic();
-  form.addEventListener('input', () => { invalidate(); syncTopic(); });
+  syncLengths();
+  form.addEventListener('input', () => { invalidate(); syncTopic(); syncLengths(); });
   form.addEventListener('reset', event => {
     // Keep the chosen service, even when this draft was opened from a service card.
     event.preventDefault();
     need.value = '';
     result.value = '';
+    syncLengths();
     clearImport();
     invalidate();
     syncTopic();
@@ -88,6 +111,12 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     invalidate();
+    const tooLong = syncLengths();
+    if (tooLong) {
+      status.textContent = 'Draft not built. Shorten the highlighted text first.';
+      tooLong.focus();
+      return;
+    }
     const cleaned = need.value.trim();
     if (!cleaned) {
       status.textContent = 'Add a few words about what needs to change.';
