@@ -6,13 +6,23 @@
   const form = section.querySelector('form');
   const topic = pick('topic'), need = pick('need'), result = pick('result'), imported = pick('import'), workload = pick('workload');
   const remove = pick('remove'), preview = pick('preview'), output = pick('text'), status = pick('status');
-  const copy = pick('copy'), save = pick('save');
+  const copy = pick('copy'), save = pick('save'), back = pick('return');
   if (!form || !topic || !need || !result || !imported || !workload || !remove || !preview || !output || !status || !copy || !save) return;
 
   const subjects = new Map([
     ['general','AOW quote request'], ['support','AOW quote request: Tech support'],
     ['web','AOW quote request: Web development'], ['automation','AOW quote request: Workflow automation']
   ]);
+  const returnLabels = new Map([
+    ['general','general'], ['support','tech support'], ['web','website'], ['automation','automation']
+  ]);
+  function syncTopic() {
+    imported.hidden = !workload.value || topic.value !== 'automation';
+    if (!back) return;
+    const label = returnLabels.get(topic.value);
+    back.href = label ? '#quote-' + topic.value : '#quote-choices';
+    back.textContent = label ? 'Back to ' + label + ' quote options' : 'Back to quote choices';
+  }
   let operation = 0;
   function invalidate() {
     operation++;
@@ -41,10 +51,16 @@
       } catch { /* The original quote choices remain available. */ }
     }
   }
-  form.addEventListener('input', invalidate);
-  form.addEventListener('reset', () => {
+  syncTopic();
+  form.addEventListener('input', () => { invalidate(); syncTopic(); });
+  form.addEventListener('reset', event => {
+    // Keep the chosen service, even when this draft was opened from a service card.
+    event.preventDefault();
+    need.value = '';
+    result.value = '';
     clearImport();
     invalidate();
+    syncTopic();
     status.textContent = 'Draft cleared.';
   });
   remove.addEventListener('click', () => {
@@ -64,7 +80,7 @@
     }
     const lines = ['To: contact@anobviousway.com', 'Subject: ' + (subjects.get(topic.value) || subjects.get('general')), '', 'Hi AOW,', '', 'What I need help with:', cleaned];
     if (result.value.trim()) lines.push('', 'A good result would be:', result.value.trim());
-    if (workload.value) lines.push('', workload.value);
+    if (workload.value && topic.value === 'automation') lines.push('', workload.value);
     lines.push('', 'Thanks!');
     output.value = lines.join('\n');
     preview.hidden = false;
@@ -103,6 +119,17 @@
       status.textContent = 'Could not start the download. You can copy the selected draft.';
     }
   });
-  for (const entry of document.querySelectorAll('[data-draft-entry]')) entry.hidden = false;
+  for (const entry of document.querySelectorAll('[data-draft-entry]')) {
+    entry.hidden = false;
+    const chosen = entry.dataset.draftTopicLink;
+    if (!subjects.has(chosen)) continue;
+    entry.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (topic.value === chosen) return; // A repeat visit preserves an existing preview.
+      topic.value = chosen;
+      invalidate();
+      syncTopic();
+    });
+  }
   section.hidden = false;
 })();
