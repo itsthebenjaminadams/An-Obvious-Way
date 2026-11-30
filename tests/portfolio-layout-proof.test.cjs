@@ -28,7 +28,7 @@ test('Switch updates both the visible diagram and accessible state; can be rever
   const controls = {hidden:true};
   const status = {textContent:''};
   const proof = {
-    querySelector: s => s === '.fold-proof-switch' ? controls : status,
+    querySelector: s => ({'.fold-proof-switch': controls, '.fold-proof-status': status})[s],
     querySelectorAll: s => s === '[data-fold-select]' ? buttons : stages,
     classList: {add: s => assert.equal(s,'is-interactive')}
   };
@@ -43,4 +43,45 @@ test('Switch updates both the visible diagram and accessible state; can be rever
     assert.deepEqual(stages.map(b => b.hidden), index === 0 ? [false,true] : [true,false]);
     assert.match(status.textContent, index === 0 ? /^Before:/ : /^After:/);
   }
+});
+
+test('Measured window model holds the height when changing layouts and handles exact edge', () => {
+  const node = dataset => ({dataset, hidden:false, textContent:'', bindings:{}, attributes:{},
+    setAttribute(name, value) { this.attributes[name] = value; },
+    addEventListener(name, fn) { this.bindings[name] = fn; },
+    style: {setProperty(name,value) { this[name] = value; }}
+  });
+  const presets = ['420','537','760'].map(foldHeight=>node({foldHeight}));
+  const choices = ['before','after'].map(foldSelect=>node({foldSelect}));
+  const stages = [['before','674'],['after','343']].map(([foldStage,buttonTop])=>{
+    const stage = node({foldStage,buttonTop});
+    stage.caption = node();
+    stage.querySelector = ()=>stage.caption;
+    return stage;
+  });
+  const controls = node(), status = node(), slider = node(), label = node(), resize = node(), proof = node();
+  slider.value = '537';
+  resize.querySelector = s => s === 'input[type="range"]' ? slider : label;
+  resize.querySelectorAll = ()=>presets;
+  proof.classList = {add(){}};
+  proof.querySelector = s => ({'.fold-proof-switch': controls, '.fold-proof-status': status, '[data-fold-resize]': resize})[s];
+  proof.querySelectorAll = s => s === '[data-fold-select]' ? choices : stages;
+  vm.runInNewContext(read('assets/portfolio-storefront.js'), {
+    window:{location:{hash:''}, addEventListener() {}},
+    document:{addEventListener() {}, querySelector: () => proof}
+  });
+  assert.match(stages[1].caption.textContent, /194 px above.*Whole button visible/);
+  choices[0].bindings.click();
+  assert.match(status.textContent, /^Before: 537 px window.*137 px below/);
+  presets[2].bindings.click();
+  assert.match(stages[0].caption.textContent, /86 px above/);
+  choices[1].bindings.click();
+  assert.match(slider.attributes['aria-valuetext'], /^760 pixels.*417 px above/);
+  slider.value = '343';
+  slider.bindings.input();
+  assert.equal(stages[1].dataset.foldVisibility,'edge');
+  assert.match(stages[1].caption.textContent,/right at the bottom edge/);
+  assert.equal(status.textContent, '');
+  assert(presets.every(p=>p.attributes['aria-pressed'] === 'false'));
+  assert.equal(proof.style['--viewport-bottom'],stages[1].style['--button-top']);
 });
