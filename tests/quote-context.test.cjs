@@ -76,3 +76,17 @@ test('prepared mail draft separates subject and body and never leaves a stale li
  assert.match(fields['email-note'].textContent,/Copy draft or Save text file/);
  assert.match(fields.text.value,/界{400}/);
 });
+
+test('written webmail fields are readonly, named individually, and reuse the private template UI',()=>{
+ const html=read('contact/index.html');
+ assert.match(html,/contact-affordances\.js\?v=9/);
+ assert.match(html,/private-quote-draft\.js\?v=4/);
+ const details=html.match(/<details class="quote-template" data-quote-template data-draft-webmail>[\s\S]*?<\/details>/)?.[0];
+ assert.ok(details);
+ for (const id of ['to','subject','body']) {
+  assert.match(details,new RegExp('<label[^>]+for="draft-webmail-'+id+'"'));
+  assert.match(details,new RegExp('id="draft-webmail-'+id+'"[^>]+ readonly'));
+  assert.match(details,new RegExp('type="button" data-copy-field="draft-webmail-'+id+'"'));
+ }
+ assert.doesNotMatch(details,/type="submit"|action=|mailto:/);
+});

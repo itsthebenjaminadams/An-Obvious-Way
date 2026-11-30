@@ -20,9 +20,9 @@
   <script src="/assets/quick-find.js?v=18" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/contact-copy-feedback.css?v=5">
-  <script src="/assets/contact-affordances.js?v=8" defer></script>
+  <script src="/assets/contact-affordances.js?v=9" defer></script>
   <link rel="stylesheet" href="/assets/window-panels.css?v=1">
-  <script src="/assets/private-quote-draft.js?v=3" defer></script>
+  <script src="/assets/private-quote-draft.js?v=4" defer></script>
   <script src="/assets/window-panels.js?v=4" defer></script>
   <link rel="stylesheet" href="/assets/buyer-polish.css?v=1">
 </head><body data-page="contact"><a class="skip-link" href="#main-content">Skip to content</a><header class="top"><div class="wrap nav"><div class="quick-find-brand"><a href="/" class="brand" aria-label="AOW Home">AOW<span>_</span></a><button class="quick-find-toggle" data-quick-find type="button" aria-haspopup="dialog" aria-controls="quick-find" hidden><svg focusable="false" aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.15"/><path d="m10 10 4 4"/></svg><span>Find</span></button></div><nav class="links" aria-label="Main navigation"><a href="/" >Home</a><a href="/services/" >Services</a><a href="/portfolio/" >Portfolio</a><a href="/about/" >About</a><a href="/contact/" aria-current="page">Contact</a></nav><div class="settings" role="group" aria-label="Appearance" hidden><button type="button" class="theme-btn" data-theme="green" aria-label="Green theme" title="Green theme"><span aria-hidden="true">G</span></button><button type="button" class="theme-btn" data-theme="amber" aria-label="Amber theme" title="Amber theme"><span aria-hidden="true">A</span></button><button type="button" class="theme-btn" data-theme="cyan" aria-label="Cyan theme" title="Cyan theme"><span aria-hidden="true">C</span></button><button type="button" class="theme-btn" data-theme="purple" aria-label="Purple theme" title="Purple theme"><span aria-hidden="true">P</span></button><button type="button" class="motion-switch" data-motion-switch aria-label="FX: Reduce site motion" aria-pressed="false" title="Reduce site motion"><span data-motion-state aria-hidden="true">FX ON</span><span id="motion-reason" data-motion-reason hidden><span aria-hidden="true">Device</span><span class="sr-only">Reduced by your device setting</span></span></button></div></div></header><main class="wrap" id="main-content" tabindex="-1">
@@ -188,6 +188,22 @@ Thanks!</textarea>
         <label for="draft-preview">Draft preview</label><textarea id="draft-preview" data-draft-text rows="10" readonly></textarea>
         <p class="small" data-draft-email-note hidden></p>
         <div class="actions buyer-tool-actions"><a class="btn secondary" data-draft-open hidden>Open this draft in your email app</a><button class="btn secondary" type="button" data-draft-copy>Copy draft</button><button class="btn secondary" type="button" data-draft-save>Save text file</button></div>
+        <details class="quote-template" data-quote-template data-draft-webmail>
+          <summary>Use this written draft in webmail</summary>
+          <div class="quote-template-inner">
+            <p class="small" id="draft-webmail-help">Start a new message in webmail. Copy each field into its matching place. Nothing is sent by this page.</p>
+            <label class="small" for="draft-webmail-to">To</label>
+            <input id="draft-webmail-to" type="text" value="contact@anobviousway.com" readonly>
+            <div class="quote-copy-action" hidden><button class="btn secondary" type="button" data-copy-field="draft-webmail-to" data-copy-name="Recipient address" hidden>Copy recipient</button><span class="small quote-copy-feedback" data-copy-feedback aria-hidden="true"></span></div>
+            <label class="small" for="draft-webmail-subject">Subject</label>
+            <input id="draft-webmail-subject" type="text" data-draft-webmail-subject readonly>
+            <div class="quote-copy-action" hidden><button class="btn secondary" type="button" data-copy-field="draft-webmail-subject" data-copy-name="Subject" hidden>Copy subject</button><span class="small quote-copy-feedback" data-copy-feedback aria-hidden="true"></span></div>
+            <label class="small" for="draft-webmail-body">Message</label>
+            <textarea id="draft-webmail-body" data-draft-webmail-body aria-describedby="draft-webmail-help" rows="7" readonly></textarea>
+            <div class="quote-copy-action" hidden><button class="btn secondary" type="button" data-copy-field="draft-webmail-body" data-copy-name="Message" hidden>Copy message</button><span class="small quote-copy-feedback" data-copy-feedback aria-hidden="true"></span></div>
+            <p class="small quote-status quote-copy-announcement" data-copy-status role="status"></p>
+          </div>
+        </details>
       </div>
       <p class="small" data-draft-status role="status" aria-atomic="true"></p>
     </form>
