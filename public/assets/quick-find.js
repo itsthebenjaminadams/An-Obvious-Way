@@ -269,6 +269,41 @@
       : matches.length === 1 ? '1 result' : matches.length ? matches.length + ' results' : 'No matches';
   }
 
+  // Fixed dialog geometry normally follows the layout viewport, not the area
+  // left visible by pinch zoom or an on-screen keyboard.
+  const viewport = window.visualViewport;
+  let viewportFrame = null;
+  function fitVisibleViewport() {
+    viewportFrame = null;
+    if (!dialog.open || !viewport || viewport.width <= 0 || viewport.height <= 0) return;
+    const bounds = {
+      'left': viewport.offsetLeft,
+      'top': viewport.offsetTop,
+      'right': Math.max(0, document.documentElement.clientWidth - viewport.offsetLeft - viewport.width),
+      'bottom': Math.max(0, document.documentElement.clientHeight - viewport.offsetTop - viewport.height),
+      'width': viewport.width,
+      'height': viewport.height
+    };
+    for (const [edge, value] of Object.entries(bounds)) {
+      dialog.style.setProperty('--find-visible-' + edge, value + 'px');
+    }
+  }
+  function queueViewportFit() {
+    if (viewportFrame === null) viewportFrame = requestAnimationFrame(fitVisibleViewport);
+  }
+  function watchViewport(listen) {
+    if (!viewport) return;
+    for (const type of ['resize', 'scroll']) {
+      if (listen) viewport.addEventListener(type, queueViewportFit);
+      else viewport.removeEventListener(type, queueViewportFit);
+    }
+    if (listen) fitVisibleViewport();
+    else if (viewportFrame !== null) {
+      cancelAnimationFrame(viewportFrame);
+      viewportFrame = null;
+    }
+  }
+
   let navigating = false;
   opener.addEventListener('click', () => {
     if (dialog.open) return;
@@ -276,6 +311,7 @@
     input.value = '';
     render();
     dialog.showModal();
+    watchViewport(true);
     input.focus();
   });
   close.addEventListener('click', () => dialog.close());
@@ -309,6 +345,7 @@
   recovery.addEventListener('click', closeOnNavigation);
   // Native Escape dispatches close too; never override the browser's keyboard shortcuts.
   dialog.addEventListener('close', () => {
+    watchViewport(false);
     input.value = '';
     singleResult = null;
     if (!navigating) opener.focus({ preventScroll: true });
