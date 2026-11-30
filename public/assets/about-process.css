@@ -31,3 +31,15 @@
 .about-process-detail { padding: 0 1.15rem 1.15rem; }
 .about-process-detail h3 { font-size: 1rem; margin: 0; }
 .about-process-detail p { margin: .4rem 0 0; }
+
+.handoff-worksheet-actions { display:flex; flex-wrap:wrap; gap:.4rem; }
+.handoff-worksheet-actions .btn:not([hidden]) {
+  min-height:44px; max-width:100%; white-space:normal; text-align:start; overflow-wrap:anywhere;
+}
+.handoff-worksheet-actions [hidden] { display:none; }
+/* The shared form rule makes text inputs full-width. Checkboxes aren't text fields. */
+.about-process .handoff-checklist ul { list-style:none; padding:0; }
+.about-process .handoff-checklist li { margin:0; padding:0; border:0; border-radius:0; background:none; counter-increment:none; }
+.about-process .handoff-checklist li::after { content:none; }
+.about-process .handoff-checklist label { display:flex; overflow-wrap:anywhere; }
+.about-process .handoff-checklist input[type="checkbox"] { width:auto; padding:0; }
