@@ -88,3 +88,23 @@ assert.equal(enter(), false);
 open(); type('website webmail'); type('pricing');
 assert.equal(enter(), false); // A changed query cannot activate a stale link.
 dialog.close();
+
+// A prospect can enter a problem in their own words or ask for concrete proof.
+// Exercise the actual input and Enter handlers, not just the search index.
+for (const [query, target, heading] of [
+  ["Customers can't find my quote button", '/services/#web-development', 'Web development'],
+  ['Fix my website on mobile', '/services/#web-development', 'Web development'],
+  ['See the layout change', '/portfolio/#short-laptop-proof', 'The quote button fits on a shorter laptop screen'],
+  ['Try missing-page recovery', '/portfolio/#recovery-proof', 'An outdated link doesn’t have to end the visit']
+]) {
+  open();
+  type(query);
+  assert.equal(hits.children.length, 1);
+  assert.equal(enter(), true);
+  assert(!dialog.open);
+  assert.equal(followed, target);
+  const [route, id] = target.slice(1).split('#');
+  const page = fs.readFileSync(path.join(__dirname, '../public', route, 'index.html'), 'utf8');
+  assert(page.includes('id="' + id + '" tabindex="-1"'));
+  assert(page.includes(heading));
+}
