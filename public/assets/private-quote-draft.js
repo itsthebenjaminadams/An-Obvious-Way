@@ -4,6 +4,7 @@
   if (!section) return;
   const pick = key => section.querySelector('[data-draft-' + key + ']');
   const form = section.querySelector('form');
+  const heading = section.querySelector('#quote-compose-title');
   const topic = pick('topic'), need = pick('need'), result = pick('result'), imported = pick('import'), workload = pick('workload');
   const remove = pick('remove'), preview = pick('preview'), output = pick('text'), status = pick('status');
   const copy = pick('copy'), save = pick('save'), back = pick('return');
@@ -199,17 +200,38 @@
       status.textContent = 'Could not start the download. You can copy the selected draft.';
     }
   });
+  const linkedTopics = new Map([
+    ['#quote-compose-support', 'support'],
+    ['#quote-compose-web', 'web'],
+    ['#quote-compose-automation', 'automation']
+  ]);
+  function chooseTopic(chosen) {
+    if (topic.value === chosen) return;
+    topic.value = chosen;
+    invalidate();
+    syncTopic();
+  }
+  function applyLinkedTopic(focusHeading = false) {
+    const chosen = linkedTopics.get(location.hash);
+    if (!chosen) return;
+    chooseTopic(chosen);
+    if (focusHeading && heading) {
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    }
+  }
+  window.addEventListener('hashchange', () => applyLinkedTopic(true));
+
   for (const entry of document.querySelectorAll('[data-draft-entry]')) {
     entry.hidden = false;
     const chosen = entry.dataset.draftTopicLink;
     if (!subjects.has(chosen)) continue;
     entry.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (topic.value === chosen) return; // A repeat visit preserves an existing preview.
-      topic.value = chosen;
-      invalidate();
-      syncTopic();
+      chooseTopic(chosen); // A repeat visit preserves an existing preview.
+      if (linkedTopics.get(location.hash) === chosen) applyLinkedTopic(true);
     });
   }
   section.hidden = false;
+  applyLinkedTopic(true);
 })();
