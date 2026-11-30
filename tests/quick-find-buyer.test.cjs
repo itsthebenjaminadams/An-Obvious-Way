@@ -177,3 +177,24 @@ for (const query of [
   'quote button below the fold in Shopify',
   'missing page recovery on WordPress'
 ]) assert.equal(search(query)?.length, 0, query);
+
+
+const namedActions = new Map([
+  ['Download worksheet', '/about/#handoff-check'],
+  ['download project handoff worksheet', '/about/#handoff-check'],
+  ['copy layout comparison link', '/portfolio/#short-laptop-proof'],
+  ['Copy link to this layout view', '/portfolio/#short-laptop-proof'],
+  ['share the portfolio before and after', '/portfolio/#short-laptop-proof'],
+  ['Build a short quote draft', '/contact/#quote-compose-title'],
+  ['private quote builder', '/contact/#quote-compose-title'],
+  ['Use this written draft in webmail', '/contact/#quote-compose-title'],
+  ['Build a website draft here', '/contact/#quote-web'],
+  ['Build a tech support draft here', '/contact/#quote-support'],
+  ['Build an automation draft here', '/contact/#quote-automation'],
+  ['website webmail', '/contact/#webmail-web'],
+  ['copy quote template', '/contact/#webmail-general']
+]);
+for (const [query, url] of namedActions) assert.deepEqual(Array.from(search(query), item => item.url), [url], query);
+for (const query of ['download worksheet without a checklist', 'build a short quote draft without email', 'copy layout comparison link for a WordPress site']) {
+  assert.equal(search(query)?.length, 0, query);
+}
