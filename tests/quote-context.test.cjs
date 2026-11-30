@@ -11,7 +11,9 @@ test('all four topics offer a progressive native link to the optional quote comp
  const html=read('contact/index.html');
  for(const topic of ['general','support','web','automation']){
   const article=html.split('id="quote-'+topic+'"')[1].split('</article>')[0];
-  assert.match(article,new RegExp('href="#quote-compose-title" data-draft-entry data-draft-topic-link="'+topic+'" hidden'));
+  const target=topic==='general'?'quote-compose-title':'quote-compose-'+topic;
+  assert.match(article,new RegExp('href="#'+target+'" data-draft-entry data-draft-topic-link="'+topic+'" hidden'));
+  assert.match(html,new RegExp('id="'+target+'"'));
   assert.match(article,/href="mailto:contact@anobviousway\.com\?/);
  }
 });
@@ -25,7 +27,7 @@ test('link, return, reset, and workload keep the chosen service without discardi
  let consumed=false, prevention=0;
  const section={querySelector:s=>s==='form'?form:fields[s.match(/data-draft-([^\]]+)/)?.[1]]};
  const document={querySelector:s=>s==='[data-private-quote]'?section:null,querySelectorAll:()=>entries};
- vm.runInNewContext(read('assets/private-quote-draft.js'),{document,URLSearchParams,
+ vm.runInNewContext(read('assets/private-quote-draft.js'),{document,URLSearchParams,window:{addEventListener(){}},
   location:{hash:'#quote-automation',search:'?from=workload'},
   sessionStorage:{getItem:()=>imported,removeItem(){consumed=true;}}
  });
@@ -55,7 +57,7 @@ test('prepared mail draft separates subject and body and never leaves a stale li
  const form=node();
  const section={querySelector:s=>s==='form'?form:fields[s.match(/data-draft-([^\]]+)/)?.[1]]};
  const document={querySelector:()=>section,querySelectorAll:()=>[]};
- vm.runInNewContext(read('assets/private-quote-draft.js'),{document,location:{hash:'',search:''}});
+ vm.runInNewContext(read('assets/private-quote-draft.js'),{document,location:{hash:'',search:''},window:{addEventListener(){}}});
  assert.equal(fields.open.hidden,true);
  const submit=()=>form.handlers.submit({preventDefault(){}});
  fields.need.value='Make quotes easier & help cafés.\n?cc=other@example.test';
@@ -103,7 +105,7 @@ test('prepared mail draft separates subject and body and never leaves a stale li
 test('written webmail fields are readonly, named individually, and reuse the private template UI',()=>{
  const html=read('contact/index.html');
  assert.match(html,/contact-affordances\.js\?v=9/);
- assert.match(html,/private-quote-draft\.js\?v=6/);
+ assert.match(html,/private-quote-draft\.js\?v=7/);
  const details=html.match(/<details class="quote-template" data-quote-template data-draft-webmail>[\s\S]*?<\/details>/)?.[0];
  assert.ok(details);
  for (const id of ['to','subject','body']) {
@@ -121,5 +123,25 @@ test('draft limits are exposed without native paste clipping',()=>{
   assert.ok(field);
   assert.doesNotMatch(field,/maxlength=/);
   assert.match(field,new RegExp('aria-describedby="draft-'+key+'-length"'));
+ }
+});
+
+test('fresh service fragments restore the selected service, but generic and unknown fragments do not',()=>{
+ for(const [hash,chosen] of [['#quote-compose-web','web'],['#quote-compose-support','support'],['#quote-compose-automation','automation'],['#quote-compose-title','general'],['#quote-compose-other','general']]){
+  const keys=['topic','need','result','need-length','result-length','import','workload','remove','preview','text','status','copy','save','return'];
+  const fields=Object.fromEntries(keys.map(x=>[x,node()]));
+  fields.topic.value='general';
+  const form=node(), listeners={};
+  const section={querySelector:s=>s==='form'?form:fields[s.match(/data-draft-([^\]]+)/)?.[1]]};
+  const document={querySelector:()=>section,querySelectorAll:()=>[]};
+  const location={hash,search:''};
+  vm.runInNewContext(read('assets/private-quote-draft.js'),{document,location,window:{addEventListener:(key,fn)=>{listeners[key]=fn;}}});
+  assert.equal(fields.topic.value,chosen);
+  assert.equal(fields.return.href,'#quote-'+chosen);
+  fields.need.value='Keep this text.';
+  location.hash='#quote-compose-support';
+  listeners.hashchange();
+  assert.equal(fields.topic.value,'support');
+  assert.equal(fields.need.value,'Keep this text.');
  }
 });
