@@ -24,7 +24,7 @@ class Element {
 const opener = new Element('button');
 const document = {querySelector: () => opener, createElement: tag => new Element(tag), body: new Element('body')};
 const code = fs.readFileSync(path.join(__dirname, '../public/assets/quick-find.js'), 'utf8');
-vm.runInNewContext(code, {document});
+vm.runInNewContext(code, {document, window: {}});
 const [dialog] = document.body.children;
 const [header, , input, clear, , examples, status, hits, empty, recovery] = dialog.children;
 const open = () => opener.events.click();
