@@ -4,7 +4,8 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const read=p=>fs.readFileSync(path.join(__dirname,'../public',p),'utf8');
 const node=(props={})=>({
  value:'',hidden:true,textContent:'',handlers:{},focus(){},scrollIntoView(){},
- addEventListener(key,fn){this.handlers[key]=fn;}, ...props
+ addEventListener(key,fn){this.handlers[key]=fn;},
+ setAttribute(key,value){this[key]=value;},removeAttribute(key){delete this[key];}, ...props
 });
 test('all four topics offer a progressive native link to the optional quote composer',()=>{
  const html=read('contact/index.html');
@@ -15,7 +16,7 @@ test('all four topics offer a progressive native link to the optional quote comp
  }
 });
 test('link, return, reset, and workload keep the chosen service without discarding text',()=>{
- const keys=['topic','need','result','import','workload','remove','preview','text','status','copy','save','return'];
+ const keys=['topic','need','result','need-length','result-length','import','workload','remove','preview','text','status','copy','save','return'];
  const fields=Object.fromEntries(keys.map(x=>[x,node()]));
  fields.topic.value='general';
  const entries=['general','support','web','automation','invalid'].map(draftTopicLink=>node({dataset:{draftTopicLink}}));
@@ -47,7 +48,7 @@ test('link, return, reset, and workload keep the chosen service without discardi
 });
 
 test('prepared mail draft separates subject and body and never leaves a stale link',()=>{
- const keys=['topic','need','result','import','workload','remove','preview','text','status','copy','save','open','email-note'];
+ const keys=['topic','need','result','need-length','result-length','import','workload','remove','preview','text','status','copy','save','open','email-note'];
  const fields=Object.fromEntries(keys.map(x=>[x,node()]));
  fields.open.removeAttribute = function(name) { delete this[name]; };
  fields.topic.value='web';
@@ -70,17 +71,32 @@ test('prepared mail draft separates subject and body and never leaves a stale li
  form.handlers.input();
  assert.equal(fields.open.href,undefined);
  assert.equal(fields.open.hidden,true);
+ fields.need.value='🚀'.repeat(601);
+ fields.result.value='X'.repeat(501);
+ submit();
+ assert.equal(fields.need.value,'🚀'.repeat(601));
+ assert.equal(fields.result.value.length,501);
+ assert.equal(fields.need['aria-invalid'],'true');
+ assert.match(fields['need-length'].textContent,/601 \/ 600.*Remove 1 character /);
+ assert.equal(fields.result['aria-invalid'],'true');
+ assert.match(fields['result-length'].textContent,/501 \/ 500/);
+ assert.equal(fields.preview.hidden,true);
+ assert.match(fields.status.textContent,/Draft not built/);
+ fields.result.value='X'.repeat(500);
  fields.need.value='界'.repeat(400);
  submit();
  assert.equal(fields.open.href,undefined);
  assert.match(fields['email-note'].textContent,/Copy draft or Save text file/);
  assert.match(fields.text.value,/界{400}/);
+ assert.equal(fields.need['aria-invalid'],undefined);
+ assert.equal(fields.result['aria-invalid'],undefined);
+ assert.equal(fields['result-length'].textContent,'500 / 500 characters.');
 });
 
 test('written webmail fields are readonly, named individually, and reuse the private template UI',()=>{
  const html=read('contact/index.html');
  assert.match(html,/contact-affordances\.js\?v=9/);
- assert.match(html,/private-quote-draft\.js\?v=4/);
+ assert.match(html,/private-quote-draft\.js\?v=5/);
  const details=html.match(/<details class="quote-template" data-quote-template data-draft-webmail>[\s\S]*?<\/details>/)?.[0];
  assert.ok(details);
  for (const id of ['to','subject','body']) {
@@ -89,4 +105,14 @@ test('written webmail fields are readonly, named individually, and reuse the pri
   assert.match(details,new RegExp('type="button" data-copy-field="draft-webmail-'+id+'"'));
  }
  assert.doesNotMatch(details,/type="submit"|action=|mailto:/);
+});
+
+test('draft limits are exposed without native paste clipping',()=>{
+ const html=read('contact/index.html');
+ for(const key of ['need','result']){
+  const field=html.match(new RegExp('<textarea id="draft-'+key+'"[^>]*>'))?.[0];
+  assert.ok(field);
+  assert.doesNotMatch(field,/maxlength=/);
+  assert.match(field,new RegExp('aria-describedby="draft-'+key+'-length"'));
+ }
 });

@@ -14,3 +14,12 @@
 .webmail-chooser>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:.25rem}
 .webmail-chooser>p{margin:0 0 .45rem}
 .quote-template-inner[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:3px}
+
+/* Quote input keeps pasted text intact and visibly explains the draft limit. */
+.buyer-draft .draft-length{margin:.3rem 0 0;overflow-wrap:anywhere}
+.buyer-draft textarea[aria-invalid=true]{border-color:#efc485}
+.buyer-draft textarea[aria-invalid=true]+.draft-length{color:#efc485;font-weight:650}
+@media(forced-colors:active){
+ .buyer-draft textarea[aria-invalid=true]{border-color:CanvasText}
+ .buyer-draft textarea[aria-invalid=true]+.draft-length{color:CanvasText}
+}
