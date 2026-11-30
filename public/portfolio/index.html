@@ -18,8 +18,8 @@
   <meta name="twitter:image:alt" content="An Obvious Way terminal mark on a radar grid. Tech support, websites and automation.">
   <link rel="stylesheet" href="/assets/quick-find.css?v=3">
   <script src="/assets/quick-find.js?v=18" defer></script>
-  <link rel="stylesheet" href="/assets/support-puzzle.css?v=1">
-  <script src="/assets/support-puzzle.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/support-puzzle.css?v=2">
+  <script src="/assets/support-puzzle.js?v=2" defer></script>
   <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=6">
   <script src="/assets/portfolio-storefront.js?v=5" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
@@ -156,22 +156,23 @@
           </div>
           <div class="support-evidence-head">
             <h4>02 / Gather evidence</h4>
-            <p data-support-progress>0 of 3 observations</p>
+            <p data-support-progress>0 of 3 reviewed</p>
           </div>
           <ol class="support-evidence">
             <li>
-              <button type="button" data-support-reveal="peer" aria-controls="support-evidence-peer" aria-expanded="false"><span>01</span> Second device, same spot</button>
+              <button type="button" data-support-reveal="peer" aria-controls="support-evidence-peer" aria-expanded="false"><span>01</span> <strong>Second device, same spot</strong><small aria-hidden="true">Reveal</small></button>
               <p id="support-evidence-peer" data-support-observation="peer" hidden></p>
             </li>
             <li>
-              <button type="button" data-support-reveal="near" aria-controls="support-evidence-near" aria-expanded="false"><span>02</span> Same laptop, near the router</button>
+              <button type="button" data-support-reveal="near" aria-controls="support-evidence-near" aria-expanded="false"><span>02</span> <strong>Same laptop, near the router</strong><small aria-hidden="true">Reveal</small></button>
               <p id="support-evidence-near" data-support-observation="near" hidden></p>
             </li>
             <li>
-              <button type="button" data-support-reveal="wired" aria-controls="support-evidence-wired" aria-expanded="false"><span>03</span> Same laptop, wired with Wi-Fi off</button>
+              <button type="button" data-support-reveal="wired" aria-controls="support-evidence-wired" aria-expanded="false"><span>03</span> <strong>Same laptop, wired with Wi-Fi off</strong><small aria-hidden="true">Reveal</small></button>
               <p id="support-evidence-wired" data-support-observation="wired" hidden></p>
             </li>
           </ol>
+          <p class="sr-only" role="status" aria-atomic="true" data-support-evidence-status></p>
           <fieldset class="support-answer" data-support-answer hidden>
             <legend>03 / What would you investigate next?</legend>
             <label><input type="radio" name="support-direction" value="device"> The laptop’s Wi-Fi adapter or settings</label>
