@@ -82,6 +82,13 @@ test('prepared mail draft separates subject and body and never leaves a stale li
  assert.match(fields['result-length'].textContent,/501 \/ 500/);
  assert.equal(fields.preview.hidden,true);
  assert.match(fields.status.textContent,/Draft not built/);
+ fields.need.value='A'.repeat(599)+'e\u0301';
+ fields.result.value='B'.repeat(499)+'👩‍💻';
+ submit();
+ assert.equal(fields['need-length'].textContent,'600 / 600 characters.');
+ assert.equal(fields['result-length'].textContent,'500 / 500 characters.');
+ assert.ok(fields.text.value.includes(fields.need.value));
+ assert.ok(fields.text.value.includes(fields.result.value));
  fields.result.value='X'.repeat(500);
  fields.need.value='界'.repeat(400);
  submit();
@@ -96,7 +103,7 @@ test('prepared mail draft separates subject and body and never leaves a stale li
 test('written webmail fields are readonly, named individually, and reuse the private template UI',()=>{
  const html=read('contact/index.html');
  assert.match(html,/contact-affordances\.js\?v=9/);
- assert.match(html,/private-quote-draft\.js\?v=5/);
+ assert.match(html,/private-quote-draft\.js\?v=6/);
  const details=html.match(/<details class="quote-template" data-quote-template data-draft-webmail>[\s\S]*?<\/details>/)?.[0];
  assert.ok(details);
  for (const id of ['to','subject','body']) {
