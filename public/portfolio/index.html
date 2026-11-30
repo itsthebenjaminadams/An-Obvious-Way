@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/assets/support-puzzle.css?v=1">
   <script src="/assets/support-puzzle.js?v=1" defer></script>
   <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=6">
-  <script src="/assets/portfolio-storefront.js?v=4" defer></script>
+  <script src="/assets/portfolio-storefront.js?v=5" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/window-panels.css?v=1">
   <script src="/assets/window-panels.js?v=4" defer></script>
@@ -99,6 +99,15 @@
                 </dd>
               </div>
             </dl>
+            <div class="section-share" data-fold-share hidden>
+              <button type="button" data-fold-share-copy aria-describedby="fold-share-help">Copy link to this layout view</button>
+              <span class="small section-share-status" role="status" aria-atomic="true" data-fold-share-status></span>
+              <p id="fold-share-help" class="small">This link opens the same layout and window height.</p>
+              <div class="section-share-fallback" data-fold-share-fallback hidden>
+                <label class="small" for="fold-share-url">Link to this layout view</label>
+                <input id="fold-share-url" type="url" readonly data-fold-share-url>
+              </div>
+            </div>
           </figure>
           <p>You don’t need a full rebuild to fix a hard-to-find quote button. If you already have a site, start with the page where customers get stuck and the action you want them to take.</p>
           <div class="actions fold-proof-actions">
