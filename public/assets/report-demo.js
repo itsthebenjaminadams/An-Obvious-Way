@@ -71,15 +71,29 @@
   const repairCount = get('repair-count');
   const repairApply = get('repair-apply');
   const clearMessage = get('clear');
+  const editState = get('edit-state');
+  const snapshot = get('snapshot');
   const repairs = Array.from(demo.querySelectorAll('[data-report-repair]'));
   const repairColumns = { owner: 1, hours: 2, status: 3 };
   const repairJobs = new Set(repairs.map(select => select.dataset.job));
-  if (![input, controls, run, reset, result, status, cleaned, flags, acceptedCount, flaggedCount, hours, byStatus, repairPanel, repairMeter, repairCount, repairApply, clearMessage].every(Boolean) || !repairJobs.size) return;
+  if (![input, controls, run, reset, result, status, cleaned, flags, acceptedCount, flaggedCount, hours, byStatus, repairPanel, repairMeter, repairCount, repairApply, clearMessage, editState, snapshot].every(Boolean) || !repairJobs.size) return;
 
   function makeText(tag, text) {
     const el = document.createElement(tag);
     el.textContent = text;
     return el;
+  }
+
+  let applied = null;
+  let pending = false;
+  function syncPending() {
+    const next = applied !== null && repairs.some((selection, index) => selection.value !== applied[index]);
+    if (next === pending) return;
+    pending = next;
+    repairPanel.dataset.pending = String(pending);
+    editState.textContent = pending ? 'Changes not applied. Rerun to update the report.' : '';
+    snapshot.hidden = !pending;
+    if (canCopyCsv) copyCsv.textContent = pending ? 'Copy CSV from last run' : 'Copy cleaned sample CSV';
   }
 
   function runReport() {
@@ -112,6 +126,8 @@
     repairMeter.value = repaired;
     repairCount.textContent = repaired + ' of ' + repairJobs.size + ' repaired';
     repairPanel.dataset.cleared = String(completed);
+    applied = repairs.map(selection => selection.value);
+    syncPending();
     repairPanel.hidden = false;
     if (canCopyCsv) {
       csvOperation += 1;
@@ -130,7 +146,7 @@
       try {
         // Textarea values normalize line endings; export standard CSV CRLF.
         await navigator.clipboard.writeText(csvText.value.replace(/\r?\n/g, '\r\n'));
-        if (operation === csvOperation) csvStatus.textContent = 'Cleaned sample CSV copied.';
+        if (operation === csvOperation) csvStatus.textContent = 'Copied the cleaned sample CSV from the last run.';
       } catch {
         if (operation !== csvOperation) return;
         manualCsv.open = true;
@@ -138,7 +154,7 @@
           csvText.focus();
           csvText.select();
         }
-        csvStatus.textContent = 'Automatic copy is unavailable. Copy the text in the Cleaned sample CSV field.';
+        csvStatus.textContent = 'Automatic copy is unavailable. The selectable CSV is from the last run.';
       }
     });
   }
@@ -146,9 +162,7 @@
   repairApply.addEventListener('click', runReport);
 
   repairs.forEach(selection => {
-    selection.addEventListener('change', () => {
-      status.textContent = 'Choices changed. Rerun the report to check the selected fixes.';
-    });
+    selection.addEventListener('change', syncPending);
   });
 
   reset.addEventListener('click', () => {
@@ -161,6 +175,8 @@
     }
     repairPanel.hidden = true;
     repairPanel.dataset.cleared = 'false';
+    applied = null;
+    syncPending();
     repairs.forEach(selection => { selection.selectedIndex = 0; });
     repairMeter.value = 0;
     repairCount.textContent = '0 of ' + repairJobs.size + ' repaired';

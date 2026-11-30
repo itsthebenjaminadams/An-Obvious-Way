@@ -29,3 +29,10 @@
 @media(max-width:640px){.report-repair-choices{grid-template-columns:1fr}}
 @media(max-width:350px){.report-repair-progress{grid-template-columns:1fr auto}.report-repair-progress progress{grid-column:1/-1;grid-row:2}}
 .report-repair-actions{margin-top:.75rem}
+
+.report-repair[data-pending="true"]{border-color:var(--line)}
+.report-repair .report-edit-state:empty{margin:0}
+.report-repair .report-edit-state:not(:empty),.report-result-snapshot{
+ color:var(--text);border-inline-start:2px solid var(--accent);padding:.35rem .55rem;
+}
+.report-repair .report-edit-state:not(:empty){margin:.7rem 0 0}
