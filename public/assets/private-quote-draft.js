@@ -7,6 +7,7 @@
   const topic = pick('topic'), need = pick('need'), result = pick('result'), imported = pick('import'), workload = pick('workload');
   const remove = pick('remove'), preview = pick('preview'), output = pick('text'), status = pick('status');
   const copy = pick('copy'), save = pick('save'), back = pick('return');
+  const email = pick('open'), emailNote = pick('email-note');
   if (!form || !topic || !need || !result || !imported || !workload || !remove || !preview || !output || !status || !copy || !save) return;
 
   const subjects = new Map([
@@ -28,6 +29,14 @@
     operation++;
     preview.hidden = true;
     output.value = '';
+    if (email) {
+      email.removeAttribute('href');
+      email.hidden = true;
+    }
+    if (emailNote) {
+      emailNote.hidden = true;
+      emailNote.textContent = '';
+    }
     status.textContent = '';
   }
   function clearImport() {
@@ -78,16 +87,37 @@
       need.focus();
       return;
     }
-    const lines = ['To: contact@anobviousway.com', 'Subject: ' + (subjects.get(topic.value) || subjects.get('general')), '', 'Hi AOW,', '', 'What I need help with:', cleaned];
-    if (result.value.trim()) lines.push('', 'A good result would be:', result.value.trim());
-    if (workload.value && topic.value === 'automation') lines.push('', workload.value);
-    lines.push('', 'Thanks!');
-    output.value = lines.join('\n');
+    const subject = subjects.get(topic.value) || subjects.get('general');
+    const body = ['Hi AOW,', '', 'What I need help with:', cleaned];
+    if (result.value.trim()) body.push('', 'A good result would be:', result.value.trim());
+    if (workload.value && topic.value === 'automation') body.push('', workload.value);
+    body.push('', 'Thanks!');
+    output.value = ['To: contact@anobviousway.com', 'Subject: ' + subject, '', ...body].join('\n');
+    prepareEmail(subject, body);
     preview.hidden = false;
     output.focus({ preventScroll: true });
     output.scrollIntoView({ block: 'nearest' });
     status.textContent = 'Draft ready. Nothing was sent.';
   });
+  function prepareEmail(subject, body) {
+    if (!email || !emailNote) return;
+    let href = '';
+    try {
+      const content = body.join('\n').replace(/\r\n?|\n/g, '\r\n');
+      href = 'mailto:contact@anobviousway.com?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(content);
+    } catch { /* Keep the copy and text-file options available. */ }
+    emailNote.hidden = false;
+    // Long encoded links can be truncated by email apps. Keep all text in the preview.
+    if (!href || href.length > 1800) {
+      emailNote.textContent = 'To keep your full draft, use Copy draft or Save text file.';
+      return;
+    }
+    email.href = href;
+    email.hidden = false;
+    emailNote.textContent = 'Opens a draft in your email app. Review it there before sending, or copy it into webmail.';
+  }
+
   copy.addEventListener('click', async () => {
     if (!output.value) return;
     const current = ++operation;

@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/assets/contact-copy-feedback.css?v=5">
   <script src="/assets/contact-affordances.js?v=8" defer></script>
   <link rel="stylesheet" href="/assets/window-panels.css?v=1">
-  <script src="/assets/private-quote-draft.js?v=2" defer></script>
+  <script src="/assets/private-quote-draft.js?v=3" defer></script>
   <script src="/assets/window-panels.js?v=4" defer></script>
   <link rel="stylesheet" href="/assets/buyer-polish.css?v=1">
 </head><body data-page="contact"><a class="skip-link" href="#main-content">Skip to content</a><header class="top"><div class="wrap nav"><div class="quick-find-brand"><a href="/" class="brand" aria-label="AOW Home">AOW<span>_</span></a><button class="quick-find-toggle" data-quick-find type="button" aria-haspopup="dialog" aria-controls="quick-find" hidden><svg focusable="false" aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.15"/><path d="m10 10 4 4"/></svg><span>Find</span></button></div><nav class="links" aria-label="Main navigation"><a href="/" >Home</a><a href="/services/" >Services</a><a href="/portfolio/" >Portfolio</a><a href="/about/" >About</a><a href="/contact/" aria-current="page">Contact</a></nav><div class="settings" role="group" aria-label="Appearance" hidden><button type="button" class="theme-btn" data-theme="green" aria-label="Green theme" title="Green theme"><span aria-hidden="true">G</span></button><button type="button" class="theme-btn" data-theme="amber" aria-label="Amber theme" title="Amber theme"><span aria-hidden="true">A</span></button><button type="button" class="theme-btn" data-theme="cyan" aria-label="Cyan theme" title="Cyan theme"><span aria-hidden="true">C</span></button><button type="button" class="theme-btn" data-theme="purple" aria-label="Purple theme" title="Purple theme"><span aria-hidden="true">P</span></button><button type="button" class="motion-switch" data-motion-switch aria-label="FX: Reduce site motion" aria-pressed="false" title="Reduce site motion"><span data-motion-state aria-hidden="true">FX ON</span><span id="motion-reason" data-motion-reason hidden><span aria-hidden="true">Device</span><span class="sr-only">Reduced by your device setting</span></span></button></div></div></header><main class="wrap" id="main-content" tabindex="-1">
@@ -174,7 +174,7 @@ Thanks!</textarea>
   </section>
   <section class="section" aria-labelledby="quote-compose-title" data-private-quote hidden>
     <h2 id="quote-compose-title" tabindex="-1">Build a short quote draft</h2>
-    <p>Optional. Put your project into words here, then copy the draft or save a text file. This page doesn’t submit the draft or keep a copy. Leave out passwords, payment details and confidential records.</p>
+    <p>Optional. Put your project into words here, then open it in your email app, copy it, or save a text file. This page doesn’t submit the draft or keep a copy. Leave out passwords, payment details and confidential records.</p>
     <form class="buyer-draft" autocomplete="off">
       <div class="field"><label for="draft-topic">Type of help</label><select id="draft-topic" data-draft-topic><option value="general">Not sure yet</option><option value="support">Tech support</option><option value="web">Web development</option><option value="automation">Workflow automation</option></select></div>
       <div class="field"><label for="draft-need">What needs to change?</label><textarea id="draft-need" data-draft-need rows="3" maxlength="600" required></textarea></div>
@@ -186,7 +186,8 @@ Thanks!</textarea>
       <div class="actions buyer-tool-actions"><button class="btn primary" type="submit">Build draft</button><button class="btn secondary" type="reset">Clear draft</button></div>
       <div class="field" data-draft-preview hidden>
         <label for="draft-preview">Draft preview</label><textarea id="draft-preview" data-draft-text rows="10" readonly></textarea>
-        <div class="actions buyer-tool-actions"><button class="btn secondary" type="button" data-draft-copy>Copy draft</button><button class="btn secondary" type="button" data-draft-save>Save text file</button></div>
+        <p class="small" data-draft-email-note hidden></p>
+        <div class="actions buyer-tool-actions"><a class="btn secondary" data-draft-open hidden>Open this draft in your email app</a><button class="btn secondary" type="button" data-draft-copy>Copy draft</button><button class="btn secondary" type="button" data-draft-save>Save text file</button></div>
       </div>
       <p class="small" data-draft-status role="status" aria-atomic="true"></p>
     </form>

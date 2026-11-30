@@ -45,3 +45,34 @@ test('link, return, reset, and workload keep the chosen service without discardi
  form.handlers.reset({preventDefault(){prevention++;}});
  assert.equal(fields.topic.value,'automation');assert.equal(fields.need.value,'');assert.equal(fields.import.hidden,true);assert.equal(prevention,2);
 });
+
+test('prepared mail draft separates subject and body and never leaves a stale link',()=>{
+ const keys=['topic','need','result','import','workload','remove','preview','text','status','copy','save','open','email-note'];
+ const fields=Object.fromEntries(keys.map(x=>[x,node()]));
+ fields.open.removeAttribute = function(name) { delete this[name]; };
+ fields.topic.value='web';
+ const form=node();
+ const section={querySelector:s=>s==='form'?form:fields[s.match(/data-draft-([^\]]+)/)?.[1]]};
+ const document={querySelector:()=>section,querySelectorAll:()=>[]};
+ vm.runInNewContext(read('assets/private-quote-draft.js'),{document,location:{hash:'',search:''}});
+ assert.equal(fields.open.hidden,true);
+ const submit=()=>form.handlers.submit({preventDefault(){}});
+ fields.need.value='Make quotes easier & help cafés.\n?cc=other@example.test';
+ fields.result.value='A visible quote button.';
+ submit();
+ assert.equal(fields.open.hidden,false);
+ const mail=new URL(fields.open.href);
+ assert.equal(mail.pathname,'contact@anobviousway.com');
+ assert.deepEqual([...mail.searchParams.keys()],['subject','body']);
+ assert.equal(mail.searchParams.get('subject'),'AOW quote request: Web development');
+ assert.match(mail.searchParams.get('body'),/cafés\.\r\n\?cc=other@example\.test/);
+ assert.doesNotMatch(mail.searchParams.get('body'),/^To:/m);
+ form.handlers.input();
+ assert.equal(fields.open.href,undefined);
+ assert.equal(fields.open.hidden,true);
+ fields.need.value='界'.repeat(400);
+ submit();
+ assert.equal(fields.open.href,undefined);
+ assert.match(fields['email-note'].textContent,/Copy draft or Save text file/);
+ assert.match(fields.text.value,/界{400}/);
+});
