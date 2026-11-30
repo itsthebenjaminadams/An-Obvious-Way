@@ -47,11 +47,11 @@
     if (stage !== 'before' && stage !== 'after') return;
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.foldSelect === stage));
     for (const item of stages) item.hidden = item.dataset.foldStage !== stage;
-    if (resizeProof) resizeProof(announce);
+    if (resizeProof) resizeProof.update(announce);
     else status.textContent = outcomes[stage];
   }
 
-  select('after');
+  select(resizeProof?.initial || 'after');
   proof.classList.add('is-interactive');
   controls.hidden = false;
   for (const button of buttons) button.addEventListener('click', () => select(button.dataset.foldSelect, true));
@@ -68,6 +68,9 @@
       caption: item.querySelector('[data-fold-outcome]')
     }));
     if (!slider || !label || stages.some(({top,caption}) => !Number.isFinite(top) || top <= 0 || !caption)) return;
+    const shared = readSharedView(slider);
+    if (shared) slider.value = String(shared.height);
+    const syncShare = setupViewShare(proof);
     // Map heights to the same vertical scale for both layout diagrams.
     const scale = pixels => `${pixels / 9}%`;
     for (const {item,top} of stages) item.style.setProperty('--button-top', scale(top));
@@ -89,6 +92,7 @@
         if (!item.hidden) outcome = result;
       }
       slider.setAttribute('aria-valuetext', `${px} pixels. ${outcome}`);
+      syncShare?.(stages[0].item.hidden ? 'after' : 'before', px);
       if (announce) {
         const layout = stages[0].item.hidden ? 'After' : 'Before';
         status.textContent = `${layout}: ${px} px window. ${outcome}`;
@@ -102,6 +106,59 @@
     // Only one live result at a time. Slider changes have native value announcements.
     proof.classList.add('has-resize');
     resize.hidden = false;
-    return update;
+    return { update, initial: shared?.layout };
+  }
+
+  function readSharedView(slider) {
+    if (window.location.hash !== '#short-laptop-proof') return;
+    const options = new URLSearchParams(window.location.search);
+    const layouts = options.getAll('layout'), heights = options.getAll('height');
+    if (layouts.length !== 1 || heights.length !== 1 || !['before', 'after'].includes(layouts[0]) ||
+        !/^[0-9]{3}$/.test(heights[0])) return;
+    const height = Number(heights[0]);
+    if (height < Number(slider.min) || height > Number(slider.max)) return;
+    return { layout: layouts[0], height };
+  }
+
+  function setupViewShare(proof) {
+    const widget = proof.querySelector('[data-fold-share]');
+    if (!widget) return;
+    const button = widget.querySelector('[data-fold-share-copy]');
+    const status = widget.querySelector('[data-fold-share-status]');
+    const fallback = widget.querySelector('[data-fold-share-fallback]');
+    const field = widget.querySelector('[data-fold-share-url]');
+    if (!button || !status || !fallback || !field?.readOnly) return;
+    const url = new URL('https://anobviousway.com/portfolio/#short-laptop-proof');
+    let operation = 0;
+    button.addEventListener('click', async () => {
+      const current = ++operation;
+      const focused = document.activeElement === button;
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(field.value);
+        if (current !== operation) return;
+        if (document.activeElement !== field) fallback.hidden = true;
+        status.textContent = 'Layout link copied.';
+      } catch {
+        if (current !== operation) return;
+        fallback.hidden = false;
+        if (focused && document.activeElement === button) {
+          field.focus();
+          field.select();
+          status.textContent = 'Copy the selected layout link.';
+        } else {
+          status.textContent = 'Select and copy the layout link below.';
+        }
+      }
+    });
+    widget.hidden = false;
+    return (layout, height) => {
+      url.searchParams.set('layout', layout);
+      url.searchParams.set('height', String(height));
+      if (field.value === url.href) return;
+      operation++;
+      field.value = url.href;
+      status.textContent = '';
+    };
   }
 })();
