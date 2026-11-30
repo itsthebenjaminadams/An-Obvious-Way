@@ -53,3 +53,34 @@
 .portfolio-lab-next{margin-top:1.25rem;padding-top:.85rem;border-top:1px solid var(--line)}
 .portfolio-lab-next p{margin:0 0 .4rem}
 .portfolio-lab-next .btn{display:inline-flex;align-items:center;min-height:44px;max-width:100%;white-space:normal;text-align:start}
+
+[data-fold-proof].is-interactive dl { grid-template-columns: minmax(0, 1fr); }
+.fold-proof-switch:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .38rem;
+  margin-block: .65rem .48rem;
+}
+.fold-proof-switch button {
+  min-height: 44px;
+  min-width: 5.2rem;
+  padding: .3rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: #0a1527;
+  color: var(--text);
+  font: 700 .78rem/1.35 var(--aow-mono, monospace);
+  cursor: pointer;
+}
+.fold-proof-switch button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.fold-proof-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fold-proof-status { margin-inline-start: .24rem; }
+.fold-proof-actions { align-items: center; margin-top: .6rem; }
+@media (max-width: 480px) {
+  .fold-proof-status { flex-basis: 100%; margin-inline-start: 0; }
+}

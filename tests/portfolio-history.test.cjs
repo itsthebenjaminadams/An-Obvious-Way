@@ -21,6 +21,7 @@ test('Portfolio opens explicit demo links without reopening collapsed demos on h
     addEventListener: (type, listener) => { events[type] = listener; }
   };
   const document = {
+    querySelector: () => null,
     getElementById: (id) => id === 'support-puzzle' || id === 'report-demo-title' ? summary : null,
     addEventListener: (type, listener) => { events[type] = listener; }
   };

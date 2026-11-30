@@ -20,8 +20,8 @@
   <script src="/assets/quick-find.js?v=17" defer></script>
   <link rel="stylesheet" href="/assets/support-puzzle.css?v=1">
   <script src="/assets/support-puzzle.js?v=1" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=4">
-  <script src="/assets/portfolio-storefront.js?v=2" defer></script>
+  <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=5">
+  <script src="/assets/portfolio-storefront.js?v=3" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/window-panels.css?v=1">
   <script src="/assets/window-panels.js?v=4" defer></script>
@@ -64,18 +64,23 @@
         <section class="portfolio-layout-proof" aria-labelledby="short-laptop-proof">
           <h3 id="short-laptop-proof" tabindex="-1">The quote button fits on a shorter laptop screen</h3>
           <p>Once the quote flow worked, the next fix was making it easier to find. At the same browser size (1265 × 537), the entire quote button went from below the first screen to visible without scrolling.</p>
-          <figure class="portfolio-layout-figure">
+          <figure class="portfolio-layout-figure" data-fold-proof>
             <figcaption>Before and after layout diagrams, not screenshots.</figcaption>
-            <dl>
-              <div>
-                <dt>Before</dt>
+            <div class="fold-proof-switch" role="group" aria-label="Compare the two layouts" hidden>
+              <button type="button" data-fold-select="before" aria-pressed="false" aria-controls="fold-proof-stages">Before</button>
+              <button type="button" data-fold-select="after" aria-pressed="true" aria-controls="fold-proof-stages">After</button>
+              <span class="small fold-proof-status" role="status" aria-atomic="true"></span>
+            </div>
+            <dl id="fold-proof-stages">
+              <div data-fold-stage="before">
+                <dt>Before · Button starts at 674 px</dt>
                 <dd>
                   <div class="portfolio-fold portfolio-fold-before" aria-hidden="true"><span class="portfolio-fold-copy"></span><span class="portfolio-fold-edge">Bottom of window</span><span class="portfolio-fold-marker">Quote button</span></div>
                   <span>Scroll to reach the button.</span>
                 </dd>
               </div>
-              <div>
-                <dt>After</dt>
+              <div data-fold-stage="after">
+                <dt>After · Button starts at 343 px</dt>
                 <dd>
                   <div class="portfolio-fold portfolio-fold-after" aria-hidden="true"><span class="portfolio-fold-copy"></span><span class="portfolio-fold-edge">Bottom of window</span><span class="portfolio-fold-marker">Quote button</span></div>
                   <span>Whole button visible at first load.</span>
@@ -84,7 +89,10 @@
             </dl>
           </figure>
           <p>You don’t need a full rebuild to fix a hard-to-find quote button. If you already have a site, start with the page where customers get stuck and the action you want them to take.</p>
-          <a class="text-link portfolio-live-link" href="/">See the live homepage <span aria-hidden="true">↗</span></a>
+          <div class="actions fold-proof-actions">
+            <a class="btn primary" href="/contact/#quote-web">Discuss a fix for your site</a>
+            <a class="text-link portfolio-live-link" href="/">See the live homepage <span aria-hidden="true">↗</span></a>
+          </div>
         </section>
         <section class="portfolio-layout-proof" aria-labelledby="recovery-proof">
           <h3 id="recovery-proof" tabindex="-1">An outdated link doesn’t have to end the visit</h3>
