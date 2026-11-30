@@ -40,6 +40,14 @@
     if (!status) continue;
     let operation = 0;
     let previous;
+    if (template.hasAttribute?.('data-draft-webmail')) {
+      template.addEventListener('aow:quote-template-reset', () => {
+        operation++;
+        if (previous) previous.textContent = '';
+        previous = undefined;
+        status.textContent = '';
+      });
+    }
     for (const button of template.querySelectorAll('[data-copy-field]')) {
       const row = button.parentElement;
       const feedback = row?.querySelector('[data-copy-feedback]');

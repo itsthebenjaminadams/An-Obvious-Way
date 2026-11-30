@@ -8,6 +8,7 @@
   const remove = pick('remove'), preview = pick('preview'), output = pick('text'), status = pick('status');
   const copy = pick('copy'), save = pick('save'), back = pick('return');
   const email = pick('open'), emailNote = pick('email-note');
+  const webmail = pick('webmail'), webmailSubject = pick('webmail-subject'), webmailBody = pick('webmail-body');
   if (!form || !topic || !need || !result || !imported || !workload || !remove || !preview || !output || !status || !copy || !save) return;
 
   const subjects = new Map([
@@ -36,6 +37,12 @@
     if (emailNote) {
       emailNote.hidden = true;
       emailNote.textContent = '';
+    }
+    if (webmail && webmailSubject && webmailBody) {
+      webmail.open = false;
+      webmailSubject.value = '';
+      webmailBody.value = '';
+      webmail.dispatchEvent(new Event('aow:quote-template-reset'));
     }
     status.textContent = '';
   }
@@ -93,6 +100,10 @@
     if (workload.value && topic.value === 'automation') body.push('', workload.value);
     body.push('', 'Thanks!');
     output.value = ['To: contact@anobviousway.com', 'Subject: ' + subject, '', ...body].join('\n');
+    if (webmailSubject && webmailBody) {
+      webmailSubject.value = subject;
+      webmailBody.value = body.join('\n');
+    }
     prepareEmail(subject, body);
     preview.hidden = false;
     output.focus({ preventScroll: true });
@@ -110,12 +121,12 @@
     emailNote.hidden = false;
     // Long encoded links can be truncated by email apps. Keep all text in the preview.
     if (!href || href.length > 1800) {
-      emailNote.textContent = 'To keep your full draft, use Copy draft or Save text file.';
+      emailNote.textContent = 'To keep your full draft, use Copy draft or Save text file, or open the webmail fields below.';
       return;
     }
     email.href = href;
     email.hidden = false;
-    emailNote.textContent = 'Opens a draft in your email app. Review it there before sending, or copy it into webmail.';
+    emailNote.textContent = 'Opens a draft in your email app. Review it there before sending, or use the webmail fields below.';
   }
 
   copy.addEventListener('click', async () => {
@@ -123,7 +134,7 @@
     const current = ++operation;
     try {
       await navigator.clipboard.writeText(output.value);
-      if (current === operation) status.textContent = 'Draft copied. Paste it into your own email.';
+      if (current === operation) status.textContent = 'Full draft copied. Use the webmail fields for separate copies of the subject and message.';
     } catch {
       if (current !== operation) return;
       output.focus();
