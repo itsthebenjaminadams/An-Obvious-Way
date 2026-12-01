@@ -259,3 +259,20 @@ for (const query of ['I spend too much time on weekly reports in Salesforce',
 assert.equal(search('weekly report pricing')[0].url, '/services/#workflow-automation');
 assert.equal(search('weekly report quote')[0].url, '/contact/#quote-automation');
 assert.equal(search('report repair challenge')[0].url, '/portfolio/#report-demo-title');
+
+
+// Quote guidance answers what to confirm, not what any price includes.
+for (const query of ['Who owns my website after launch?', 'Who pays for hosting?',
+  'What to confirm about ownership and hosting']) {
+  assert.equal(search(query).length, 1, query);
+  assert.equal(search(query)[0].url, '/services/#website-quote-check', query);
+}
+for (const query of ['who owns my website after launch in Wix', 'website hosting pricing', 'free website hosting']) {
+  assert.equal(search(query).length, 0, query);
+}
+const servicesMarkup=fs.readFileSync(path.join(__dirname,'../public/services/index.html'),'utf8');
+const contactMarkup=fs.readFileSync(path.join(__dirname,'../public/contact/index.html'),'utf8');
+assert.match(servicesMarkup, /id="website-quote-check" tabindex="-1"/);
+assert.match(servicesMarkup, /whose account holds the domain name/);
+assert.match(servicesMarkup, /which charges are one-time, which recur/);
+assert.match(contactMarkup, /href="\/services\/#website-quote-check"/);
