@@ -31,7 +31,7 @@ function fixture(clipboard = { writeText: async () => {} }) {
     })[key]
   };
   runInNewContext(js, { document, navigator: { clipboard } });
-  return { document, handoff, manual, status, summary, copy: () => callbacks.copy(), form, minutes, runs, period, result, edit: () => callbacks.input(), submit: () => {
+  return { document, handoff, manual, status, summary, copy: () => callbacks.copy(), form, minutes, runs, period, result, edit: (target = minutes) => callbacks.input({ target }), reset: () => callbacks.reset(), submit: () => {
     let stopped = false;
     callbacks.submit({ preventDefault: () => { stopped = true; } });
     assert.ok(stopped);
@@ -46,7 +46,7 @@ test('estimates current workload in exact hours and minutes, or minutes alone', 
   f.minutes.valueAsNumber = 61;
   f.runs.valueAsNumber = 1;
   f.edit();
-  assert.equal(f.result.textContent, '');
+  assert.match(f.result.textContent, /Inputs changed.*Calculate current workload/);
   f.submit();
   assert.equal(f.result.textContent, '1 hour 1 minute per week. 4 hours 4 minutes over four weeks.');
   f.minutes.valueAsNumber = 1;
@@ -140,7 +140,7 @@ test('monthly work stays monthly in the estimate and the copied quote context', 
   f.submit();
   f.period.value = 'month';
   f.edit();
-  assert.equal(f.result.textContent, '');
+  assert.match(f.result.textContent, /Inputs changed.*Calculate current workload/);
   assert.equal(f.handoff.hidden, true);
   await f.copy();
   assert.deepEqual(writes, []);
@@ -155,4 +155,23 @@ test('monthly work stays monthly in the estimate and the copied quote context', 
   f.submit();
   assert.match(f.result.textContent, /more than 744 hours in a month/);
   assert.equal(f.handoff.hidden, true);
+});
+
+test('only editing actual inputs marks a completed estimate stale; reset restores the blank state', () => {
+  const f = fixture();
+  f.edit(f.runs);
+  assert.equal(f.result.textContent, '');
+  f.submit();
+  f.edit(f.summary);
+  assert.match(f.result.textContent, /^1 hour per week/);
+  f.edit(f.runs);
+  const cue = f.result.textContent;
+  assert.match(cue, /Inputs changed/);
+  f.edit(f.period);
+  assert.equal(f.result.textContent, cue);
+  assert.equal(f.handoff.hidden, true);
+  f.reset();
+  assert.equal(f.result.textContent, '');
+  f.edit(f.runs);
+  assert.equal(f.result.textContent, '');
 });

@@ -224,3 +224,13 @@ assert.equal(boundary('é'.repeat(80)), false);
 assert.equal(boundary('e\u0301'.repeat(80)), false);
 assert.equal(boundary('👩‍💻'.repeat(81)), true);
 assert.equal(boundary(' '.repeat(81)), true);
+
+for (const phrase of ['Copy workload summary', 'Carry this summary to a quote']) {
+  const matches = search(phrase);
+  assert.equal(matches.length, 1, phrase);
+  assert.equal(matches[0].url, '/services/#workflow-time', phrase);
+  assert.match(matches[0].description, /Calculate your current workload first/, phrase);
+}
+for (const phrase of ['copy workload summary to payroll', 'carry this summary to a quote and send it automatically']) {
+  assert.equal(search(phrase)?.length, 0, phrase);
+}
