@@ -8,6 +8,7 @@ let followed;
 class Element {
   constructor(tag) { this.tag = tag; this.children = []; this.events = {}; this.attributes = {}; this.hidden = false; }
   setAttribute(key, value) { this.attributes[key] = value; }
+  removeAttribute(key) { delete this.attributes[key]; }
   append(...children) { for (const child of children) child.parent = this; this.children.push(...children); }
   replaceChildren(...children) { this.children = []; this.append(...children); }
   addEventListener(key, listener) { this.events[key] = listener; }
@@ -128,3 +129,20 @@ dialog.events.keydown({key:'Escape', isComposing:true});
 assert(dialog.open);
 dialog.events.keydown({key:'Escape', preventDefault() { escaped = true; }});
 assert(escaped && !dialog.open && active === opener);
+
+open();
+assert.equal(input.maxLength, undefined);
+type('website webmail');
+assert.equal(hits.children.length, 1);
+const longPaste = 'website webmail'.padEnd(80, ' ') + 'not hosting';
+type(longPaste);
+assert.equal(input.value, longPaste);
+assert.equal(input.attributes['aria-invalid'], 'true');
+assert.match(status.textContent, /too long.*80 characters/);
+assert(hits.hidden && !recovery.hidden && empty.hidden);
+assert.equal(enter(), false);
+assert(dialog.open);
+type(longPaste.slice(0, 80));
+assert.equal(input.attributes['aria-invalid'], undefined);
+assert.equal(enter(), true);
+assert.equal(followed, '/contact/#webmail-web');
