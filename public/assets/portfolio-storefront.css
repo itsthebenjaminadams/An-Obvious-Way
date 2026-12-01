@@ -106,4 +106,35 @@
 }
 .has-resize .portfolio-fold-edge { inset: var(--viewport-bottom) 0 auto; border-bottom: 0; border-top: 1px dashed var(--muted); }
 .has-resize .portfolio-fold-marker { top: var(--button-top); color: var(--muted); }
-.has-resize [data-fold-visibility="inside"] .portfolio-fold-marker { color: var(--accent); }
+/* The fill uses the measured button height, separate from its readable label. */
+.portfolio-fold-button-track { display: none; }
+.has-resize .portfolio-fold-button-track {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: var(--button-top);
+  height: var(--button-height);
+  inset-inline: .65rem auto;
+  width: 4.8rem;
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  box-sizing: border-box;
+  background: linear-gradient(var(--accent) 0 var(--button-visible), transparent var(--button-visible));
+}
+.has-resize .portfolio-fold-marker { inset-inline-start: 5.7rem; }
+.has-resize [data-fold-visibility="full"] :is(.portfolio-fold-marker,.portfolio-fold-button-track) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (forced-colors: active) {
+  .has-resize .portfolio-fold-button-track {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: linear-gradient(Highlight 0 var(--button-visible), Canvas var(--button-visible));
+  }
+}
+
+@media (max-width: 460px) {
+  .has-resize .portfolio-fold-button-track { width: 2.1rem; }
+  .has-resize .portfolio-fold-marker { inset-inline-start: 3.05rem; }
+}
