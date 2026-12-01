@@ -198,3 +198,19 @@ for (const [query, url] of namedActions) assert.deepEqual(Array.from(search(quer
 for (const query of ['download worksheet without a checklist', 'build a short quote draft without email', 'copy layout comparison link for a WordPress site']) {
   assert.equal(search(query)?.length, 0, query);
 }
+
+// Natural symptom wording should lead to a service, not the optional dropping-call lab.
+for (const query of [
+  'My Wi-Fi keeps dropping on calls', 'wi‑fi keeps dropping on calls',
+  'My Wi-Fi keeps dropping during video calls', 'wifi keeps disconnecting during video calls',
+  'Video calls keep freezing!', 'My video calls keep freezing', 'Unstable video calls',
+  'Diagnose Wi-Fi', 'diagnose my wifi'
+]) {
+  const results = Array.from(search(query), item => [item.url, item.title]);
+  assert.deepEqual(results, [['/services/#tech-support', 'Get help with Wi-Fi or video calls']], query);
+}
+for (const query of [
+  'video calls keep freezing on iPhone', 'calls keep freezing', 'my cell calls keep dropping',
+  'video calls do not keep freezing', 'my Wi-Fi keeps dropping on calls except at work',
+  'diagnose wifi without a router', 'video calls keep freezing' + ' '.repeat(60) + ' on iPhone'
+]) assert.equal(search(query)?.length, 0, query);
