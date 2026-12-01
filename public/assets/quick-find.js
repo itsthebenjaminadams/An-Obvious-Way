@@ -39,6 +39,12 @@
     ]), { url: '/services/#web-development', title: 'Improve a website you already have',
       description: 'Start with the page where customers get stuck. See scope, starting price and how to ask for a quote.' }],
     [new Set([
+      'who owns my website after launch', 'who owns my website', 'who owns my domain',
+      'who pays for hosting', 'what should i ask before approving a website quote', 'website ownership',
+      'what to confirm about ownership and hosting'
+    ]), { url: '/services/#website-quote-check', title: 'Before you approve a website quote',
+      description: 'See what to confirm about who owns the domain, who pays recurring costs, and what you receive at handoff.' }],
+    [new Set([
       'quote button below the fold', 'quote button on laptop', 'quote button layout',
       'see the layout change', 'see a website layout before and after'
     ]), { url: '/portfolio/#short-laptop-proof', title: 'See the quote button layout before and after',
