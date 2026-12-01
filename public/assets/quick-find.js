@@ -43,6 +43,14 @@
       'see the layout change', 'see a website layout before and after'
     ]), { url: '/portfolio/#short-laptop-proof', title: 'See the quote button layout before and after',
       description: 'See how AOW made the whole quote button visible on a short laptop screen.' }],
+    [new Set([
+      'my wifi keeps dropping on calls', 'wifi keeps dropping on calls',
+      'my wifi keeps dropping during video calls', 'wifi keeps dropping during video calls',
+      'my wifi keeps disconnecting during video calls', 'wifi keeps disconnecting during video calls',
+      'video calls keep freezing', 'my video calls keep freezing', 'unstable video calls',
+      'diagnose wifi', 'diagnose my wifi'
+    ]), { url: '/services/#tech-support', title: 'Get help with Wi-Fi or video calls',
+      description: 'See what a tech support diagnostic covers, what it costs and how to request a quote.' }],
     [new Set(['broken link recovery', 'missing page recovery', 'try missing page recovery']),
       { url: '/portfolio/#recovery-proof', title: 'Try missing-page recovery',
         description: 'See how a visitor can get back to Services or the quote chooser after an outdated link.' }],
