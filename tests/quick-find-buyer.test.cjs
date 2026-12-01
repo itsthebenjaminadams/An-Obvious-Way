@@ -234,3 +234,28 @@ for (const phrase of ['Copy workload summary', 'Carry this summary to a quote'])
 for (const phrase of ['copy workload summary to payroll', 'carry this summary to a quote and send it automatically']) {
   assert.equal(search(phrase)?.length, 0, phrase);
 }
+
+
+// A buyer knows the task or frustration, but doesn't need the service name.
+for (const query of ['I spend too much time on weekly reports', 'My weekly report takes too long',
+  'I rebuild the same spreadsheet every week', 'How much time do I spend on my weekly report?']) {
+  const answer = search(query);
+  assert.equal(answer.length, 1, query);
+  assert.equal(answer[0].url, '/services/#workflow-time', query);
+  assert.match(answer[0].description, /not projected savings/);
+}
+for (const query of ['Can you automate my weekly reports?', 'Can you automate my monthly report?',
+  'Can you automate a spreadsheet I use every week?']) {
+  const answer = search(query);
+  assert.equal(answer.length, 1, query);
+  assert.equal(answer[0].url, '/services/#workflow-automation', query);
+}
+for (const query of ['I spend too much time on weekly reports in Salesforce',
+  'Can you automate my weekly reports without spreadsheets?',
+  'Can you automate my weekly reports and host my website?',
+  'I rebuild the same spreadsheet every week in QuickBooks']) {
+  assert.equal(search(query).length, 0, query);
+}
+assert.equal(search('weekly report pricing')[0].url, '/services/#workflow-automation');
+assert.equal(search('weekly report quote')[0].url, '/contact/#quote-automation');
+assert.equal(search('report repair challenge')[0].url, '/portfolio/#report-demo-title');
