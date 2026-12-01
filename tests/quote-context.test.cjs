@@ -26,12 +26,14 @@ test('link, return, reset, and workload keep the chosen service without discardi
  const imported='Current workload for one person: 90 minutes per run, 1 run per month (1 hour 30 minutes per month). Estimate of time spent today, not savings.';
  let consumed=false, prevention=0;
  const section={querySelector:s=>s==='form'?form:fields[s.match(/data-draft-([^\]]+)/)?.[1]]};
- const document={querySelector:s=>s==='[data-private-quote]'?section:null,querySelectorAll:()=>entries};
+ const importLink=node();
+ const importNotice=node({querySelector:s=>s==='a'?importLink:null});
+ const document={querySelector:s=>s==='[data-private-quote]'?section:s==='[data-draft-import-entry]'?importNotice:null,querySelectorAll:()=>entries};
  vm.runInNewContext(read('assets/private-quote-draft.js'),{document,URLSearchParams,window:{addEventListener(){}},
   location:{hash:'#quote-automation',search:'?from=workload'},
   sessionStorage:{getItem:()=>imported,removeItem(){consumed=true;}}
  });
- assert(consumed);assert.equal(fields.topic.value,'automation');assert.equal(fields.import.hidden,false);
+ assert(consumed);assert.equal(fields.topic.value,'automation');assert.equal(fields.import.hidden,false);assert.equal(importNotice.hidden,false);
  assert.match(fields['need-hint'].textContent,/spreadsheet/);
  assert.match(fields['result-hint'].textContent,/flagged for review/);
  assert.equal(fields.need.value,'');
@@ -47,10 +49,15 @@ test('link, return, reset, and workload keep the chosen service without discardi
  assert.doesNotMatch(fields.text.value,/Current workload/);
  entries[2].handlers.click({button:0});
  assert.equal(fields.preview.hidden,false);
- entries[3].handlers.click({button:0});
+ importLink.handlers.click({button:0});
  assert.equal(fields.need.value,'Make a quote button usable.');
  assert.equal(fields.import.hidden,false);assert.equal(fields.preview.hidden,true);
+ assert.equal(fields.topic.value,'automation');
+ fields.remove.handlers.click();
+ assert.equal(importNotice.hidden,true);assert.equal(fields.import.hidden,true);
+ assert.equal(fields.need.value,'Make a quote button usable.');
  form.handlers.reset({preventDefault(){prevention++;}});
+ assert.equal(importNotice.hidden,true);
  assert.equal(fields.topic.value,'automation');assert.equal(fields.need.value,'');assert.equal(fields.import.hidden,true);assert.equal(prevention,2);
 });
 
@@ -110,7 +117,7 @@ test('prepared mail draft separates subject and body and never leaves a stale li
 test('written webmail fields are readonly, named individually, and reuse the private template UI',()=>{
  const html=read('contact/index.html');
  assert.match(html,/contact-affordances\.js\?v=9/);
- assert.match(html,/private-quote-draft\.js\?v=7/);
+ assert.match(html,/private-quote-draft\.js\?v=8/);
  const details=html.match(/<details class="quote-template" data-quote-template data-draft-webmail>[\s\S]*?<\/details>/)?.[0];
  assert.ok(details);
  for (const id of ['to','subject','body']) {
