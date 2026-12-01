@@ -172,18 +172,25 @@
   copy.addEventListener('click', async () => {
     if (!output.value) return;
     const current = ++operation;
+    const originalFocus = document.activeElement;
+    status.textContent = '';
     try {
       await navigator.clipboard.writeText(output.value);
       if (current === operation) status.textContent = 'Full draft copied. Use the webmail fields for separate copies of the subject and message.';
     } catch {
       if (current !== operation) return;
-      output.focus();
-      output.select();
-      status.textContent = 'Automatic copy is unavailable. Copy the selected draft.';
+      if (document.activeElement === originalFocus) {
+        output.focus();
+        output.select();
+        status.textContent = 'Automatic copy is unavailable. Copy the selected draft.';
+      } else {
+        status.textContent = 'Automatic copy is unavailable. Select and copy the text in Draft preview.';
+      }
     }
   });
   save.addEventListener('click', () => {
     if (!output.value) return;
+    operation++;
     try {
       const url = URL.createObjectURL(new Blob([output.value], { type: 'text/plain;charset=utf-8' }));
       const download = document.createElement('a');
