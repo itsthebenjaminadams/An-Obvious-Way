@@ -54,6 +54,20 @@
     [new Set(['broken link recovery', 'missing page recovery', 'try missing page recovery']),
       { url: '/portfolio/#recovery-proof', title: 'Try missing-page recovery',
         description: 'See how a visitor can get back to Services or the quote chooser after an outdated link.' }],
+    [new Set([
+      'i spend too much time on weekly reports', 'i spend too much time on my weekly report',
+      'weekly reports take too much time', 'my weekly report takes too long',
+      'i rebuild the same spreadsheet every week', 'i rebuild the same report every week',
+      'how much time do i spend on weekly reports', 'how much time do i spend on my weekly report'
+    ]), { url: '/services/#workflow-time', title: 'Estimate time spent on repeat reports',
+      description: 'Enter minutes per run and how often you repeat it. See time spent today, not projected savings.' }],
+    [new Set([
+      'can you automate my weekly reports', 'can you automate my weekly report',
+      'can you automate my monthly reports', 'can you automate my monthly report',
+      'i want to automate my weekly reports', 'i want to automate my weekly report',
+      'can you automate a spreadsheet i use every week'
+    ]), { url: '/services/#workflow-automation', title: 'Automate a repeat report or spreadsheet',
+      description: 'See what AOW can help with, what it costs to start, and how to request a quote.' }],
     [new Set(['workload calculator', 'workflow estimate', 'workflow time estimate', 'estimate time spent on a task', 'how much time does that task take']),
       { url: '/services/#workflow-time', title: 'Estimate time spent on a task', description: 'Calculate current weekly or monthly workload, not projected savings.' }],
     [new Set(['copy workload summary', 'copy the workload summary']),
