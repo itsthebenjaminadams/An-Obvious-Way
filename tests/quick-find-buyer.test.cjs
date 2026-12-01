@@ -214,3 +214,13 @@ for (const query of [
   'video calls do not keep freezing', 'my Wi-Fi keeps dropping on calls except at work',
   'diagnose wifi without a router', 'video calls keep freezing' + ' '.repeat(60) + ' on iPhone'
 ]) assert.equal(search(query)?.length, 0, query);
+
+const qualifiedSearch = 'I need a website quote for my small business and a mobile website design quote, but I only need a hosting transfer.';
+assert.equal(search(qualifiedSearch)?.length, 0);
+assert.equal(search(qualifiedSearch.slice(0, 80))?.[0]?.url, '/contact/#quote-web');
+assert.equal(search(qualifiedSearch.slice(0, 81))?.length, 0);
+const boundary = vm.runInNewContext(source.slice(indexStart, uiStart) + '\nexceedsQueryLimit');
+assert.equal(boundary('é'.repeat(80)), false);
+assert.equal(boundary('e\u0301'.repeat(80)), false);
+assert.equal(boundary('👩‍💻'.repeat(81)), true);
+assert.equal(boundary(' '.repeat(81)), true);

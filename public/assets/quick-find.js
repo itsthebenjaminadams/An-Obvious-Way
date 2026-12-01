@@ -167,21 +167,29 @@
     [/^i need someone to\s+/, '']
   ];
 
-  function search(query) {
-    const bounded = query.slice(0, 80);
-    if (query.length < 80) {
-      const phrase = tokenize(bounded).join(' ');
-      const answer = guidance.find(([phrases]) => phrases.has(phrase));
-      if (answer) return [answer[1]];
+  const queryLimit = 80;
+  const querySegments = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  function exceedsQueryLimit(value) {
+    let count = 0;
+    for (const segment of querySegments ? querySegments.segment(value) : value) {
+      if (++count > queryLimit) return true;
     }
-    const terms = queryTerms(bounded);
+    return false;
+  }
+
+  function search(query) {
+    // A result for a shortened prefix can omit the words that change the request.
+    if (exceedsQueryLimit(query)) return [];
+    const phrase = tokenize(query).join(' ');
+    const answer = guidance.find(([phrases]) => phrases.has(phrase));
+    if (answer) return [answer[1]];
+    const terms = queryTerms(query);
     if (!terms.length) return null;
-    const webmail = query.length < 80 && serviceWebmail(terms);
+    const webmail = serviceWebmail(terms);
     if (webmail) return [webmail];
     const exact = rank(terms);
     if (exact.length) return exact;
-    if (query.length >= 80) return []; // A truncated request may omit a qualification.
-    const spoken = bounded.toLowerCase().replace(/’/g, "'").trim();
+    const spoken = query.toLowerCase().replace(/’/g, "'").trim();
     if (/\b(?:not|no|never|without|except|excluding|avoid|rather|instead)\b|\bnor\b|n't\b/.test(spoken)) return [];
     const opener = spokenOpeners.find(([pattern]) => pattern.test(spoken));
     if (!opener) return [];
@@ -228,14 +236,15 @@
   input.id = 'quick-find-input';
   input.type = 'search';
   input.enterKeyHint = 'go';
-  input.maxLength = 80;
   input.autocomplete = 'off';
   input.spellcheck = false;
   input.placeholder = 'Try “Wi-Fi”, “website quote”, or “pricing”';
   input.setAttribute('aria-describedby', 'quick-find-hint');
-  const hint = make('p', 'quick-find-hint', 'Press Enter to open a single match, or Tab to browse links. Search text stays on this page.');
+  input.setAttribute('aria-errormessage', 'quick-find-status');
+  const hint = make('p', 'quick-find-hint', `Use up to ${queryLimit} characters. Press Enter for a single match, or Tab to browse. Search text stays on this page.`);
   hint.id = 'quick-find-hint';
   const status = make('p', 'quick-find-status');
+  status.id = 'quick-find-status';
   status.setAttribute('role', 'status');
   status.setAttribute('aria-atomic', 'true');
   const list = make('ul', 'quick-find-results');
@@ -277,11 +286,15 @@
   let singleResult = null;
 
   function render() {
-    const query = input.value.trim();
+    const value = input.value;
+    const query = value.trim();
+    const tooLong = exceedsQueryLimit(value);
+    if (tooLong) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
     clear.hidden = !input.value;
     examples.hidden = !!query;
-    const matches = search(query);
-    const results = !query || matches === null ? featured : matches;
+    const matches = tooLong ? [] : search(query);
+    const results = tooLong ? [] : !query || matches === null ? featured : matches;
     singleResult = null;
     const links = results.map(({url, title, description}) => {
       const li = make('li');
@@ -294,10 +307,11 @@
     });
     list.replaceChildren(...links);
     list.hidden = links.length === 0;
-    empty.hidden = links.length !== 0;
-    recovery.hidden = !query || matches === null || matches.length !== 0;
+    empty.hidden = tooLong || links.length !== 0;
+    recovery.hidden = !tooLong && (!query || matches === null || matches.length !== 0);
     empty.textContent = links.length ? '' : 'Try a short topic such as “website”, “tech support”, “quote”, or “demo”.';
-    status.textContent = !query ? 'Popular starting points' : matches === null ? 'Enter a topic to search'
+    status.textContent = tooLong ? `Search is too long. Keep one topic, up to ${queryLimit} characters.`
+      : !query ? 'Popular starting points' : matches === null ? 'Enter a topic to search'
       : matches.length === 1 ? '1 result' : matches.length ? matches.length + ' results' : 'No matches';
   }
 
