@@ -7,6 +7,43 @@
 
   const panels = [];
   let expanded;
+  const viewport = window.visualViewport;
+  let fitFrame = null;
+
+  function fitReadingViewport() {
+    fitFrame = null;
+    if (!dialog.open || !(viewport?.width > 0 && viewport.height > 0)) return;
+    // Pinch zoom and software keyboards change what is visible without
+    // necessarily changing the layout viewport used by a fixed dialog.
+    const bounds = {
+      top: viewport.offsetTop,
+      left: viewport.offsetLeft,
+      right: Math.max(0, document.documentElement.clientWidth - viewport.offsetLeft - viewport.width),
+      bottom: Math.max(0, document.documentElement.clientHeight - viewport.offsetTop - viewport.height),
+      width: viewport.width,
+      height: viewport.height
+    };
+    for (const [edge, value] of Object.entries(bounds)) {
+      dialog.style.setProperty('--reading-visible-' + edge, value + 'px');
+    }
+  }
+
+  function queueViewportFit() {
+    if (fitFrame === null) fitFrame = window.requestAnimationFrame(fitReadingViewport);
+  }
+
+  function watchViewport(listen) {
+    if (!viewport) return;
+    for (const event of ['resize', 'scroll']) {
+      if (listen) viewport.addEventListener(event, queueViewportFit);
+      else viewport.removeEventListener(event, queueViewportFit);
+    }
+    if (listen) fitReadingViewport();
+    else if (fitFrame !== null) {
+      window.cancelAnimationFrame(fitFrame);
+      fitFrame = null;
+    }
+  }
 
   function makeButton(action, name, glyph, visibleText) {
     const button = document.createElement('button');
@@ -63,6 +100,7 @@
       return;
     }
     document.documentElement.classList.add('aow-reading-open');
+    watchViewport(true);
     dialog.scrollTop = 0;
     item.exit.focus({ preventScroll: true });
   }
@@ -71,6 +109,7 @@
     if (!expanded) return;
     const { item, spacer, previousState } = expanded;
     expanded = undefined;
+    watchViewport(false);
     if (dialog.open) dialog.close();
     document.documentElement.classList.remove('aow-reading-open');
     spacer.replaceWith(item.panel);

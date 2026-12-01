@@ -9,11 +9,11 @@ for(const [p,count] of Object.entries(pages)) {
   assert.equal([...html.matchAll(/data-window-panel=/g)].length,count);
   assert.equal([...html.matchAll(/class="lights" aria-hidden="true"/g)].length,count);
   assert(!html.includes('window-panel-button'));
-  assert(html.includes('/assets/window-panels.js?v=4') && html.includes('/assets/window-panels.css?v=1'));
+  assert(html.includes('/assets/window-panels.js?v=5') && html.includes('/assets/window-panels.css?v=2'));
 }
 let active;
 class E {
-  constructor(tag='div') { this.tagName=tag.toUpperCase(); this.children=[]; this.dataset={}; this.style={}; this.attrs={}; this.events={}; this.id=''; }
+  constructor(tag='div') { this.tagName=tag.toUpperCase(); this.children=[]; this.dataset={}; this.style={setProperty(k,v){this[k]=v;}}; this.attrs={}; this.events={}; this.id=''; }
   get firstElementChild(){ return this.children[0]; }
   append(...items) { for(const item of items) { item.remove(); item.parent=this; this.children.push(item); } }
   remove() { if(this.parent) { this.parent.children.splice(this.parent.children.indexOf(this),1); this.parent=null; } }
@@ -34,10 +34,19 @@ class E {
 const nodes=[];
 const doc=new E();
 const win=new E();
+const viewportListeners = new Map(), frames = new Map();
+let nextFrame = 0;
+win.visualViewport = {
+  width: 214, height: 408, offsetLeft: 31, offsetTop: 15,
+  addEventListener(name, handler) { viewportListeners.set(name, handler); },
+  removeEventListener(name, handler) { if (viewportListeners.has(name)) assert.equal(viewportListeners.get(name), handler); viewportListeners.delete(name); }
+};
+win.requestAnimationFrame = handler => { frames.set(++nextFrame, handler); return nextFrame; };
+win.cancelAnimationFrame = id => { assert(frames.delete(id)); };
 const location={origin:'https://site.example',pathname:'/',search:'',hash:''};
 doc.createElement=(tag)=>new E(tag);
 doc.querySelectorAll=()=>nodes;
-doc.documentElement={classList:new Set()};
+doc.documentElement={classList:new Set(),clientWidth:320,clientHeight:620};
 doc.documentElement.classList.remove=(x)=>doc.documentElement.classList.delete(x);
 doc.body=new E('body');
 for(const [i,name] of ['Homepage console','Signal desk'].entries()) {
@@ -62,8 +71,24 @@ run(minimize,'click');
 run(maximize,'click');
 assert(modal.open && !body.hidden);
 assert.equal(place.children[0].style.blockSize, '47px');
+assert.equal(modal.style['--reading-visible-width'], '214px');
+assert.equal(modal.style['--reading-visible-right'], '75px');
+assert.equal(modal.style['--reading-visible-bottom'], '197px');
+win.visualViewport.offsetLeft = 53;
+viewportListeners.get('scroll')();
+viewportListeners.get('resize')();
+assert.equal(frames.size, 1);
+const scheduled = frames.get(nextFrame);
+frames.delete(nextFrame);
+scheduled();
+assert.equal(modal.style['--reading-visible-left'], '53px');
+assert.equal(modal.style['--reading-visible-right'], '53px');
+viewportListeners.get('resize')();
+assert.equal(frames.size, 1);
 run(exit,'click');
 assert(!modal.open && body.hidden && active===maximize);
+assert.equal(viewportListeners.size, 0);
+assert.equal(frames.size, 0);
 assert.equal(minimize.attrs['aria-expanded'], 'false');
 assert.equal(minimize.attrs['aria-label'], 'Restore Homepage console');
 run(maximize,'click');

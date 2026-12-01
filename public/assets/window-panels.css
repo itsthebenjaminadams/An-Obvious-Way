@@ -60,15 +60,20 @@
   text-underline-offset: .2em;
 }
 
-.window-panel-exit { margin-inline-start: auto; }
+.window-panel-exit { margin-inline-start: auto; max-width: 100%; }
 
 html.aow-reading-open { overflow: hidden; }
 
 .window-reading-mode {
-  width: calc(100% - 1rem);
+  position: fixed;
+  inset: var(--reading-visible-top, 0px) var(--reading-visible-right, 0px)
+    var(--reading-visible-bottom, 0px) var(--reading-visible-left, 0px);
+  width: calc(var(--reading-visible-width, 100%) - 1rem);
   max-width: 75rem;
-  height: calc(100% - 1rem);
+  height: calc(var(--reading-visible-height, 100%) - 1rem);
   max-height: none;
+  margin: auto;
+  overflow: auto;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: .8rem;
@@ -92,6 +97,9 @@ html.aow-reading-open { overflow: hidden; }
   position: sticky;
   top: 0;
   z-index: 3;
+  flex-wrap: wrap;
+  column-gap: .6rem;
+  row-gap: 0;
   padding-inline: .75rem;
 }
 
