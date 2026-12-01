@@ -134,3 +134,7 @@
   }
 }
 
+@media (max-width: 460px) {
+  .has-resize .portfolio-fold-button-track { width: 2.1rem; }
+  .has-resize .portfolio-fold-marker { inset-inline-start: 3.05rem; }
+}
