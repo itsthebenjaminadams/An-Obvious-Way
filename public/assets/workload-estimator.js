@@ -16,6 +16,7 @@
   if (!minutes || !runs || !period || !result) return;
   const canShare = handoff && copy && manual && summary && status;
   let copyOperation = 0;
+  let estimateState = 'empty';
 
   function resetSummary() {
     if (!canShare) return;
@@ -37,6 +38,7 @@
 
   function calculate() {
     resetSummary();
+    estimateState = 'empty';
     if (!form.checkValidity()) { result.textContent = ''; return; }
     const monthly = period.value === 'month';
     const unit = monthly ? 'month' : 'week';
@@ -47,6 +49,7 @@
       result.textContent = `That adds up to more than ${maxHours} hours in a ${unit}. Check the minutes and runs for one person.`;
       return;
     }
+    estimateState = 'calculated';
     result.textContent = monthly
       ? `${duration(total)} per month. ${duration(total * 12)} over 12 months at the same pace.`
       : `${duration(total)} per week. ${duration(total * 4)} over four weeks.`;
@@ -59,12 +62,21 @@
     event.preventDefault();
     calculate();
   });
-  const clear = () => {
+  form.addEventListener('input', ({ target }) => {
+    if (target !== minutes && target !== runs && target !== period) return;
+    resetSummary();
+    if (estimateState === 'calculated') {
+      estimateState = 'changed';
+      result.textContent = 'Inputs changed. Choose Calculate current workload to update the summary.';
+    } else if (estimateState === 'empty') {
+      result.textContent = '';
+    }
+  });
+  form.addEventListener('reset', () => {
+    estimateState = 'empty';
     result.textContent = '';
     resetSummary();
-  };
-  form.addEventListener('input', clear);
-  form.addEventListener('reset', clear);
+  });
   example?.addEventListener('click', () => {
     minutes.value = '90';
     runs.value = '1';
