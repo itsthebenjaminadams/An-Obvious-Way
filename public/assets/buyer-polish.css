@@ -45,3 +45,5 @@
 .handoff-checklist input { margin:0; flex:none; accent-color:var(--accent); }
 .handoff-checklist input:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
 .handoff-checklist [role="status"]:not([hidden]) { margin-block:.4rem 0; }
+
+.buyer-draft .draft-hint { margin:0 0 .25rem; }

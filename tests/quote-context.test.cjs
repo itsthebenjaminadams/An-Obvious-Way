@@ -18,7 +18,7 @@ test('all four topics offer a progressive native link to the optional quote comp
  }
 });
 test('link, return, reset, and workload keep the chosen service without discarding text',()=>{
- const keys=['topic','need','result','need-length','result-length','import','workload','remove','preview','text','status','copy','save','return'];
+ const keys=['topic','need','result','need-length','result-length','need-hint','result-hint','import','workload','remove','preview','text','status','copy','save','return'];
  const fields=Object.fromEntries(keys.map(x=>[x,node()]));
  fields.topic.value='general';
  const entries=['general','support','web','automation','invalid'].map(draftTopicLink=>node({dataset:{draftTopicLink}}));
@@ -32,11 +32,16 @@ test('link, return, reset, and workload keep the chosen service without discardi
   sessionStorage:{getItem:()=>imported,removeItem(){consumed=true;}}
  });
  assert(consumed);assert.equal(fields.topic.value,'automation');assert.equal(fields.import.hidden,false);
+ assert.match(fields['need-hint'].textContent,/spreadsheet/);
+ assert.match(fields['result-hint'].textContent,/flagged for review/);
+ assert.equal(fields.need.value,'');
  fields.need.value='Make a quote button usable.';
  entries[2].handlers.click({button:0,metaKey:true});
  assert.equal(fields.topic.value,'automation');
  entries[2].handlers.click({button:0});
  assert.equal(fields.topic.value,'web');assert.equal(fields.return.href,'#quote-web');assert.equal(fields.import.hidden,true);
+ assert.match(fields['need-hint'].textContent,/quote button/);
+ assert.equal(fields.need.value,'Make a quote button usable.');
  form.handlers.submit({preventDefault(){prevention++;}});
  assert.match(fields.text.value,/Subject: AOW quote request: Web development/);
  assert.doesNotMatch(fields.text.value,/Current workload/);
@@ -122,7 +127,7 @@ test('draft limits are exposed without native paste clipping',()=>{
   const field=html.match(new RegExp('<textarea id="draft-'+key+'"[^>]*>'))?.[0];
   assert.ok(field);
   assert.doesNotMatch(field,/maxlength=/);
-  assert.match(field,new RegExp('aria-describedby="draft-'+key+'-length"'));
+  assert.match(field,new RegExp('aria-describedby="draft-'+key+'-hint draft-'+key+'-length"'));
  }
 });
 

@@ -50,7 +50,23 @@
   const returnLabels = new Map([
     ['general','general'], ['support','tech support'], ['web','website'], ['automation','automation']
   ]);
+  const promptExamples = new Map([
+    ['general', ['I’m not sure if I need a fix or a new setup.',
+      'I’d like to know what to tackle first.']],
+    ['support', ['My Windows laptop drops Wi-Fi during video calls.',
+      'I can get through a video call without reconnecting.']],
+    ['web', ['On phones, customers can’t find my quote button.',
+      'A customer can find the quote button and use it from their phone.']],
+    ['automation', ['Every Friday I clean up a spreadsheet and total the hours by job.',
+      'I can go from the weekly export to totals, with unusual rows flagged for review.']]
+  ]);
+  const needHint = pick('need-hint'), resultHint = pick('result-hint');
   function syncTopic() {
+    const [needExample, resultExample] = promptExamples.get(topic.value) || promptExamples.get('general');
+    for (const [hint, example] of [[needHint, needExample], [resultHint, resultExample]]) {
+      const text = `Example: “${example}”`;
+      if (hint && hint.textContent !== text) hint.textContent = text;
+    }
     imported.hidden = !workload.value || topic.value !== 'automation';
     if (!back) return;
     const label = returnLabels.get(topic.value);
