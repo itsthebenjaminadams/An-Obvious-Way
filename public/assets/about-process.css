@@ -43,3 +43,10 @@
 .about-process .handoff-checklist li::after { content:none; }
 .about-process .handoff-checklist label { display:flex; overflow-wrap:anywhere; }
 .about-process .handoff-checklist input[type="checkbox"] { width:auto; padding:0; }
+
+.handoff-worksheet-text { margin-top:.65rem; }
+.handoff-worksheet-text label { font-weight:700; }
+.handoff-worksheet-text textarea {
+  display:block; box-sizing:border-box; width:100%; min-width:0; max-width:100%;
+  margin-top:.35rem; resize:vertical; overflow-wrap:anywhere;
+}

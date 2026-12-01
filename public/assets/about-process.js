@@ -28,7 +28,19 @@
     return count === checks.length ? 'All checks marked.' : `${count} of ${checks.length} checks marked.`;
   }
 
-  function sync() { status.textContent = progress(); }
+  const download = list.querySelector('[data-handoff-download]');
+  const help = list.querySelector('#handoff-download-help');
+  const toggle = list.querySelector('[data-handoff-text-toggle]');
+  const panel = list.querySelector('#handoff-worksheet-text-panel');
+  const field = list.querySelector('#handoff-worksheet-text');
+  const checkLabels = checks.map(input => input.closest('label')?.textContent.trim());
+  const canBuildWorksheet = checkLabels.every(Boolean);
+  const canViewWorksheet = canBuildWorksheet && toggle && panel && field?.readOnly;
+
+  function sync() {
+    status.textContent = progress();
+    if (canViewWorksheet && !panel.hidden) field.value = worksheetText();
+  }
   for (const check of checks) {
     check.hidden = false;
     check.addEventListener('change', sync);
@@ -42,15 +54,8 @@
   });
   sync();
 
-  const download = list.querySelector('[data-handoff-download]');
-  const help = list.querySelector('#handoff-download-help');
-  const checkLabels = checks.map(input => input.closest('label')?.textContent.trim());
-  if (!download || !help || !('download' in document.createElement('a')) ||
-      typeof URL.createObjectURL !== 'function' || checkLabels.some(label => !label)) return;
-  download.hidden = false;
-  help.hidden = false;
-  download.addEventListener('click', () => {
-    const lines = [
+  function worksheetText() {
+    return [
       'AOW project handoff worksheet',
       '',
       'Project or task:',
@@ -67,11 +72,36 @@
       '',
       'https://anobviousway.com/about/#handoff-check',
       ''
-    ];
+    ].join('\n');
+  }
+
+  function revealWorksheet() {
+    field.value = worksheetText();
+    panel.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+  if (canViewWorksheet) {
+    toggle.hidden = false;
+    if (help) help.hidden = false;
+    toggle.addEventListener('click', () => {
+      if (panel.hidden) revealWorksheet();
+      else {
+        if (document.activeElement === field) toggle.focus();
+        panel.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  if (!canBuildWorksheet || !download || !('download' in document.createElement('a')) ||
+      typeof URL.createObjectURL !== 'function') return;
+  download.hidden = false;
+  if (help) help.hidden = false;
+  download.addEventListener('click', () => {
     const link = document.createElement('a');
     let url;
     try {
-      url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }));
+      url = URL.createObjectURL(new Blob([worksheetText()], { type: 'text/plain;charset=utf-8' }));
       link.href = url;
       link.download = 'aow-project-handoff.txt';
       link.hidden = true;
@@ -79,7 +109,15 @@
       link.click();
       status.textContent = `Worksheet download started. ${progress()}`;
     } catch {
-      status.textContent = `Couldn’t start the download. ${progress()}`;
+      if (canViewWorksheet) {
+        const focused = document.activeElement === download;
+        revealWorksheet();
+        if (focused) {
+          field.focus();
+          field.select();
+        }
+        status.textContent = 'Couldn’t start the download. You can copy the worksheet text instead.';
+      } else status.textContent = `Couldn’t start the download. ${progress()}`;
     } finally {
       link.remove();
       if (url) window.setTimeout(() => URL.revokeObjectURL(url), 1000);

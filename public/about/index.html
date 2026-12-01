@@ -18,8 +18,8 @@
   <meta name="twitter:image:alt" content="An Obvious Way terminal mark on a radar grid. Tech support, websites and automation.">
   <link rel="stylesheet" href="/assets/quick-find.css?v=3">
   <script src="/assets/quick-find.js?v=22" defer></script>
-  <link rel="stylesheet" href="/assets/about-process.css?v=2">
-  <script src="/assets/about-process.js?v=3" defer></script>
+  <link rel="stylesheet" href="/assets/about-process.css?v=3">
+  <script src="/assets/about-process.js?v=4" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/window-panels.css?v=2">
   <script src="/assets/window-panels.js?v=5" defer></script>
@@ -73,9 +73,15 @@
               </ul>
               <div class="handoff-worksheet-actions">
                 <button class="btn secondary" type="button" data-handoff-download aria-describedby="handoff-download-help" hidden>Download worksheet</button>
+                <button class="btn secondary" type="button" data-handoff-text-toggle aria-expanded="false" aria-controls="handoff-worksheet-text-panel" aria-describedby="handoff-download-help" hidden>View worksheet text</button>
                 <button class="btn secondary" type="button" data-handoff-reset hidden>Reset checks</button>
               </div>
               <p class="small" id="handoff-download-help" hidden>Keep a text copy of your checks with space for test notes. Nothing is sent.</p>
+              <div class="handoff-worksheet-text" id="handoff-worksheet-text-panel" hidden>
+                <label for="handoff-worksheet-text">Worksheet text</label>
+                <p class="small" id="handoff-copy-help">Select and copy the text, then paste it into your own notes.</p>
+                <textarea id="handoff-worksheet-text" aria-describedby="handoff-copy-help" rows="8" readonly spellcheck="false"></textarea>
+              </div>
               <p class="small" role="status" aria-atomic="true" hidden></p>
             </fieldset>
             <p><a class="text-link" href="/portfolio/#live-quote-proof">Try a real website check</a></p>

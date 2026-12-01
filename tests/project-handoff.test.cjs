@@ -18,7 +18,7 @@ test('customers can go from Services to project handoff guidance to the real cas
 test('the exact handoff fragment opens its disclosure without stealing focus or overriding cached history', () => {
   const { runInNewContext } = require('node:vm');
   const source = readFileSync(join(__dirname, '../public/assets/about-process.js'), 'utf8');
-  assert.match(page('about'), /<script src="\/assets\/about-process\.js\?v=3" defer><\/script>/);
+  assert.match(page('about'), /<script src="\/assets\/about-process\.js\?v=4" defer><\/script>/);
 
   const start = hash => {
     const listeners = {};
@@ -49,11 +49,14 @@ test('the exact handoff fragment opens its disclosure without stealing focus or 
 
 test('worksheet controls are local, script-gated, and do not replace the checklist', () => {
   const about = page('about');
-  assert.match(about, /about-process\.css\?v=2/);
+  assert.match(about, /about-process\.css\?v=3/);
   const fieldset = about.match(/<fieldset class="handoff-checklist"[\s\S]+?<\/fieldset>/)?.[0];
   assert.ok(fieldset);
   assert.match(fieldset,/type="button" data-handoff-download[^>]* hidden>Download worksheet/);
   assert.match(fieldset,/type="button" data-handoff-reset hidden>Reset checks/);
+  assert.match(fieldset, /data-handoff-text-toggle aria-expanded="false" aria-controls="handoff-worksheet-text-panel"[^>]* hidden>/);
+  assert.match(fieldset, /id="handoff-worksheet-text-panel" hidden>/);
+  assert.match(fieldset, /id="handoff-worksheet-text"[^>]* readonly/);
   assert.equal(fieldset.match(/type="checkbox"/g).length,3);
   assert.doesNotMatch(fieldset,/type="submit"|mailto:|formaction=/);
 });
