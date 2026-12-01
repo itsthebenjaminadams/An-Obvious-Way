@@ -61,13 +61,19 @@
       'I can go from the weekly export to totals, with unusual rows flagged for review.']]
   ]);
   const needHint = pick('need-hint'), resultHint = pick('result-hint');
+  const importNotice = document.querySelector('[data-draft-import-entry]');
+  function syncImport() {
+    const available = Boolean(workload.value);
+    imported.hidden = !available || topic.value !== 'automation';
+    if (importNotice) importNotice.hidden = !available;
+  }
   function syncTopic() {
     const [needExample, resultExample] = promptExamples.get(topic.value) || promptExamples.get('general');
     for (const [hint, example] of [[needHint, needExample], [resultHint, resultExample]]) {
       const text = `Example: “${example}”`;
       if (hint && hint.textContent !== text) hint.textContent = text;
     }
-    imported.hidden = !workload.value || topic.value !== 'automation';
+    syncImport();
     if (!back) return;
     const label = returnLabels.get(topic.value);
     back.href = label ? '#quote-' + topic.value : '#quote-choices';
@@ -96,7 +102,7 @@
   }
   function clearImport() {
     workload.value = '';
-    imported.hidden = true;
+    syncImport();
   }
   if (location.hash === '#quote-automation') {
     const paths = new URLSearchParams(location.search).getAll('from');
@@ -107,10 +113,7 @@
         if (candidate && candidate.length < 240 && /^Current workload for one person: [\d,a-z ()]+(?:week|month)\)\. Estimate of time spent today, not savings\.$/.test(candidate)) {
           workload.value = candidate;
           topic.value = 'automation';
-          imported.hidden = false;
           status.textContent = 'Workload summary added for this visit. Nothing was sent.';
-          const entry = document.querySelector('[data-draft-import-entry]');
-          if (entry) entry.hidden = false;
         }
       } catch { /* The original quote choices remain available. */ }
     }
@@ -245,16 +248,24 @@
   }
   window.addEventListener('hashchange', () => applyLinkedTopic(true));
 
-  for (const entry of document.querySelectorAll('[data-draft-entry]')) {
-    entry.hidden = false;
-    const chosen = entry.dataset.draftTopicLink;
-    if (!subjects.has(chosen)) continue;
+  function connectEntry(entry, chosen) {
+    if (!entry || !subjects.has(chosen)) return;
     entry.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       chooseTopic(chosen); // A repeat visit preserves an existing preview.
-      if (linkedTopics.get(location.hash) === chosen) applyLinkedTopic(true);
+      if (linkedTopics.get(location.hash) === chosen) {
+        // A repeat activation is already at this URL; let the visible heading
+        // keep focus instead of a native jump to the empty hash marker.
+        event.preventDefault();
+        applyLinkedTopic(true);
+      }
     });
   }
+  for (const entry of document.querySelectorAll('[data-draft-entry]')) {
+    entry.hidden = false;
+    connectEntry(entry, entry.dataset.draftTopicLink);
+  }
+  connectEntry(importNotice?.querySelector('a'), 'automation');
   section.hidden = false;
   applyLinkedTopic(true);
 })();
