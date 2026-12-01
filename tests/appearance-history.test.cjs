@@ -124,3 +124,19 @@ test('motion switch explains a device override without replacing the local choic
   assert.equal(state.textContent, 'FX OFF');
   assert.equal(control.hidden, true);
 });
+
+test('Escape skips the intro only when unhandled and outside text composition', () => {
+  const { document, control, intro } = load();
+  for (const event of [{defaultPrevented:true}, {isComposing:true}, {keyCode:229}]) {
+    document.emit('keydown', {key:'Escape', ...event});
+    assert.equal(intro.hidden, false);
+    assert.equal(control.textContent, 'Skip intro');
+  }
+  document.emit('keydown', {key:'Escape'});
+  assert.equal(intro.hidden, true);
+  assert.equal(control.textContent, 'Replay intro');
+  control.emit('click');
+  assert.equal(intro.hidden, false);
+  control.emit('click');
+  assert.equal(intro.hidden, true);
+});
