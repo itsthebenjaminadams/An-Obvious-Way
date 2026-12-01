@@ -142,7 +142,11 @@ function setupIntro(motion) {
   syncMotion();
   motion.listen(syncMotion);
   button.addEventListener('click', () => playing ? finish() : start());
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') finish(); });
+  document.addEventListener('keydown', event => {
+    // A foreground control or text composition can own Escape.
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+    finish();
+  });
   window.addEventListener('pagehide', finish);
   window.addEventListener('pageshow', event => { if (event.persisted) start(); });
   start();
