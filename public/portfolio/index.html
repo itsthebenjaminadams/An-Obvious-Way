@@ -20,8 +20,8 @@
   <script src="/assets/quick-find.js?v=22" defer></script>
   <link rel="stylesheet" href="/assets/support-puzzle.css?v=2">
   <script src="/assets/support-puzzle.js?v=2" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=6">
-  <script src="/assets/portfolio-storefront.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=7">
+  <script src="/assets/portfolio-storefront.js?v=6" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/window-panels.css?v=2">
   <script src="/assets/window-panels.js?v=5" defer></script>
@@ -74,7 +74,7 @@
               <span class="fold-proof-status" role="status" aria-atomic="true"></span>
             </div>
             <div class="fold-proof-resize" data-fold-resize hidden>
-              <p id="fold-height-help" class="small">Move the bottom edge, then compare Before and After at the same height. This is a model of the measured 1265 px width, not a preview of other widths.</p>
+              <p id="fold-height-help" class="small">Move the bottom edge, then compare Before and After at the same height. The bar shows how much of the button fits. This is a model at the measured 1265 px width, with rounded positions.</p>
               <div class="fold-proof-presets" role="group" aria-label="Window height presets">
                 <button type="button" data-fold-height="420" aria-pressed="false">Short · 420 px</button>
                 <button type="button" data-fold-height="537" aria-pressed="true">Measured · 537 px</button>
@@ -84,17 +84,17 @@
               <input id="fold-height" type="range" min="300" max="820" step="1" value="537" aria-describedby="fold-height-help">
             </div>
             <dl id="fold-proof-stages">
-              <div data-fold-stage="before" data-button-top="674">
+              <div data-fold-stage="before" data-button-top="674" data-button-bottom="722">
                 <dt>Before · Button starts at 674 px</dt>
                 <dd>
-                  <div class="portfolio-fold portfolio-fold-before" aria-hidden="true"><span class="portfolio-fold-copy"></span><span class="portfolio-fold-edge">Bottom of window</span><span class="portfolio-fold-marker">Quote button</span></div>
+                  <div class="portfolio-fold portfolio-fold-before" aria-hidden="true"><span class="portfolio-fold-copy"></span><span class="portfolio-fold-edge">Bottom of window</span><span class="portfolio-fold-button-track"></span><span class="portfolio-fold-marker">Quote button</span></div>
                   <span data-fold-outcome>Scroll to reach the button.</span>
                 </dd>
               </div>
-              <div data-fold-stage="after" data-button-top="343">
+              <div data-fold-stage="after" data-button-top="343" data-button-bottom="391">
                 <dt>After · Button starts at 343 px</dt>
                 <dd>
-                  <div class="portfolio-fold portfolio-fold-after" aria-hidden="true"><span class="portfolio-fold-copy"></span><span class="portfolio-fold-edge">Bottom of window</span><span class="portfolio-fold-marker">Quote button</span></div>
+                  <div class="portfolio-fold portfolio-fold-after" aria-hidden="true"><span class="portfolio-fold-copy"></span><span class="portfolio-fold-edge">Bottom of window</span><span class="portfolio-fold-button-track"></span><span class="portfolio-fold-marker">Quote button</span></div>
                   <span data-fold-outcome>Whole button visible at first load.</span>
                 </dd>
               </div>

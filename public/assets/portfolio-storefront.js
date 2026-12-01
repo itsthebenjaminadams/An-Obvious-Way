@@ -65,15 +65,19 @@
     const stages = stageItems.map(item => ({
       item,
       top: Number(item.dataset.buttonTop),
+      bottom: Number(item.dataset.buttonBottom),
       caption: item.querySelector('[data-fold-outcome]')
     }));
-    if (!slider || !label || stages.some(({top,caption}) => !Number.isFinite(top) || top <= 0 || !caption)) return;
+    if (!slider || !label || stages.some(({top,bottom,caption}) => !Number.isFinite(top) || top <= 0 || !Number.isFinite(bottom) || bottom <= top || !caption)) return;
     const shared = readSharedView(slider);
     if (shared) slider.value = String(shared.height);
     const syncShare = setupViewShare(proof);
     // Map heights to the same vertical scale for both layout diagrams.
     const scale = pixels => `${pixels / 9}%`;
-    for (const {item,top} of stages) item.style.setProperty('--button-top', scale(top));
+    for (const {item,top,bottom} of stages) {
+      item.style.setProperty('--button-top', scale(top));
+      item.style.setProperty('--button-height', scale(bottom - top));
+    }
     function update(announce = false) {
       const px = Number(slider.value);
       proof.style.setProperty('--viewport-bottom', scale(px));
@@ -82,13 +86,20 @@
         preset.setAttribute('aria-pressed', String(Number(preset.dataset.foldHeight) === px));
       }
       let outcome = '';
-      for (const {item,top,caption} of stages) {
+      for (const {item,top,bottom,caption} of stages) {
         const gap = px - top;
-        const result = gap === 0 ? 'Button starts right at the bottom edge.' :
+        const location = gap === 0 ? 'Button starts right at the bottom edge.' :
           `Button starts ${Math.abs(gap)} px ${gap > 0 ? 'above' : 'below'} the bottom edge.`;
-        const full = item.dataset.foldStage === 'after' && px === 537 ? ' Whole button visible at the measured height.' : '';
-        caption.textContent = result + full;
-        item.dataset.foldVisibility = gap > 0 ? 'inside' : gap < 0 ? 'outside' : 'edge';
+        const size = bottom - top;
+        const visible = Math.min(size, Math.max(0, gap));
+        const state = visible === size ? 'full' : visible > 0 ? 'partial' : 'hidden';
+        const detail = state === 'full' ? 'Whole button visible.' :
+          state === 'partial' ? `Partly visible: ${visible} of ${size} px. Scroll to see the whole button.` :
+          'Not visible until you scroll.';
+        const result = `${location} ${detail}`;
+        caption.textContent = result;
+        item.dataset.foldVisibility = state;
+        item.style.setProperty('--button-visible', `${visible / size * 100}%`);
         if (!item.hidden) outcome = result;
       }
       slider.setAttribute('aria-valuetext', `${px} pixels. ${outcome}`);
