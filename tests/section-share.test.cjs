@@ -34,7 +34,7 @@ function simulate(page, id, writeText, { validTarget = true } = {}) {
 test('each offer and walkthrough use a unique live deep link and hidden-without-JS control', () => {
   for (const [path, ids] of [
     ['services', ['tech-support', 'web-development', 'workflow-automation']],
-    ['portfolio', ['live-quote-proof']]
+    ['portfolio', ['live-quote-proof', 'worked-report']]
   ]) {
     const html = read(path + '/index.html');
     assert.match(html, new RegExp('<link rel="canonical" href="https://anobviousway\\.com/' + path + '/">'));

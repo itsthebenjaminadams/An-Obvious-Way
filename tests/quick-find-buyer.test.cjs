@@ -276,3 +276,12 @@ assert.match(servicesMarkup, /id="website-quote-check" tabindex="-1"/);
 assert.match(servicesMarkup, /whose account holds the domain name/);
 assert.match(servicesMarkup, /which charges are one-time, which recur/);
 assert.match(contactMarkup, /href="\/services\/#website-quote-check"/);
+
+require('node:test').test('worked report opens its own proof without repointing other demo or buyer intents', () => {
+  for (const query of ['worked report', 'See the worked report: before and after', 'report before and after', 'Copy link to the worked report']) {
+    assert.deepEqual(Array.from(search(query), result => result.url), ['/portfolio/#worked-report']);
+  }
+  assert.equal(search('report repair challenge')[0].url, '/portfolio/#report-demo-title');
+  assert.equal(search('website before and after')[0].url, '/portfolio/#featured-project');
+  assert.equal(search('worked report without spreadsheets').length, 0);
+});
