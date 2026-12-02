@@ -52,3 +52,17 @@
   .service-offers > h2 { font-size: 1.3rem; margin-bottom: .65rem; }
   .service-comparison { grid-template-columns: 1fr; }
 }
+
+/* Keep enlarged labels and copy inside the service cards on narrow screens. */
+.service-offers .card,
+.service-comparison a,
+.service-finder .finder-answer {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.service-offers .service-pathways > a,
+.service-finder .finder-answer .btn {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}

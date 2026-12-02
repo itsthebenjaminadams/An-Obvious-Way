@@ -52,3 +52,14 @@
 .quick-find-panel>.quick-find-utility{margin-top:.35rem}
 .quick-find-examples:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.32rem;margin-top:.55rem}
 .quick-find-examples>span{flex-basis:100%;color:var(--muted)}
+
+/* Let the appearance controls move below Find instead of covering it at larger text sizes. */
+@media (max-width: 850px) {
+ .top { container-type: inline-size; }
+ @container (max-width: 18rem) {
+  .nav:has(.quick-find-brand) { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .nav .quick-find-brand { flex: 0 1 auto; max-inline-size: 100%; }
+  .nav .settings { max-inline-size: 100%; flex-wrap: wrap; margin-inline-start: auto; }
+  .nav .links { order: 1; flex: 1 0 100%; min-inline-size: 0; }
+ }
+}
