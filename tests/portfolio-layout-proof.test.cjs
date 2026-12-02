@@ -103,7 +103,7 @@ test('Measured window model holds the height when changing layouts and handles e
 
 test('shared proof uses a dedicated local copy control and leaves the native link path alone', () => {
   const portfolio = read('portfolio/index.html');
-  assert.match(portfolio, /portfolio-storefront\.js\?v=6/);
+  assert.match(portfolio, /portfolio-storefront\.js\?v=7/);
   assert.match(portfolio, /<div class="section-share" data-fold-share hidden>/);
   assert.match(portfolio, /<input id="fold-share-url" type="url" readonly data-fold-share-url>/);
   assert.match(portfolio, /href="\/contact\/#quote-web">Discuss a fix for your site/);

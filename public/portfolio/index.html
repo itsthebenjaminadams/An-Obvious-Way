@@ -17,11 +17,11 @@
   <meta name="twitter:image" content="https://anobviousway.com/assets/aow-social.jpg">
   <meta name="twitter:image:alt" content="An Obvious Way terminal mark on a radar grid. Tech support, websites and automation.">
   <link rel="stylesheet" href="/assets/quick-find.css?v=3">
-  <script src="/assets/quick-find.js?v=22" defer></script>
+  <script src="/assets/quick-find.js?v=23" defer></script>
   <link rel="stylesheet" href="/assets/support-puzzle.css?v=2">
   <script src="/assets/support-puzzle.js?v=2" defer></script>
   <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=8">
-  <script src="/assets/portfolio-storefront.js?v=6" defer></script>
+  <script src="/assets/portfolio-storefront.js?v=7" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/window-panels.css?v=2">
   <script src="/assets/window-panels.js?v=5" defer></script>
@@ -292,6 +292,7 @@
         <details class="quote-template" data-report-worked>
           <summary>See the worked report: before and after</summary>
           <div class="quote-template-inner report-result">
+            <h4 id="worked-report" tabindex="-1">What changed in the sample</h4>
             <p><strong>First run:</strong> <span data-worked-original="3,3,6.75">3 included, 3 flagged, 6.75 total hours.</span> Flagged rows are held out of the total, not silently corrected.</p>
             <ul class="report-flags">
               <li><strong>Dispatch:</strong> The owner is blank. After confirming who did the work, assign Cameron.</li>
@@ -300,6 +301,14 @@
             </ul>
             <p><strong>After those sample fixes:</strong> <span data-worked-repaired="6,0,11.25">6 included, 0 flagged, 11.25 total hours.</span></p>
             <p class="small">The automation finds what needs review. A person confirms missing facts. Opening this example doesn’t change the interactive report.</p>
+            <div class="section-share" data-section-share="worked-report" hidden>
+              <button type="button" data-section-share-copy>Copy link to the worked report</button>
+              <span class="small section-share-status" role="status" data-section-share-status></span>
+              <div class="section-share-fallback" data-section-share-fallback hidden>
+                <label class="small" for="share-worked-report-url">Link to the worked report</label>
+                <input id="share-worked-report-url" type="url" readonly data-section-share-url>
+              </div>
+            </div>
           </div>
         </details>
         <div class="portfolio-lab-next">

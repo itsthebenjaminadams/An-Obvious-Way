@@ -5,6 +5,20 @@
 
   function openLinkedDemo() {
     const hash = window.location.hash;
+    if (hash === '#worked-report') {
+      const heading = document.getElementById('worked-report');
+      const example = heading?.closest('[data-report-worked]');
+      const lab = example?.closest('details[data-portfolio-lab]');
+      if (!heading || !example || !lab) return;
+      lab.open = true;
+      example.open = true;
+      window.requestAnimationFrame(() => {
+        if (window.location.hash !== hash || !lab.open || !example.open) return;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
+      return;
+    }
     if (!demoHashes.has(hash)) return;
     const summary = document.getElementById(hash.slice(1));
     const disclosure = summary?.closest('details[data-portfolio-lab]');
