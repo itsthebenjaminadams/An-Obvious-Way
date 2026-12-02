@@ -20,8 +20,8 @@
   <script src="/assets/quick-find.js?v=23" defer></script>
   <link rel="stylesheet" href="/assets/support-puzzle.css?v=2">
   <script src="/assets/support-puzzle.js?v=2" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=9">
-  <script src="/assets/portfolio-storefront.js?v=7" defer></script>
+  <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=10">
+  <script src="/assets/portfolio-storefront.js?v=8" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/window-panels.css?v=2">
   <script src="/assets/window-panels.js?v=5" defer></script>
@@ -67,7 +67,7 @@
           <h3 id="short-laptop-proof" tabindex="-1">The quote button fits on a shorter laptop screen</h3>
           <p>Once the quote flow worked, the next fix was making it easier to find. At the same browser size (1265 × 537), the entire quote button went from below the first screen to visible without scrolling.</p>
           <figure class="portfolio-layout-figure" data-fold-proof>
-            <figcaption>Before and after layout diagrams, not screenshots.</figcaption>
+            <figcaption>Before and after layout diagrams, not screenshots. In this model, the whole quote button first fits at 722 px Before and 391 px After.</figcaption>
             <div class="fold-proof-switch" role="group" aria-label="Compare the two layouts" hidden>
               <button type="button" data-fold-select="before" aria-pressed="false" aria-controls="fold-proof-stages">Before</button>
               <button type="button" data-fold-select="after" aria-pressed="true" aria-controls="fold-proof-stages">After</button>
@@ -82,6 +82,10 @@
               </div>
               <div class="fold-proof-label"><label for="fold-height">Simulated window height</label><span aria-hidden="true" data-fold-height-label>537 px</span></div>
               <input id="fold-height" type="range" min="300" max="820" step="1" value="537" aria-describedby="fold-height-help">
+              <div class="fold-proof-presets" role="group" aria-label="Jump to the smallest height where the whole button fits" data-fold-fit-points hidden>
+                <button type="button" data-fold-fit="before" aria-pressed="false" aria-controls="fold-proof-stages"></button>
+                <button type="button" data-fold-fit="after" aria-pressed="false" aria-controls="fold-proof-stages"></button>
+              </div>
             </div>
             <div class="fold-proof-key" aria-hidden="true">
               <span><i class="fold-proof-key-edge"></i>Window edge</span>

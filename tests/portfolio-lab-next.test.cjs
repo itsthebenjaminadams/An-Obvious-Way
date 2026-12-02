@@ -21,7 +21,7 @@ test('each optional lab has matching service scope and direct quote links', () =
     assert.ok(contact.includes('id="quote-' + topic + '" tabindex="-1"'));
   }
   assert.match(portfolio, /href="\/contact\/#quote-choices">Choose a quote template<\/a>, including “Not sure yet\.”/);
-  assert.match(portfolio, /portfolio-storefront\.css\?v=9/);
+  assert.match(portfolio, /portfolio-storefront\.css\?v=10/);
   const css = load('assets/portfolio-storefront.css');
   assert.match(css, /\.portfolio-lab-next \.btn\{[^}]*min-height:44px/);
   assert.match(css, /\.portfolio-live-link\{[^}]*min-height:44px/);
