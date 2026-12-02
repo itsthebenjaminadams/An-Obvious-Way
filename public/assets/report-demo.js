@@ -62,6 +62,9 @@
   const status = get('status');
   const cleaned = get('cleaned');
   const flags = get('flags');
+  const findings = get('findings');
+  const reviewActions = get('review-actions');
+  const reviewButtons = Array.from(demo.querySelectorAll('[data-report-review]'));
   const acceptedCount = get('accepted');
   const flaggedCount = get('flagged');
   const hours = get('hours');
@@ -82,6 +85,28 @@
     const el = document.createElement(tag);
     el.textContent = text;
     return el;
+  }
+
+  function focusReview(target) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+
+  for (const button of reviewButtons) {
+    if (findings) button.addEventListener('click', () => focusReview(findings));
+  }
+
+  function flagItem({ job, problems }) {
+    const item = makeText('li', job + ': ' + problems.join('; ') + '.');
+    const selection = repairs.find(control => control.dataset.job === job);
+    if (!selection) return item;
+    const action = makeText('button', 'Edit ' + job);
+    action.type = 'button';
+    action.className = 'btn secondary report-fix-row';
+    action.setAttribute('aria-controls', selection.id);
+    action.addEventListener('click', () => focusReview(selection));
+    item.append(action);
+    return item;
   }
 
   let applied = null;
@@ -115,7 +140,15 @@
       return row;
     });
     cleaned.replaceChildren(...cleanRows);
-    flags.replaceChildren(...summary.flagged.map(({ job, problems }) => makeText('li', job + ': ' + problems.join('; ') + '.')));
+    flags.replaceChildren(...summary.flagged.map(flagItem));
+    if (findings && reviewActions) {
+      const count = summary.flagged.length;
+      reviewActions.hidden = count === 0;
+      for (const button of reviewButtons) {
+        button.hidden = count === 0;
+        button.textContent = count === 1 ? 'Review 1 flagged row' : 'Review ' + count + ' flagged rows';
+      }
+    }
     acceptedCount.textContent = summary.accepted.length;
     flaggedCount.textContent = summary.flagged.length;
     hours.textContent = summary.hours;
@@ -174,6 +207,7 @@
       manualCsv.open = false;
     }
     repairPanel.hidden = true;
+    if (reviewActions) reviewActions.hidden = true;
     repairPanel.dataset.cleared = 'false';
     applied = null;
     syncPending();

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090f17"><meta name="description" content="See how An Obvious Way improved its own website so customers can go from choosing a service to starting a quote."><title>Portfolio | AOW - An Obvious Way</title><link rel="stylesheet" href="/assets/style.css?v=12"><script src="/assets/app.js?v=8" defer></script><script src="/assets/report-demo.js?v=5" defer></script><link rel="stylesheet" href="/assets/report-challenge.css?v=2">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090f17"><meta name="description" content="See how An Obvious Way improved its own website so customers can go from choosing a service to starting a quote."><title>Portfolio | AOW - An Obvious Way</title><link rel="stylesheet" href="/assets/style.css?v=12"><script src="/assets/app.js?v=8" defer></script><script src="/assets/report-demo.js?v=6" defer></script><link rel="stylesheet" href="/assets/report-challenge.css?v=3">
   <link rel="canonical" href="https://anobviousway.com/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="An Obvious Way">
@@ -225,6 +225,9 @@
           <button class="btn secondary" type="button" data-report-reset disabled>Reset demo</button>
         </div>
         <p class="small report-announcement" data-report-status role="status" aria-atomic="true"></p>
+        <div class="actions report-review-actions" data-report-review-actions hidden>
+          <button class="btn secondary" type="button" data-report-review aria-controls="report-findings">Review flagged rows</button>
+        </div>
         <fieldset class="report-repair" data-report-repair-panel hidden>
           <legend>Repair challenge</legend>
           <p class="small">Only valid rows count toward the totals. A row needs an owner, non-negative hours with no more than two decimal places, and a status of Done or In progress.</p>
@@ -233,6 +236,11 @@
             <progress id="report-repair-meter" data-report-repair-meter max="3" value="0"></progress>
             <span data-report-repair-count>0 of 3 repaired</span>
           </div>
+          <section class="report-findings" aria-labelledby="report-findings">
+            <h4 id="report-findings" data-report-findings tabindex="-1">Flagged rows in the last run</h4>
+            <ul class="report-flags" data-report-flags></ul>
+            <p class="small report-repair-clear" data-report-clear hidden>No rows flagged in the last run.</p>
+          </section>
           <div class="report-repair-choices">
             <label for="report-repair-dispatch"><strong>Dispatch</strong><span>Set the missing owner</span>
               <select id="report-repair-dispatch" data-report-repair="owner" data-job="Dispatch">
@@ -251,7 +259,9 @@
             </label>
           </div>
           <p class="small report-edit-state" data-report-edit-state role="status" aria-atomic="true"></p>
-          <div class="actions report-repair-actions"><button class="btn primary" type="button" data-report-repair-apply>Apply fixes &amp; rerun</button></div>
+          <div class="actions report-repair-actions"><button class="btn primary" type="button" data-report-repair-apply>Apply fixes &amp; rerun</button>
+            <button class="btn secondary" type="button" data-report-review aria-controls="report-findings" hidden>Review flagged rows</button>
+          </div>
         </fieldset>
         <div class="report-result" data-report-result hidden>
           <div class="report-stream">02 / LAST RUN</div>
@@ -278,9 +288,6 @@
             <div class="field"><label for="report-csv-text">Cleaned sample CSV</label><textarea id="report-csv-text" data-report-csv-text rows="5" readonly></textarea></div>
           </details>
           <p class="small" data-report-csv-status role="status" aria-atomic="true"></p>
-          <h4>Flagged for review</h4>
-          <ul class="report-flags" data-report-flags></ul>
-          <p class="small report-repair-clear" data-report-clear hidden>No rows flagged in the last run.</p>
         </div>
         <noscript>
           <div class="report-result">
