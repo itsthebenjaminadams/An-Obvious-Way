@@ -83,6 +83,20 @@
       caption: item.querySelector('[data-fold-outcome]')
     }));
     if (!slider || !label || stages.some(({top,bottom,caption}) => !Number.isFinite(top) || top <= 0 || !Number.isFinite(bottom) || bottom <= top || !caption)) return;
+    const fitGroup = resize.querySelector('[data-fold-fit-points]');
+    const fitPoints = [...(fitGroup?.querySelectorAll('[data-fold-fit]') || [])].flatMap(button => {
+      const layout = button.dataset.foldFit;
+      const stage = stages.find(({item}) => item.dataset.foldStage === layout);
+      if (!stage || stage.bottom < Number(slider.min) || stage.bottom > Number(slider.max)) return [];
+      const label = layout === 'before' ? 'Before' : 'After';
+      button.textContent = `${label} fits at ${stage.bottom} px`;
+      button.addEventListener('click', () => {
+        slider.value = String(stage.bottom);
+        select(layout, true);
+      });
+      return [{button, stage}];
+    });
+    if (fitGroup && fitPoints.length === stages.length) fitGroup.hidden = false;
     const shared = readSharedView(slider);
     if (shared) slider.value = String(shared.height);
     const syncShare = setupViewShare(proof);
@@ -98,6 +112,9 @@
       label.textContent = `${px} px`;
       for (const preset of presets) {
         preset.setAttribute('aria-pressed', String(Number(preset.dataset.foldHeight) === px));
+      }
+      for (const {button, stage} of fitPoints) {
+        button.setAttribute('aria-pressed', String(!stage.item.hidden && stage.bottom === px));
       }
       let outcome = '';
       for (const {item,top,bottom,caption} of stages) {

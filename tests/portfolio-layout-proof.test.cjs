@@ -60,8 +60,10 @@ test('Measured window model holds the height when changing layouts and handles e
     return stage;
   });
   const controls = node(), status = node(), slider = node(), label = node(), resize = node(), proof = node();
-  slider.value = '537';
-  resize.querySelector = s => s === 'input[type="range"]' ? slider : label;
+  const fitChoices = ['before','after'].map(foldFit=>node({foldFit}));
+  const group = node(); group.hidden = true; group.querySelectorAll = ()=>fitChoices;
+  slider.min = '300'; slider.max = '820'; slider.value = '537';
+  resize.querySelector = s => ({'input[type="range"]':slider,'[data-fold-height-label]':label,'[data-fold-fit-points]':group})[s];
   resize.querySelectorAll = ()=>presets;
   proof.classList = {add(){}};
   proof.querySelector = s => ({'.fold-proof-switch': controls, '.fold-proof-status': status, '[data-fold-resize]': resize})[s];
@@ -70,6 +72,17 @@ test('Measured window model holds the height when changing layouts and handles e
     window:{location:{hash:''}, addEventListener() {}},
     document:{addEventListener() {}, querySelector: () => proof}
   });
+  assert.equal(group.hidden, false);
+  assert.deepEqual(fitChoices.map(b => b.textContent), ['Before fits at 722 px', 'After fits at 391 px']);
+  fitChoices[0].bindings.click();
+  assert.equal(slider.value, '722');
+  assert.equal(stages[0].dataset.foldVisibility, 'full');
+  assert.deepEqual(fitChoices.map(b=>b.attributes['aria-pressed']), ['true','false']);
+  fitChoices[1].bindings.click();
+  assert.equal(slider.value, '391');
+  assert.equal(stages[1].dataset.foldVisibility, 'full');
+  assert.deepEqual(fitChoices.map(b=>b.attributes['aria-pressed']), ['false','true']);
+  presets[1].bindings.click();
   assert.match(stages[1].caption.textContent, /194 px above.*Whole button visible/);
   choices[0].bindings.click();
   assert.match(status.textContent, /^Before: 537 px window.*137 px below/);
@@ -103,7 +116,7 @@ test('Measured window model holds the height when changing layouts and handles e
 
 test('shared proof uses a dedicated local copy control and leaves the native link path alone', () => {
   const portfolio = read('portfolio/index.html');
-  assert.match(portfolio, /portfolio-storefront\.js\?v=7/);
+  assert.match(portfolio, /portfolio-storefront\.js\?v=8/);
   assert.match(portfolio, /<div class="section-share" data-fold-share hidden>/);
   assert.match(portfolio, /<input id="fold-share-url" type="url" readonly data-fold-share-url>/);
   assert.match(portfolio, /href="\/contact\/#quote-web">Discuss a fix for your site/);
