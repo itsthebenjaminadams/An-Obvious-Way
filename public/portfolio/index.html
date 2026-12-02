@@ -201,7 +201,7 @@
       <div class="window-body">
         <div class="tag">INTERACTIVE EXAMPLE / FICTIONAL DATA</div>
         <h3 id="report-workbench-title">Rescue a weekly report</h3>
-        <p>Run the report to find three broken rows. Then choose fictional fixes and rerun it to see how the totals change. The original export stays untouched, and nothing is uploaded, stored, or sent.</p>
+        <p>Try the interactive report, or open the worked example to see the result without making any selections. The original export stays untouched, and nothing is uploaded, stored, or sent.</p>
         <div class="report-input">
           <div class="report-stream">01 / RAW EXPORT</div>
           <p class="small report-scroll-hint">Swipe or scroll the tables sideways to see all columns.</p>
@@ -289,13 +289,19 @@
           </details>
           <p class="small" data-report-csv-status role="status" aria-atomic="true"></p>
         </div>
-        <noscript>
-          <div class="report-result">
-            <div class="report-stream">02 / EXPECTED REPORT</div>
-            <p>The interactive run needs JavaScript. Here’s what the six rows above produce: <strong>3 included, 3 flagged, 6.75 total hours.</strong> Of the included jobs, 2 are done and 1 is in progress.</p>
-            <ul class="report-flags"><li>Dispatch: missing owner.</li><li>Archive: hours must be a non-negative number.</li><li>Reconcile: status must be “Done” or “In progress”.</li></ul>
+        <details class="quote-template" data-report-worked>
+          <summary>See the worked report: before and after</summary>
+          <div class="quote-template-inner report-result">
+            <p><strong>First run:</strong> <span data-worked-original="3,3,6.75">3 included, 3 flagged, 6.75 total hours.</span> Flagged rows are held out of the total, not silently corrected.</p>
+            <ul class="report-flags">
+              <li><strong>Dispatch:</strong> The owner is blank. After confirming who did the work, assign Cameron.</li>
+              <li><strong>Archive:</strong> The export shows −1 hour. Check the source and enter 1.50 hours.</li>
+              <li><strong>Reconcile:</strong> “Held” isn’t a reporting status in this sample. Confirm the work is complete before marking it Done.</li>
+            </ul>
+            <p><strong>After those sample fixes:</strong> <span data-worked-repaired="6,0,11.25">6 included, 0 flagged, 11.25 total hours.</span></p>
+            <p class="small">The automation finds what needs review. A person confirms missing facts. Opening this example doesn’t change the interactive report.</p>
           </div>
-        </noscript>
+        </details>
         <div class="portfolio-lab-next">
           <p>For your own workflow, you can start with one recurring manual task. A sample export is enough to explain it; leave out private records.</p>
           <div class="actions"><a class="btn secondary" href="/services/#workflow-automation">See automation scope and starting price</a><a class="text-link portfolio-live-link" href="/contact/#quote-automation">Get a quote for automation <span aria-hidden="true">↗</span></a></div>

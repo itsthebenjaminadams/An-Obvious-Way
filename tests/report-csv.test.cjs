@@ -20,11 +20,31 @@ test('the fictional CSV exports only accepted rows with correct escaping and num
 });
 
 test('CSV controls are native, inside the initially hidden result, and use no external link', () => {
-  const result = html.slice(html.indexOf('data-report-result hidden>'), html.indexOf('<noscript>'));
+  const result = html.slice(html.indexOf('data-report-result hidden>'), html.indexOf('<details class="quote-template" data-report-worked>'));
   assert.match(result, /<button [^>]*data-report-copy-csv/);
   assert.match(result, /<textarea [^>]*data-report-csv-text[^>]*readonly/);
   assert.match(result, /Fictional data from the last run\. Flagged rows are left out\./);
   assert.doesNotMatch(result, /download=|mailto:|<form/);
   assert.match(source, /navigator\.clipboard\.writeText/);
   assert.match(source, /reset\.addEventListener\('click',[\s\S]*?csvText\.value = ''/);
+});
+
+test('the optional worked example is a native disclosure and its numbers match the sample report', () => {
+  assert.match(html, /<details class="quote-template" data-report-worked>\s*<summary>See the worked report: before and after<\/summary>/);
+  const table = html.match(/<tbody data-report-input>([\s\S]+?)<\/tbody>/)[1];
+  const rows = [...table.matchAll(/<tr>(.*?)<\/tr>/g)].map(([,row]) =>
+    [...row.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map(([,cell]) => cell));
+  const expectTotals = (stage, {accepted, flagged, hours}) => {
+    const marker = html.match(new RegExp('data-worked-' + stage + '="([^"]+)">([^<]+)<'));
+    assert.equal(marker[1], [accepted.length, flagged.length, hours].join(','));
+    assert.equal(marker[2], accepted.length + ' included, ' + flagged.length + ' flagged, ' + hours + ' total hours.');
+  };
+  assert.equal(rows.length, 6);
+  expectTotals('original', summarize(rows));
+  const patches = { Dispatch: [1, 'Cameron'], Archive: [2, '1.50'], Reconcile: [3, 'Done'] };
+  for (const row of rows) if (patches[row[0]]) {
+    const [column, value] = patches[row[0]];
+    row[column] = value;
+  }
+  expectTotals('repaired', summarize(rows));
 });
