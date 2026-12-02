@@ -36,3 +36,10 @@
  color:var(--text);border-inline-start:2px solid var(--accent);padding:.35rem .55rem;
 }
 .report-repair .report-edit-state:not(:empty){margin:.7rem 0 0}
+
+/* Keep the findings beside the repair controls, not below the output table. */
+.report-review-actions,.report-findings{margin:.65rem 0}
+.report-findings h4{margin:.3rem 0}
+.report-findings h4:focus{outline:2px solid var(--accent);outline-offset:3px}
+.report-findings .report-flags li{margin:.4rem 0}
+.report-fix-row{display:flex;width:fit-content;min-height:44px;margin:.25rem 0 .5rem}
