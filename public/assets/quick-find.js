@@ -41,9 +41,13 @@
     [new Set([
       'who owns my website after launch', 'who owns my website', 'who owns my domain',
       'who pays for hosting', 'what should i ask before approving a website quote', 'website ownership',
-      'what to confirm about ownership and hosting'
+      'what to confirm about ownership and hosting', 'i already have a domain',
+      'can i keep my domain', 'can i keep my domain name', 'can i use my existing domain',
+      'can i update my website myself', 'can i edit the site myself', 'can i edit my website myself',
+      'what will i be able to edit', 'are there monthly fees', 'are there monthly website fees',
+      'what website costs are recurring'
     ]), { url: '/services/#website-quote-check', title: 'Before you approve a website quote',
-      description: 'See what to confirm about who owns the domain, who pays recurring costs, and what you receive at handoff.' }],
+      description: 'Know what to ask about keeping your domain, what you can edit, and which bills recur.' }],
     [new Set([
       'quote button below the fold', 'quote button on laptop', 'quote button layout',
       'see the layout change', 'see a website layout before and after'
