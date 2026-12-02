@@ -270,6 +270,20 @@ for (const query of ['Who owns my website after launch?', 'Who pays for hosting?
 for (const query of ['who owns my website after launch in Wix', 'website hosting pricing', 'free website hosting']) {
   assert.equal(search(query).length, 0, query);
 }
+require('node:test').test('common ownership, editing, and recurring-bill questions lead to quote guidance only', () => {
+  for (const query of ['I already have a domain', 'Can I keep my domain?', 'Can I keep my domain name?',
+    'Can I use my existing domain?', 'Can I update my website myself?', 'Can I edit the site myself?',
+    'Can I edit my website myself?', 'What will I be able to edit?', 'Are there monthly fees?',
+    'Are there monthly website fees?', 'What website costs are recurring?']) {
+    assert.deepEqual(Array.from(search(query), result => result.url), ['/services/#website-quote-check'], query);
+  }
+  for (const query of ['Can I keep my domain name and get free unlimited hosting?',
+    'Can I edit my website myself in Wix?', 'Are there monthly website fees with free hosting?']) {
+    assert.equal(search(query).length, 0, query);
+  }
+  assert.equal(search('website price')[0].url, '/services/#web-development');
+});
+
 const servicesMarkup=fs.readFileSync(path.join(__dirname,'../public/services/index.html'),'utf8');
 const contactMarkup=fs.readFileSync(path.join(__dirname,'../public/contact/index.html'),'utf8');
 assert.match(servicesMarkup, /id="website-quote-check" tabindex="-1"/);
