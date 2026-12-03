@@ -34,7 +34,7 @@ test('Switch updates both the visible diagram and accessible state; can be rever
   };
   vm.runInNewContext(read('assets/portfolio-storefront.js'), {
     window:{location:{hash:''}, addEventListener() {}},
-    document:{addEventListener() {}, querySelector: () => proof}
+    document:{addEventListener() {}, querySelector: s => s === '[data-fold-proof]' ? proof : null}
   });
   assert.equal(controls.hidden,false);
   for (const index of [1,0,1]) {
@@ -70,7 +70,7 @@ test('Measured window model holds the height when changing layouts and handles e
   proof.querySelectorAll = s => s === '[data-fold-select]' ? choices : stages;
   vm.runInNewContext(read('assets/portfolio-storefront.js'), {
     window:{location:{hash:''}, addEventListener() {}},
-    document:{addEventListener() {}, querySelector: () => proof}
+    document:{addEventListener() {}, querySelector: s => s === '[data-fold-proof]' ? proof : null}
   });
   assert.equal(group.hidden, false);
   assert.deepEqual(fitChoices.map(b => b.textContent), ['Before fits at 722 px', 'After fits at 391 px']);
@@ -116,7 +116,7 @@ test('Measured window model holds the height when changing layouts and handles e
 
 test('shared proof uses a dedicated local copy control and leaves the native link path alone', () => {
   const portfolio = read('portfolio/index.html');
-  assert.match(portfolio, /portfolio-storefront\.js\?v=11/);
+  assert.match(portfolio, /portfolio-storefront\.js\?v=12/);
   assert.match(portfolio, /<div class="section-share" data-fold-share hidden>/);
   assert.match(portfolio, /<input id="fold-share-url" type="url" readonly data-fold-share-url>/);
   assert.match(portfolio, /href="\/contact\/#quote-web">Discuss a fix for your site/);
