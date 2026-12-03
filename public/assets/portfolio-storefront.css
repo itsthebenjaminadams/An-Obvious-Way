@@ -173,6 +173,8 @@
 }
 [data-phone-size="390"] { --phone-visible: 45.833%; }
 [data-phone-size="360"] { --phone-visible: 66.667%; }
+[data-phone-size="320"] { --phone-visible: 37.5%; }
+[data-phone-size="844"] { --phone-visible: 0%; }
 .phone-proof-full i { width: 100%; }
 @media (forced-colors: active) {
   .phone-proof-meter i { background: CanvasText; forced-color-adjust: none; }

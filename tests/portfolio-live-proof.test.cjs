@@ -65,13 +65,13 @@ test('walkthrough offers a fixed return to the exact proof without changing regu
   }
 });
 
-test('short-phone proof offers both exact measured results without JavaScript', () => {
+test('short-phone proof offers four exact measured results without JavaScript', () => {
   const portfolio = page('portfolio');
   const proof = portfolio.slice(portfolio.indexOf('data-phone-proof'), portfolio.indexOf('aria-labelledby="recovery-proof"'));
-  const cases = [...proof.matchAll(/data-phone-size="(\d+)" data-phone-before="(\d+)"[^>]*>([\s\S]*?)<\/figure>/g)];
-  assert.deepEqual(cases.map(([, width, before]) => [width, before]), [['390', '22'], ['360', '32']]);
-  for (const [tag, width, before, measurement] of cases) {
-    assert.match(tag.split('>')[0], new RegExp('data-phone-size="' + width + '" data-phone-before="' + before + '"$'));
+  const cases = [...proof.matchAll(/data-phone-size="(\d+)" data-phone-height="(\d+)" data-phone-before="(\d+)"[^>]*>([\s\S]*?)<\/figure>/g)];
+  assert.deepEqual(cases.map(([, width, height, before]) => [width, height, before]), [['390', '500', '22'], ['360', '500', '32'], ['320', '480', '18'], ['844', '390', '0']]);
+  for (const [tag, width, height, before, measurement] of cases) {
+    assert.match(tag.split('>')[0], new RegExp('data-phone-size="' + width + '" data-phone-height="' + height + '" data-phone-before="' + before + '"$'));
     assert.match(measurement, new RegExp('<strong>' + before + ' of 48 px visible</strong>'));
     assert.match(measurement, /<strong>48 of 48 px visible<\/strong>/);
   }
