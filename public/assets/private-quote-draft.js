@@ -60,7 +60,33 @@
     ['automation', ['Every Friday I clean up a spreadsheet and total the hours by job.',
       'I can go from the weekly export to totals, with unusual rows flagged for review.']]
   ]);
+  const websiteProjects = new Map([
+    ['one-page', ['Fix one page',
+      'On this page, customers can’t find the quote button when they use a phone.',
+      'Customers can find and use the quote button without hunting for it.']],
+    ['redesign', ['Redesign an existing site',
+      'Our services and contact pages are hard to navigate. Our current domain needs to stay.',
+      'Visitors can find the right service and reach the contact page on a phone.']],
+    ['first-site', ['Build a first site',
+      'I need a first site that explains my services to local customers.',
+      'Someone can see what I offer and request a quote from their phone.']]
+  ]);
+  const websiteField = pick('web-project-field'), websiteSelect = pick('web-project');
+  const websiteNote = document.querySelector('[data-web-project-note]');
   const needHint = pick('need-hint'), resultHint = pick('result-hint');
+  if (websiteField && websiteSelect && (location.hash === '#quote-web' || location.hash === '#quote-compose-web')) {
+    const projects = new URLSearchParams(location.search).getAll('project');
+    if (projects.length === 1 && websiteProjects.has(projects[0])) {
+      websiteSelect.value = projects[0];
+      if (websiteNote) {
+        websiteNote.textContent = 'Selected: ' + websiteProjects.get(projects[0])[0] + '. Use “Build a website draft here” to include or change this choice.';
+        websiteNote.hidden = false;
+      }
+    }
+  }
+  function websiteProject() {
+    return topic.value === 'web' && websiteField && websiteSelect ? websiteProjects.get(websiteSelect.value) : null;
+  }
   const importNotice = document.querySelector('[data-draft-import-entry]');
   function syncImport() {
     const available = Boolean(workload.value);
@@ -68,7 +94,18 @@
     if (importNotice) importNotice.hidden = !available;
   }
   function syncTopic() {
-    const [needExample, resultExample] = promptExamples.get(topic.value) || promptExamples.get('general');
+    if (websiteField && websiteSelect) {
+      websiteField.hidden = topic.value !== 'web';
+      websiteSelect.disabled = websiteField.hidden;
+      if (websiteNote && !websiteNote.hidden) {
+        const choice = websiteProjects.get(websiteSelect.value);
+        websiteNote.textContent = choice
+          ? 'Selected: ' + choice[0] + '. Use “Build a website draft here” to include or change this choice.'
+          : 'No website project type selected. You can choose one in the draft.';
+      }
+    }
+    const project = websiteProject();
+    const [needExample, resultExample] = project ? project.slice(1) : promptExamples.get(topic.value) || promptExamples.get('general');
     for (const [hint, example] of [[needHint, needExample], [resultHint, resultExample]]) {
       const text = `Example: “${example}”`;
       if (hint && hint.textContent !== text) hint.textContent = text;
@@ -154,7 +191,10 @@
       return;
     }
     const subject = subjects.get(topic.value) || subjects.get('general');
-    const body = ['Hi AOW,', '', 'What I need help with:', cleaned];
+    const body = ['Hi AOW,'];
+    const project = websiteProject();
+    if (project) body.push('', 'Website project: ' + project[0]);
+    body.push('', 'What I need help with:', cleaned);
     if (result.value.trim()) body.push('', 'A good result would be:', result.value.trim());
     if (workload.value && topic.value === 'automation') body.push('', workload.value);
     body.push('', 'Thanks!');
