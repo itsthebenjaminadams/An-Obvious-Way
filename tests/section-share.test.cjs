@@ -31,10 +31,10 @@ function simulate(page, id, writeText, { validTarget = true } = {}) {
   vm.runInNewContext(script, { document, navigator: { clipboard: { writeText } }, URL });
   return { button, status, fallback, field, widget, document };
 }
-test('each offer and walkthrough use a unique live deep link and hidden-without-JS control', () => {
+test('each offer and comparison use a unique live deep link and hidden-without-JS control', () => {
   for (const [path, ids] of [
     ['services', ['tech-support', 'web-development', 'workflow-automation']],
-    ['portfolio', ['live-quote-proof', 'worked-report']]
+    ['portfolio', ['live-quote-proof', 'phone-proof-390', 'phone-proof-360', 'phone-proof-320', 'phone-proof-844', 'worked-report']]
   ]) {
     const html = read(path + '/index.html');
     assert.match(html, new RegExp('<link rel="canonical" href="https://anobviousway\\.com/' + path + '/">'));

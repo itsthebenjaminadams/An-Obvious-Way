@@ -225,7 +225,22 @@
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.phoneSelect === width));
     if (announce) status.textContent = `${width} by ${chosen.dataset.phoneHeight} pixels. Before: ${chosen.dataset.phoneBefore} of 48 pixels visible. After: whole button visible.`;
   }
-  select('390');
+  function linkedComparison() {
+    const hash = window.location.hash;
+    const chosen = sizes.find(size => hash === '#' + size.id);
+    if (!chosen) return false;
+    select(chosen.dataset.phoneSize);
+    if (!proof.closest('dialog[open]')) {
+      window.requestAnimationFrame(() => {
+        if (window.location.hash !== hash || chosen.hidden || !chosen.getClientRects().length) return;
+        chosen.scrollIntoView({ block: 'start', behavior: 'instant' });
+        chosen.focus({ preventScroll: true });
+      });
+    }
+    return true;
+  }
+  if (!linkedComparison()) select('390');
+  window.addEventListener('hashchange', linkedComparison);
   for (const button of buttons) button.addEventListener('click', () => select(button.dataset.phoneSelect, true));
   controls.hidden = false;
 })();
