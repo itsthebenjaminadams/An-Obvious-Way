@@ -18,7 +18,7 @@
   <meta name="twitter:image:alt" content="An Obvious Way terminal mark on a radar grid. Tech support, websites and automation.">
   <link rel="stylesheet" href="/assets/quick-find.css?v=4">
   <script src="/assets/quick-find.js?v=25" defer></script>
-  <link rel="stylesheet" href="/assets/about-process.css?v=3">
+  <link rel="stylesheet" href="/assets/about-process.css?v=4">
   <script src="/assets/about-process.js?v=4" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/window-panels.css?v=2">
@@ -63,7 +63,11 @@
           <div class="about-process-detail">
             <h3 id="handoff-check" tabindex="-1">Know how to check the result</h3>
             <p>For a fix or build, the handoff explains what changed, how to use it, and what to maintain. Agree on a check that matches your goal before work starts.</p>
-            <p><strong>Examples:</strong> Repeat the step that used to cause a device problem. Try the new quote path on a phone. Or run a known report sample and compare the totals.</p>
+            <dl class="handoff-examples" aria-label="Example checks by service">
+              <div><dt>Tech support</dt><dd>After a fix, repeat the step that used to fail on the same device. If you asked for a diagnostic only, check that you know what to investigate next. <a class="text-link" href="/portfolio/#support-puzzle">Try the sample Wi-Fi diagnostic</a></dd></div>
+              <div><dt>Website</dt><dd>On a phone, try the action you wanted customers to take. Can you get from the page they land on to the right quote option? <a class="text-link" href="/portfolio/#live-quote-proof">Try a real website check</a></dd></div>
+              <div><dt>Workflow automation</dt><dd>Run a sample with known totals, then check the output and which rows need a person to review them. <a class="text-link" href="/portfolio/#worked-report">Compare a sample report before and after</a></dd></div>
+            </dl>
             <fieldset class="handoff-checklist" data-handoff-checklist>
               <legend>Before calling the work done</legend>
               <ul>
@@ -84,7 +88,6 @@
               </div>
               <p class="small" role="status" aria-atomic="true" hidden></p>
             </fieldset>
-            <p><a class="text-link" href="/portfolio/#live-quote-proof">Try a real website check</a></p>
           </div>
         </details>
       </li>

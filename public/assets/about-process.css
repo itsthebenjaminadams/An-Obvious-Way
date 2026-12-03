@@ -50,3 +50,10 @@
   display:block; box-sizing:border-box; width:100%; min-width:0; max-width:100%;
   margin-top:.35rem; resize:vertical; overflow-wrap:anywhere;
 }
+
+/* Match a project check to what the buyer actually asked us to do. */
+.handoff-examples{display:grid;gap:.55rem;margin:.8rem 0}
+.handoff-examples>div{border-inline-start:2px solid var(--line);padding:.35rem .65rem}
+.handoff-examples dt{color:var(--text);font-weight:700}
+.handoff-examples dd{margin:.15rem 0 0}
+.handoff-examples .text-link{display:flex;align-items:center;width:fit-content;min-height:44px;max-width:100%;overflow-wrap:anywhere}
