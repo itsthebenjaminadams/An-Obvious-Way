@@ -81,6 +81,13 @@
   const repairJobs = new Set(repairs.map(select => select.dataset.job));
   if (![input, controls, run, reset, result, status, cleaned, flags, acceptedCount, flaggedCount, hours, byStatus, repairPanel, repairMeter, repairCount, repairApply, clearMessage, editState, snapshot].every(Boolean) || !repairJobs.size) return;
 
+  // Keep the source values separate from the interactive annotations.
+  const rawRows = Array.from(input.rows, row => ({
+    cell: row.cells[0],
+    values: Array.from(row.cells, cell => cell.textContent),
+  }));
+  const rowGuide = get('row-guide');
+
   function makeText(tag, text) {
     const el = document.createElement(tag);
     el.textContent = text;
@@ -109,6 +116,40 @@
     return item;
   }
 
+  function showRawRowGuides(summary) {
+    if (!rowGuide) return;
+    rowGuide.hidden = !summary;
+    const byJob = new Map(summary?.flagged.map(flag => [flag.job, flag]));
+    for (const {cell, values} of rawRows) {
+      cell.querySelector('.report-row-guide')?.remove();
+      const job = cleanText(values[0]);
+      if (!summary || !repairJobs.has(job)) continue;
+      const selection = repairs.find(control => control.dataset.job === job);
+      const flag = byJob.get(job);
+      const annotation = document.createElement('div');
+      annotation.className = 'report-row-guide';
+      if (flag && selection) {
+        const issue = makeText('span', ({
+          owner: 'Missing owner',
+          hours: 'Invalid hours',
+          status: 'Unrecognized status',
+        })[selection.dataset.reportRepair]);
+        issue.id = selection.id + '-raw-issue';
+        annotation.append(issue);
+        const action = makeText('button', 'Fix ' + job);
+        action.type = 'button';
+        action.className = 'btn secondary report-row-fix';
+        action.setAttribute('aria-describedby', issue.id);
+        action.setAttribute('aria-controls', selection.id);
+        action.addEventListener('click', () => focusReview(selection));
+        annotation.append(action);
+      } else {
+        annotation.append(makeText('span', 'Included after repair'));
+      }
+      cell.append(annotation);
+    }
+  }
+
   let applied = null;
   let pending = false;
   function syncPending() {
@@ -122,7 +163,7 @@
   }
 
   function runReport() {
-    const rows = Array.from(input.rows, row => Array.from(row.cells, cell => cell.textContent));
+    const rows = rawRows.map(({values}) => [...values]);
     const byJob = new Map(rows.map(row => [cleanText(row[0]), row]));
     for (const selection of repairs) {
       const row = byJob.get(selection.dataset.job);
@@ -141,6 +182,7 @@
     });
     cleaned.replaceChildren(...cleanRows);
     flags.replaceChildren(...summary.flagged.map(flagItem));
+    showRawRowGuides(summary);
     if (findings && reviewActions) {
       const count = summary.flagged.length;
       reviewActions.hidden = count === 0;
@@ -217,6 +259,7 @@
     clearMessage.hidden = true;
     cleaned.replaceChildren();
     flags.replaceChildren();
+    showRawRowGuides(null);
     run.focus();
     reset.disabled = true;
     status.textContent = 'Demo reset. The original sample rows are unchanged.';
