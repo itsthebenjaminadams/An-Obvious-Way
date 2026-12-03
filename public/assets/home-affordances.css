@@ -86,3 +86,18 @@
   font: 700 .6rem/1.5 var(--aow-mono, monospace);
   letter-spacing: .08em;
 }
+
+/* Let the main action fit on short portrait screens without smaller text or targets. */
+@media (max-width: 450px) and (max-height: 560px) and (orientation: portrait) {
+  body[data-page="home"] > main.wrap {
+    padding-top: .55rem;
+  }
+
+  .hero-brief h1 {
+    margin-block: .48rem .42rem;
+  }
+
+  .hero-brief .actions {
+    margin-top: .62rem;
+  }
+}
