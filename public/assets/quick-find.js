@@ -54,6 +54,13 @@
     ]), { url: '/portfolio/#short-laptop-proof', title: 'See the quote button layout before and after',
       description: 'See how AOW made the whole quote button visible on a short laptop screen.' }],
     [new Set([
+      'compare phone layouts', 'see the phone quote button before and after', 'phone quote button before and after',
+      'phone layout before and after', 'mobile layout before and after', 'mobile website case study',
+      'phone website case study', 'mobile quote button example', 'phone quote button example',
+      'the whole quote button fits on a short phone screen'
+    ]), { url: '/portfolio/#short-phone-proof', title: 'Compare phone layouts',
+      description: 'Switch between two measured phone sizes to see how much of the quote button fit before and after.' }],
+    [new Set([
       'my wifi keeps dropping on calls', 'wifi keeps dropping on calls',
       'my wifi keeps dropping during video calls', 'wifi keeps dropping during video calls',
       'my wifi keeps disconnecting during video calls', 'wifi keeps disconnecting during video calls',
