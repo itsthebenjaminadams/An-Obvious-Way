@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090f17"><meta name="description" content="See how An Obvious Way improved its own website so customers can go from choosing a service to starting a quote."><title>Portfolio | AOW - An Obvious Way</title><link rel="stylesheet" href="/assets/style.css?v=12"><script src="/assets/app.js?v=8" defer></script><script src="/assets/report-demo.js?v=7" defer></script><link rel="stylesheet" href="/assets/report-challenge.css?v=4">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090f17"><meta name="description" content="See how An Obvious Way improved its own website so customers can go from choosing a service to starting a quote."><title>Portfolio | AOW - An Obvious Way</title><link rel="stylesheet" href="/assets/style.css?v=12"><script src="/assets/app.js?v=8" defer></script><link rel="stylesheet" href="/assets/report-challenge.css?v=4">
   <link rel="canonical" href="https://anobviousway.com/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="An Obvious Way">
@@ -19,9 +19,8 @@
   <link rel="stylesheet" href="/assets/quick-find.css?v=4">
   <script src="/assets/quick-find.js?v=26" defer></script>
   <link rel="stylesheet" href="/assets/support-puzzle.css?v=2">
-  <script src="/assets/support-puzzle.js?v=2" defer></script>
   <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=12">
-  <script src="/assets/portfolio-storefront.js?v=11" defer></script>
+  <script src="/assets/portfolio-storefront.js?v=12" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/window-panels.css?v=2">
   <script src="/assets/window-panels.js?v=5" defer></script>
@@ -250,6 +249,10 @@
         <h3 id="support-puzzle-title">The Case of the Dropping Call</h3>
         <p>A video call keeps dropping on a laptop. In each case, reveal three observations and choose what you’d investigate next.</p>
         <p class="small">This is a simulation, not a test of your connection or a diagnosis.</p>
+        <div data-lab-loader="support" hidden>
+          <p class="small" role="status" aria-atomic="true" data-lab-load-status></p>
+          <button class="btn secondary" type="button" data-lab-retry hidden>Retry Wi-Fi demo</button>
+        </div>
         <div class="support-interactive" data-support-interactive hidden>
           <div class="support-setup">
             <div><label for="support-case">Choose a fictional case</label>
@@ -312,6 +315,10 @@
         <div class="tag">INTERACTIVE EXAMPLE / FICTIONAL DATA</div>
         <h3 id="report-workbench-title">Rescue a weekly report</h3>
         <p>Try the interactive report, or open the worked example to see the result without making any selections. The original export stays untouched, and nothing is uploaded, stored, or sent.</p>
+        <div data-lab-loader="report" hidden>
+          <p class="small" role="status" aria-atomic="true" data-lab-load-status></p>
+          <button class="btn secondary" type="button" data-lab-retry hidden>Retry report demo</button>
+        </div>
         <div class="report-input">
           <div class="report-stream">01 / RAW EXPORT</div>
           <p class="small report-scroll-hint">Swipe or scroll the tables sideways to see all columns.</p>

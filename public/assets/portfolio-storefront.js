@@ -244,3 +244,53 @@
   for (const button of buttons) button.addEventListener('click', () => select(button.dataset.phoneSelect, true));
   controls.hidden = false;
 })();
+
+(() => {
+  'use strict';
+
+  const demos = [
+    ['support', '/assets/support-puzzle.js?v=2', '[data-support-interactive]', '[data-support-case]'],
+    ['report', '/assets/report-demo.js?v=7', '[data-report-controls]', '[data-report-run]']
+  ];
+  for (const [kind, source, readySelector, firstControl] of demos) {
+    const loader = document.querySelector('[data-lab-loader="' + kind + '"]');
+    const lab = loader?.closest('details[data-portfolio-lab]');
+    if (!lab) continue;
+    const status = loader.querySelector('[data-lab-load-status]');
+    const retry = loader.querySelector('[data-lab-retry]');
+    const ready = lab.querySelector(readySelector);
+    if (!status || !retry || !ready) continue;
+    let state = 'idle';
+
+    function start() {
+      if (!lab.open || state === 'loading' || state === 'ready') return;
+      state = 'loading';
+      loader.hidden = false;
+      if (!retry.hidden) retry.setAttribute('aria-disabled', 'true');
+      status.textContent = 'Loading the interactive demo…';
+      const script = document.createElement('script');
+      script.src = source;
+      function failed() {
+        script.remove();
+        state = 'failed';
+        status.textContent = 'The interactive demo could not load. The written example and service links still work.';
+        retry.removeAttribute('aria-disabled');
+        retry.hidden = false;
+      }
+      script.addEventListener('error', failed, { once: true });
+      script.addEventListener('load', () => {
+        if (ready.hidden) return failed();
+        state = 'ready';
+        if (document.activeElement === retry) lab.querySelector(firstControl)?.focus();
+        status.textContent = 'Interactive demo ready.';
+        retry.hidden = true;
+      }, { once: true });
+      document.head.append(script);
+    }
+    lab.addEventListener('toggle', () => {
+      if (lab.open && state === 'idle') start();
+    });
+    retry.addEventListener('click', start);
+    if (lab.open) start();
+  }
+})();
