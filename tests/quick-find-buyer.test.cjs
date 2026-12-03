@@ -299,3 +299,16 @@ require('node:test').test('worked report opens its own proof without repointing 
   assert.equal(search('website before and after')[0].url, '/portfolio/#featured-project');
   assert.equal(search('worked report without spreadsheets').length, 0);
 });
+
+const phoneProof = '/portfolio/#short-phone-proof';
+const exactPhoneProof = ['Compare phone layouts', 'See the phone quote button before and after',
+  'Phone quote button before and after', 'Phone layout before and after', 'Mobile layout before and after',
+  'Mobile website case study', 'Phone website case study', 'Mobile quote button example',
+  'Phone quote button example', 'The whole quote button fits on a short phone screen'];
+for (const query of exactPhoneProof) assert.deepEqual(Array.from(search(query), hit => hit.url), [phoneProof], query);
+for (const query of ['compare phone layouts for a WordPress site', 'mobile website case study for Shopify',
+  'iPhone screen repair', 'phone screen pricing']) {
+  assert.equal(search(query).length, 0, query);
+}
+const serviceHtml = fs.readFileSync(path.join(__dirname, '..', 'public', 'services', 'index.html'), 'utf8');
+assert.match(serviceHtml, /href="\/portfolio\/#short-phone-proof">see the phone quote button before and after<\/a>/);
