@@ -138,3 +138,42 @@
 @media (max-width: 460px) {
   .portfolio-fold-button-track { width: 2.1rem; }
 }
+
+.phone-proof-size { margin: .75rem 0 1rem; }
+.phone-proof-size figcaption { color: var(--muted); font-size: .9em; margin-bottom: .4rem; }
+.phone-proof-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .55rem;
+  margin: 0;
+}
+.phone-proof-results > div {
+  min-width: 0;
+  padding: .6rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--panel);
+}
+.phone-proof-results dt { font-weight: 700; }
+.phone-proof-results dd { margin: .25rem 0 0; }
+.phone-proof-results strong { display: block; }
+.phone-proof-meter {
+  display: block;
+  height: .65rem;
+  margin: .4rem 0;
+  border: 1px dashed var(--muted);
+  border-radius: .2rem;
+}
+.phone-proof-meter i {
+  display: block;
+  width: var(--phone-visible);
+  height: 100%;
+  border-radius: .15rem;
+  background: var(--accent);
+}
+[data-phone-size="390"] { --phone-visible: 45.833%; }
+[data-phone-size="360"] { --phone-visible: 66.667%; }
+.phone-proof-full i { width: 100%; }
+@media (forced-colors: active) {
+  .phone-proof-meter i { background: CanvasText; forced-color-adjust: none; }
+}

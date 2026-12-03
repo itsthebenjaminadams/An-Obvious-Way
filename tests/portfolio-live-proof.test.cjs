@@ -38,7 +38,7 @@ test('case-study shortcuts sit outside the closable panel and reach focusable pr
   const examples = portfolio.indexOf('id="example-projects"');
   assert.ok(start > 0 && finish > start && panel > finish && examples > panel);
   const links = [...portfolio.slice(start, finish).matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(links, ['live-quote-proof', 'short-laptop-proof', 'recovery-proof']);
+  assert.deepEqual(links, ['live-quote-proof', 'short-laptop-proof', 'short-phone-proof', 'recovery-proof']);
   const proof = portfolio.slice(panel, examples);
   for (const id of links) assert.match(proof, new RegExp('<h3 id="' + id + '" tabindex="-1">'));
 });
@@ -63,4 +63,19 @@ test('walkthrough offers a fixed return to the exact proof without changing regu
     });
     assert.deepEqual(links.map(link => !link.hidden), [visible, visible]);
   }
+});
+
+test('short-phone proof offers both exact measured results without JavaScript', () => {
+  const portfolio = page('portfolio');
+  const proof = portfolio.slice(portfolio.indexOf('data-phone-proof'), portfolio.indexOf('aria-labelledby="recovery-proof"'));
+  const cases = [...proof.matchAll(/data-phone-size="(\d+)" data-phone-before="(\d+)"[^>]*>([\s\S]*?)<\/figure>/g)];
+  assert.deepEqual(cases.map(([, width, before]) => [width, before]), [['390', '22'], ['360', '32']]);
+  for (const [tag, width, before, measurement] of cases) {
+    assert.match(tag.split('>')[0], new RegExp('data-phone-size="' + width + '" data-phone-before="' + before + '"$'));
+    assert.match(measurement, new RegExp('<strong>' + before + ' of 48 px visible</strong>'));
+    assert.match(measurement, /<strong>48 of 48 px visible<\/strong>/);
+  }
+  assert.match(proof, /data-phone-controls hidden/);
+  assert.match(proof, /href="\/contact\/#quote-web"/);
+  assert.doesNotMatch(proof, /mailto:/);
 });

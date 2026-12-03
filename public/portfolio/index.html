@@ -20,8 +20,8 @@
   <script src="/assets/quick-find.js?v=24" defer></script>
   <link rel="stylesheet" href="/assets/support-puzzle.css?v=2">
   <script src="/assets/support-puzzle.js?v=2" defer></script>
-  <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=10">
-  <script src="/assets/portfolio-storefront.js?v=8" defer></script>
+  <link rel="stylesheet" href="/assets/portfolio-storefront.css?v=11">
+  <script src="/assets/portfolio-storefront.js?v=9" defer></script>
   <link rel="stylesheet" href="/assets/storefront-actions.css?v=1">
   <link rel="stylesheet" href="/assets/window-panels.css?v=2">
   <script src="/assets/window-panels.js?v=5" defer></script>
@@ -35,6 +35,7 @@
   <nav class="service-chooser" id="proof-chooser" tabindex="-1" aria-label="Explore the live case study">
     <a href="#live-quote-proof">Try the quote flow</a>
     <a href="#short-laptop-proof">See the layout change</a>
+    <a href="#short-phone-proof">Compare phone layouts</a>
     <a href="#recovery-proof">Try missing-page recovery</a>
   </nav>
   <section class="section portfolio-proof" aria-labelledby="featured-project">
@@ -121,6 +122,47 @@
           <div class="actions fold-proof-actions">
             <a class="btn primary" href="/contact/#quote-web">Discuss a fix for your site</a>
             <a class="text-link portfolio-live-link" href="/">See the live homepage <span aria-hidden="true">↗</span></a>
+            <a class="text-link proof-return" href="#proof-chooser">Back to case study choices <span aria-hidden="true">↑</span></a>
+          </div>
+        </section>
+        <section class="portfolio-layout-proof phone-proof" data-phone-proof aria-labelledby="short-phone-proof">
+          <h3 id="short-phone-proof" tabindex="-1">The whole quote button fits on a short phone screen</h3>
+          <p>On two short phone-sized browser windows, the bottom of the quote button used to sit below the screen. We trimmed the space around the headline without shrinking the text or the button.</p>
+          <div class="fold-proof-switch" role="group" aria-label="Compare measured phone window sizes" data-phone-controls hidden>
+            <button type="button" data-phone-select="390" aria-pressed="true" aria-controls="phone-proof-390">390 × 500</button>
+            <button type="button" data-phone-select="360" aria-pressed="false" aria-controls="phone-proof-360">360 × 500</button>
+            <span class="fold-proof-status" role="status" aria-atomic="true" data-phone-status></span>
+          </div>
+          <p class="small">Measured in browser pixels at normal zoom and text size, without scrolling. Each bar represents the full 48 px button height, not the whole screen.</p>
+          <figure class="phone-proof-size" id="phone-proof-390" data-phone-size="390" data-phone-before="22">
+            <figcaption>390 × 500 browser window</figcaption>
+            <dl class="phone-proof-results">
+              <div>
+                <dt>Before</dt>
+                <dd><strong>22 of 48 px visible</strong><span class="phone-proof-meter" aria-hidden="true"><i></i></span>Scroll to see the whole button.</dd>
+              </div>
+              <div>
+                <dt>After</dt>
+                <dd><strong>48 of 48 px visible</strong><span class="phone-proof-meter phone-proof-full" aria-hidden="true"><i></i></span>The whole button is on screen.</dd>
+              </div>
+            </dl>
+          </figure>
+          <figure class="phone-proof-size" id="phone-proof-360" data-phone-size="360" data-phone-before="32">
+            <figcaption>360 × 500 browser window</figcaption>
+            <dl class="phone-proof-results">
+              <div>
+                <dt>Before</dt>
+                <dd><strong>32 of 48 px visible</strong><span class="phone-proof-meter" aria-hidden="true"><i></i></span>Scroll to see the whole button.</dd>
+              </div>
+              <div>
+                <dt>After</dt>
+                <dd><strong>48 of 48 px visible</strong><span class="phone-proof-meter phone-proof-full" aria-hidden="true"><i></i></span>The whole button is on screen.</dd>
+              </div>
+            </dl>
+          </figure>
+          <div class="actions fold-proof-actions">
+            <a class="btn primary" href="/contact/#quote-web">Discuss a mobile fix for your site</a>
+            <a class="text-link portfolio-live-link" href="/">Try the live homepage <span aria-hidden="true">↗</span></a>
             <a class="text-link proof-return" href="#proof-chooser">Back to case study choices <span aria-hidden="true">↑</span></a>
           </div>
         </section>

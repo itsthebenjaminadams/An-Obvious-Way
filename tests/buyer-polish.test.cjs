@@ -40,9 +40,9 @@ test('optional draft inputs are unnamed, without form submission endpoints or ex
  assert.match(code,/URL\.createObjectURL\(new Blob/);
 });
 
-test('404 rehearsal is narrowly scoped and three case study sections have a usable return', () => {
+test('404 rehearsal is narrowly scoped and four case study sections have a usable return', () => {
  const portfolio=read('portfolio/index.html');
- assert.equal([...portfolio.matchAll(/href="#proof-chooser"/g)].length,3);
+ assert.equal([...portfolio.matchAll(/href="#proof-chooser"/g)].length,4);
  assert.match(portfolio,/href="\/portfolio\/old-quote-demo\/"/);
  const recovery=read('404.html');
  assert.match(recovery,/data-recovery-demo hidden.*href="\/portfolio\/#recovery-proof"/);
