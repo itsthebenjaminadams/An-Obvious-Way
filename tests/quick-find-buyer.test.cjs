@@ -312,3 +312,25 @@ for (const query of ['compare phone layouts for a WordPress site', 'mobile websi
 }
 const serviceHtml = fs.readFileSync(path.join(__dirname, '..', 'public', 'services', 'index.html'), 'utf8');
 assert.match(serviceHtml, /href="\/portfolio\/#short-phone-proof">see the phone quote button before and after<\/a>/);
+
+require('node:test').test('visible handoff and worked example labels find exact locations without guessing at unsupported services', () => {
+  for (const [query, path, label] of [
+    ['Check the result', '/about/#handoff-check', 'Know how to check the result'],
+    ['Know how to check the result', '/about/#handoff-check', 'Know how to check the result'],
+    ['Before calling the work done', '/about/#handoff-check', 'Know how to check the result'],
+    ['Example checks by service', '/about/#handoff-check', 'Know how to check the result'],
+    ['How do I test the result?', '/about/#handoff-check', 'Know how to check the result'],
+    ['How do I check if my repair worked?', '/about/#handoff-check', 'Know how to check the result'],
+    ['How do I test my new website?', '/about/#handoff-check', 'Know how to check the result'],
+    ['View worksheet text', '/about/#handoff-check', 'View worksheet text'],
+    ['Try the sample Wi-Fi diagnostic', '/portfolio/#support-puzzle', 'Try the sample Wi-Fi diagnostic'],
+    ['Try a real website check', '/portfolio/#live-quote-proof', 'Try the quote flow yourself'],
+    ['Compare a sample report before and after', '/portfolio/#worked-report', 'See the worked report: before and after'],
+  ]) {
+    const rows = search(query);
+    assert.equal(rows.length, 1, query);
+    assert.equal(rows[0].url, path, query);
+    assert.equal(rows[0].title, label, query);
+  }
+  for (const query of ['onsite repair warranty','Shopify quote checkout repair','cloud payroll report certification']) assert.equal(search(query).length, 0, query);
+});
