@@ -117,7 +117,7 @@ test('prepared mail draft separates subject and body and never leaves a stale li
 test('written webmail fields are readonly, named individually, and reuse the private template UI',()=>{
  const html=read('contact/index.html');
  assert.match(html,/contact-affordances\.js\?v=9/);
- assert.match(html,/private-quote-draft\.js\?v=8/);
+ assert.match(html,/private-quote-draft\.js\?v=9/);
  const details=html.match(/<details class="quote-template" data-quote-template data-draft-webmail>[\s\S]*?<\/details>/)?.[0];
  assert.ok(details);
  for (const id of ['to','subject','body']) {
@@ -156,4 +156,17 @@ test('fresh service fragments restore the selected service, but generic and unkn
   assert.equal(fields.topic.value,'support');
   assert.equal(fields.need.value,'Keep this text.');
  }
+});
+
+test('website project links use fixed choices and retain a native website quote destination', () => {
+  const services = read('services/index.html');
+  const contact = read('contact/index.html');
+  for (const key of ['one-page','redesign','first-site']) {
+    assert(services.includes('/contact/?project=' + key + '#quote-web'));
+    assert(contact.includes('<option value="' + key + '">'));
+  }
+  assert.match(contact, /data-draft-web-project-field hidden/);
+  assert.match(contact, /<select id="draft-web-project" data-draft-web-project>/);
+  assert.match(contact, /id="quote-web" tabindex="-1"/);
+  assert.match(contact, /Open website quote draft/);
 });
