@@ -204,3 +204,27 @@
     };
   }
 })();
+
+(() => {
+  'use strict';
+
+  const proof = document.querySelector('[data-phone-proof]');
+  if (!proof) return;
+  const controls = proof.querySelector('[data-phone-controls]');
+  const status = proof.querySelector('[data-phone-status]');
+  const sizes = [...proof.querySelectorAll('[data-phone-size]')];
+  const buttons = [...(controls?.querySelectorAll('[data-phone-select]') || [])];
+  if (!status || sizes.length !== 2 || buttons.length !== 2 ||
+      buttons.some(button => !sizes.some(size => size.id === button.getAttribute('aria-controls') &&
+        size.dataset.phoneSize === button.dataset.phoneSelect))) return;
+  function select(width, announce = false) {
+    const chosen = sizes.find(size => size.dataset.phoneSize === width);
+    if (!chosen || (announce && !chosen.hidden)) return;
+    for (const size of sizes) size.hidden = size !== chosen;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.phoneSelect === width));
+    if (announce) status.textContent = `${width} by 500 pixels. Before: ${chosen.dataset.phoneBefore} of 48 pixels visible. After: whole button visible.`;
+  }
+  select('390');
+  for (const button of buttons) button.addEventListener('click', () => select(button.dataset.phoneSelect, true));
+  controls.hidden = false;
+})();
