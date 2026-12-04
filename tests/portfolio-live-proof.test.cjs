@@ -76,6 +76,6 @@ test('short-phone proof offers four exact measured results without JavaScript', 
     assert.match(measurement, /<strong>48 of 48 px visible<\/strong>/);
   }
   assert.match(proof, /data-phone-controls hidden/);
-  assert.match(proof, /href="\/contact\/#quote-web"/);
+  assert.match(proof, /href="\/contact\/\?project=one-page#quote-web"/);
   assert.doesNotMatch(proof, /mailto:/);
 });
