@@ -47,3 +47,19 @@
 .handoff-checklist [role="status"]:not([hidden]) { margin-block:.4rem 0; }
 
 .buyer-draft .draft-hint { margin:0 0 .25rem; }
+
+/* Standalone shortcuts need room for touch; keep inline prose links unchanged. */
+@media (pointer: coarse) {
+  .finder-signal > .text-link,
+  .buyer-choices > .text-link,
+  [data-page="about"] main .actions > .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: .25rem;
+  }
+  .buyer-choices > summary,
+  .support-worked > summary {
+    min-block-size: 44px;
+  }
+}
