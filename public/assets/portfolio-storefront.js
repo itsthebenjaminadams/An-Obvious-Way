@@ -2,12 +2,13 @@
   'use strict';
 
   const demoHashes = new Set(['#support-puzzle', '#report-demo-title']);
+  const workedExamples = new Map([['#worked-report', '[data-report-worked]'], ['#worked-wifi', '[data-support-worked]']]);
 
   function openLinkedDemo() {
     const hash = window.location.hash;
-    if (hash === '#worked-report') {
-      const heading = document.getElementById('worked-report');
-      const example = heading?.closest('[data-report-worked]');
+    if (workedExamples.has(hash)) {
+      const heading = document.getElementById(hash.slice(1));
+      const example = heading?.closest(workedExamples.get(hash));
       const lab = example?.closest('details[data-portfolio-lab]');
       if (!heading || !example || !lab) return;
       lab.open = true;
