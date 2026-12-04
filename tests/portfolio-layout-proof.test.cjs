@@ -68,10 +68,19 @@ test('Measured window model holds the height when changing layouts and handles e
   proof.classList = {add(){}};
   proof.querySelector = s => ({'.fold-proof-switch': controls, '.fold-proof-status': status, '[data-fold-resize]': resize})[s];
   proof.querySelectorAll = s => s === '[data-fold-select]' ? choices : stages;
-  vm.runInNewContext(read('assets/portfolio-storefront.js'), {
-    window:{location:{hash:''}, addEventListener() {}},
-    document:{addEventListener() {}, querySelector: s => s === '[data-fold-proof]' ? proof : null}
-  });
+  const history = {
+    state:{otherWidget:true},
+    replaceState(state, unused, url) { assert.equal(url, undefined); this.state = state; }
+  };
+  const navigation = {type:'navigate'};
+  const window = {history, performance:{getEntriesByType:()=>[navigation]}, location:{hash:''}, addEventListener(){}};
+  function activate() {
+    vm.runInNewContext(read('assets/portfolio-storefront.js'), {
+      window, document:{addEventListener(){}, querySelector: s => s === '[data-fold-proof]' ? proof : null}
+    });
+  }
+  activate();
+  assert.equal(history.state.aowLaptopComparison, undefined);
   assert.equal(group.hidden, false);
   assert.deepEqual(fitChoices.map(b => b.textContent), ['Before fits at 722 px', 'After fits at 391 px']);
   fitChoices[0].bindings.click();
@@ -112,11 +121,26 @@ test('Measured window model holds the height when changing layouts and handles e
   slider.value = '722';
   slider.bindings.input();
   assert.equal(stages[0].dataset.foldVisibility,'full');
+  slider.bindings.change();
+  assert.equal(history.state.aowLaptopComparison.layout, 'before');
+  assert.equal(history.state.aowLaptopComparison.height, 722);
+  assert.equal(history.state.otherWidget, true);
+  slider.value = '537';
+  navigation.type = 'back_forward';
+  activate();
+  assert.equal(slider.value, '722');
+  assert.equal(choices[0].attributes['aria-pressed'], 'true');
+  assert.equal(label.textContent, '722 px');
+  history.state.aowLaptopComparison.height = 999;
+  slider.value = '537';
+  activate();
+  assert.equal(slider.value, '537');
+  assert.equal(choices[1].attributes['aria-pressed'], 'true');
 });
 
 test('shared proof uses a dedicated local copy control and leaves the native link path alone', () => {
   const portfolio = read('portfolio/index.html');
-  assert.match(portfolio, /portfolio-storefront\.js\?v=13/);
+  assert.match(portfolio, /portfolio-storefront\.js\?v=14/);
   assert.match(portfolio, /<div class="section-share" data-fold-share hidden>/);
   assert.match(portfolio, /<input id="fold-share-url" type="url" readonly data-fold-share-url>/);
   assert.match(portfolio, /href="\/contact\/\?project=one-page#quote-web">Discuss a fix for your site/);

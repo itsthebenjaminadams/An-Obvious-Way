@@ -98,7 +98,9 @@
       return [{button, stage}];
     });
     if (fitGroup && fitPoints.length === stages.length) fitGroup.hidden = false;
-    const shared = readSharedView(slider);
+    // A full history traversal can recreate this document. The browser may
+    // remember the slider value but not which diagram the visitor selected.
+    const shared = readHistoryView(slider) || readSharedView(slider);
     if (shared) slider.value = String(shared.height);
     const syncShare = setupViewShare(proof);
     // Map heights to the same vertical scale for both layout diagrams.
@@ -137,11 +139,25 @@
       slider.setAttribute('aria-valuetext', `${px} pixels. ${outcome}`);
       syncShare?.(stages[0].item.hidden ? 'after' : 'before', px);
       if (announce) {
+        rememberView();
         const layout = stages[0].item.hidden ? 'After' : 'Before';
         status.textContent = `${layout}: ${px} px window. ${outcome}`;
       } else if (status.textContent) status.textContent = '';
     }
+    function rememberView() {
+      const history = window.history;
+      if (!history) return;
+      const choice = { layout: stages[0].item.hidden ? 'after' : 'before', height: Number(slider.value) };
+      const existing = history.state;
+      if (existing?.aowLaptopComparison?.layout === choice.layout &&
+          existing.aowLaptopComparison.height === choice.height) return;
+      try {
+        // Keep only a layout choice and height on this entry; no URL change or storage.
+        history.replaceState({ ...existing, aowLaptopComparison: choice }, '');
+      } catch { /* History writes can be unavailable; the comparison still works. */ }
+    }
     slider.addEventListener('input', () => update());
+    slider.addEventListener('change', rememberView);
     for (const preset of presets) preset.addEventListener('click', () => {
       slider.value = preset.dataset.foldHeight;
       update(true);
@@ -150,6 +166,15 @@
     proof.classList.add('has-resize');
     resize.hidden = false;
     return { update, initial: shared?.layout };
+  }
+
+  function readHistoryView(slider) {
+    const navigation = window.performance?.getEntriesByType?.('navigation')?.[0];
+    if (navigation?.type !== 'back_forward') return;
+    const view = window.history?.state?.aowLaptopComparison;
+    if (!view || !['before', 'after'].includes(view.layout) || !Number.isInteger(view.height) ||
+        view.height < Number(slider.min) || view.height > Number(slider.max)) return;
+    return view;
   }
 
   function readSharedView(slider) {
