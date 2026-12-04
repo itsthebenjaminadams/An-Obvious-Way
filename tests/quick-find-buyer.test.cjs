@@ -334,3 +334,26 @@ require('node:test').test('visible handoff and worked example labels find exact 
   }
   for (const query of ['onsite repair warranty','Shopify quote checkout repair','cloud payroll report certification']) assert.equal(search(query).length, 0, query);
 });
+
+require('node:test').test('everyday buyer questions route to existing scope, proof and quote guidance', () => {
+  const cases = [
+    ['Customers can’t find my contact button','/services/#web-development'],
+    ['Fix one page on my site','/services/#web-development'],
+    ['My old site is broken','/services/#web-development'],
+    ['Can I keep my current website address?','/services/#website-quote-check'],
+    ['Will I be able to edit my site myself?','/services/#website-quote-check'],
+    ['What do I own when the website is finished?','/services/#website-quote-check'],
+    ['I have to make the same spreadsheet every Monday','/services/#workflow-automation'],
+    ['Copy rows from one sheet into another every week','/services/#workflow-automation'],
+    ['My laptop drops video calls when I move rooms','/services/#tech-support'],
+    ["I don't know what service I need",'/services/#service-finder'],
+    ['What should I send for a quote?','/contact/#preflight-title'],
+    ['Does building a draft send it?','/contact/#quote-compose-title'],
+    ['Do you have any real examples of your work?','/portfolio/#featured-project'],
+    ['Show a comparison for a sideways phone','/portfolio/#phone-proof-844'],
+    ['Copy link to this phone comparison','/portfolio/#short-phone-proof']
+  ];
+  for (const [q,u] of cases) assert.deepEqual(Array.from(search(q), x=>x.url),[u],q);
+  for (const q of ['Can I keep my current website address with guaranteed free hosting','Do you have any real examples of your work with guaranteed sales growth','Will you fix my printer at my house','Show a comparison for a sideways phone with banking compliance']) assert.equal(search(q).length,0,q);
+  assert.match(search('Compare phone layouts')[0].description,/four measured phone sizes/);
+});
