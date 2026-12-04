@@ -369,3 +369,10 @@ html[data-motion="quiet"] .btn:hover{transform:none}
 @media(max-width:460px){.finder-answer .actions{display:grid;grid-template-columns:1fr}.finder-answer .btn{width:100%}}
 
 .quote-guide-links{align-items:flex-start;gap:.15rem 1rem;margin-top:.65rem}.quote-guide-links .text-link{display:inline-flex;align-items:center;min-height:44px}
+
+/* On short, narrow viewports, leave the full screen available for the
+   section a visitor jumps to. Larger default text also scales this cutoff. */
+@media (max-width: 37.5em) and (max-height: 31.25em) {
+ :root { --nav-offset: 0px; }
+ header.top { position: static; }
+}
