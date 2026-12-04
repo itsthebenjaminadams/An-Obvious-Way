@@ -35,7 +35,8 @@
       'customers can t request a quote on my website', 'customers cannot request a quote on my website',
       'make my quote button easier to find', 'my website is hard to use on a phone',
       'my website is hard to use on mobile', 'fix my website on mobile', 'fix my mobile website',
-      'customers call instead of using my website', 'existing website improvements'
+      'customers call instead of using my website', 'existing website improvements',
+      'customers can t find my contact button', 'customers cannot find my contact button', 'fix one page on my site', 'my old site is broken'
     ]), { url: '/services/#web-development', title: 'Improve a website you already have',
       description: 'Start with the page where customers get stuck. See scope, starting price and how to ask for a quote.' }],
     [new Set([
@@ -45,7 +46,8 @@
       'can i keep my domain', 'can i keep my domain name', 'can i use my existing domain',
       'can i update my website myself', 'can i edit the site myself', 'can i edit my website myself',
       'what will i be able to edit', 'are there monthly fees', 'are there monthly website fees',
-      'what website costs are recurring'
+      'what website costs are recurring', 'can i keep my current website address', 'will i be able to edit my site myself',
+      'what do i own when the website is finished'
     ]), { url: '/services/#website-quote-check', title: 'Before you approve a website quote',
       description: 'Know what to ask about keeping your domain, what you can edit, and which bills recur.' }],
     [new Set([
@@ -57,15 +59,18 @@
       'compare phone layouts', 'see the phone quote button before and after', 'phone quote button before and after',
       'phone layout before and after', 'mobile layout before and after', 'mobile website case study',
       'phone website case study', 'mobile quote button example', 'phone quote button example',
-      'the whole quote button fits on a short phone screen'
+      'the whole quote button fits on a short phone screen', 'copy link to this phone comparison'
     ]), { url: '/portfolio/#short-phone-proof', title: 'Compare phone layouts',
-      description: 'Switch between two measured phone sizes to see how much of the quote button fit before and after.' }],
+      description: 'Switch between four measured phone sizes to see how much of the quote button fit before and after.' }],
+    [new Set(['show a comparison for a sideways phone', 'landscape phone quote button', 'landscape phone comparison']),
+      { url: '/portfolio/#phone-proof-844', title: 'See the sideways phone comparison',
+        description: 'Open the measured 844 × 390 before-and-after result.' }],
     [new Set([
       'my wifi keeps dropping on calls', 'wifi keeps dropping on calls',
       'my wifi keeps dropping during video calls', 'wifi keeps dropping during video calls',
       'my wifi keeps disconnecting during video calls', 'wifi keeps disconnecting during video calls',
       'video calls keep freezing', 'my video calls keep freezing', 'unstable video calls',
-      'diagnose wifi', 'diagnose my wifi'
+      'my laptop drops video calls when i move rooms', 'diagnose wifi', 'diagnose my wifi'
     ]), { url: '/services/#tech-support', title: 'Get help with Wi-Fi or video calls',
       description: 'See what a tech support diagnostic covers, what it costs and how to request a quote.' }],
     [new Set(['broken link recovery', 'missing page recovery', 'try missing page recovery']),
@@ -82,7 +87,8 @@
       'can you automate my weekly reports', 'can you automate my weekly report',
       'can you automate my monthly reports', 'can you automate my monthly report',
       'i want to automate my weekly reports', 'i want to automate my weekly report',
-      'can you automate a spreadsheet i use every week'
+      'can you automate a spreadsheet i use every week', 'i have to make the same spreadsheet every monday',
+      'copy rows from one sheet into another every week'
     ]), { url: '/services/#workflow-automation', title: 'Automate a repeat report or spreadsheet',
       description: 'See what AOW can help with, what it costs to start, and how to request a quote.' }],
     [new Set(['workload calculator', 'workflow estimate', 'workflow time estimate', 'estimate time spent on a task', 'how much time does that task take']),
@@ -97,6 +103,9 @@
       'report before and after', 'compare a sample report before and after', 'compare known totals', 'fictional repair results', 'copy link to the worked report', 'link to the worked report']),
       { url: '/portfolio/#worked-report', title: 'See the worked report: before and after',
         description: 'See the sample results and the decisions behind them without running the demo.' }],
+    [new Set(['do you have any real examples of your work']),
+      { url: '/portfolio/#featured-project', title: 'See AOW’s real website case study',
+        description: 'Start with AOW’s own live website. The two fictional practice demos are separate.' }],
     [new Set(['quote walkthrough', 'live quote walkthrough', 'try the quote flow yourself', 'try a real website check', 'live quote chooser', 'try the live quote chooser']),
       { url: '/portfolio/#live-quote-proof', title: 'Try the quote flow yourself', description: 'Start the live walkthrough without opening email or sending anything.' }],
     [new Set(['try the sample wifi diagnostic', 'sample wifi diagnostic']),
@@ -117,7 +126,7 @@
       { url: '/portfolio/#short-laptop-proof', title: 'Share the before-and-after layout',
         description: 'Choose a layout and height, then copy a link that opens that exact view.' }],
     [new Set(['build a draft here', 'build draft', 'build a short quote draft', 'private quote builder',
-      'quote draft builder', 'build a quote draft']),
+      'quote draft builder', 'build a quote draft', 'does building a draft send it']),
       { url: '/contact/#quote-compose-title', title: 'Build a short quote draft',
         description: 'Write and preview your request without sending anything.' }],
     [new Set(['use this written draft in webmail', 'copy my written draft into webmail', 'written quote draft webmail']),
@@ -136,9 +145,9 @@
       { url: '/services/#tech-support', title: 'What a tech support diagnostic covers', description: 'See what the diagnostic includes and why it is not a fixed repair price.' }],
     [new Set(['does requesting a quote book a diagnostic', 'does a quote book a diagnostic', 'does requesting a quote approve a repair', 'does a tech support quote book a diagnostic']),
       { url: '/contact/#quote-support', title: 'Requesting a tech support quote', description: 'An email request doesn’t book a diagnostic or approve repair work.' }],
-    [new Set(['service finder', 'find my service', 'find your service', 'which service fits', 'which service do i need', 'what service do i need', 'not sure which service fits', 'help me choose a service']),
+    [new Set(['service finder', 'find my service', 'find your service', 'which service fits', 'which service do i need', 'what service do i need', 'not sure which service fits', 'help me choose a service', 'i don t know what service i need', 'i dont know what service i need']),
       { url: '/services/#service-finder', title: 'Find your service', description: 'Pick a goal and see the best place to start.' }],
-    [new Set(['what to include', 'what should i include', 'what should i include in a quote request', 'what should i put in my email', 'what do i include in my email', 'what to include in my email', 'what to include in a quote request', 'what information do you need for a quote', 'what do you need for a quote']),
+    [new Set(['what to include', 'what should i include', 'what should i include in a quote request', 'what should i put in my email', 'what do i include in my email', 'what to include in my email', 'what to include in a quote request', 'what information do you need for a quote', 'what do you need for a quote', 'what should i send for a quote']),
       { url: '/contact/#preflight-title', title: 'What to include in a quote request', description: 'See which project details help and what to leave out.' }],
     [new Set(['what happens after i email', 'what happens after i email you', 'what happens after i send an email', 'what happens after i request a quote', 'what happens after requesting a quote', 'what happens next', 'what to expect after emailing', 'what to expect after requesting a quote']),
       { url: '/contact/#after-email', title: 'What happens after I email?', description: 'See how AOW follows up and when you decide whether to proceed.' }],
