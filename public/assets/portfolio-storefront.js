@@ -265,9 +265,22 @@
     }
     return true;
   }
-  if (!linkedComparison()) select('390');
+  const navigation = window.performance?.getEntriesByType?.('navigation')?.[0];
+  const savedWidth = navigation?.type === 'back_forward' ? window.history?.state?.aowPhoneComparison : null;
+  // An exact share link still starts on its encoded width on a fresh visit.
+  // Back instead restores the size the visitor actually left on this entry.
+  if (sizes.some(size => size.dataset.phoneSize === savedWidth)) select(savedWidth);
+  else if (!linkedComparison()) select('390');
   window.addEventListener('hashchange', linkedComparison);
-  for (const button of buttons) button.addEventListener('click', () => select(button.dataset.phoneSelect, true));
+  for (const button of buttons) button.addEventListener('click', () => {
+    const width = button.dataset.phoneSelect;
+    select(width, true);
+    const history = window.history;
+    if (!history || history.state?.aowPhoneComparison === width) return;
+    try {
+      history.replaceState({ ...history.state, aowPhoneComparison: width }, '');
+    } catch { /* Keep working when history writes are unavailable. */ }
+  });
   controls.hidden = false;
 })();
 

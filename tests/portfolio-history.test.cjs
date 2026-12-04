@@ -42,3 +42,38 @@ test('Portfolio opens explicit demo links without reopening collapsed demos on h
   events.hashchange();
   assert.equal(disclosure.open, true);
 });
+
+test('phone comparison uses history only on Back and preserves an exact share link on a fresh visit', () => {
+  const history = {
+    state: { aowLaptopComparison: { layout: 'before', height: 721 } },
+    replaceState(state, unused, url) { assert.equal(url, undefined); this.state = state; }
+  };
+  function load(type, hash) {
+    const sizes = ['390','360','320','844'].map(width => ({
+      id: 'phone-proof-' + width, dataset:{phoneSize:width, phoneHeight:'500', phoneBefore:'0'}
+    }));
+    const buttons = sizes.map(({id,dataset:{phoneSize}}) => ({
+      dataset:{phoneSelect:phoneSize}, getAttribute:()=>id,
+      setAttribute(k,v){assert.equal(k,'aria-pressed'); this.pressed=v;},
+      addEventListener(type,fn){assert.equal(type,'click'); this.click=fn;}
+    }));
+    const controls = {querySelectorAll:()=>buttons, hidden:true};
+    const status = {textContent:''};
+    const proof = {querySelector:s=>s==='[data-phone-status]'?status:controls,querySelectorAll:()=>sizes,closest:()=>null};
+    const window = {history, location:{hash}, performance:{getEntriesByType:()=>[{type}]}, requestAnimationFrame(){}, addEventListener(){}};
+    const document = {querySelector:s=>s==='[data-phone-proof]'?proof:null, addEventListener(){}};
+    vm.runInNewContext(source,{window,document});
+    assert.equal(controls.hidden,false);
+    return {buttons, active:()=>buttons.find(b=>b.pressed==='true').dataset.phoneSelect};
+  }
+  const first = load('navigate','#phone-proof-320');
+  assert.equal(first.active(),'320');
+  first.buttons[3].click();
+  assert.equal(first.active(),'844');
+  assert.equal(history.state.aowPhoneComparison,'844');
+  assert.equal(history.state.aowLaptopComparison.height,721);
+  assert.equal(load('back_forward','#phone-proof-320').active(),'844');
+  assert.equal(load('reload','#phone-proof-320').active(),'320');
+  history.state.aowPhoneComparison = '777';
+  assert.equal(load('back_forward','#phone-proof-320').active(),'320');
+});
