@@ -14,7 +14,7 @@ test('Homepage links to an interactive real proof without making the quote actio
   assert.match(proof, /class="fold-proof-switch"[^>]* hidden/);
   assert.match(proof, /data-fold-stage="before"[^>]*>\s*<dt>Before · Button starts at 674 px/);
   assert.match(proof, /data-fold-stage="after"[^>]*>\s*<dt>After · Button starts at 343 px/);
-  assert.match(proof, /href="\/contact\/#quote-web">Discuss a fix for your site/);
+  assert.match(proof, /href="\/contact\/\?project=one-page#quote-web">Discuss a fix for your site/);
   assert.doesNotMatch(proof, /mailto:/);
 });
 
@@ -119,5 +119,11 @@ test('shared proof uses a dedicated local copy control and leaves the native lin
   assert.match(portfolio, /portfolio-storefront\.js\?v=13/);
   assert.match(portfolio, /<div class="section-share" data-fold-share hidden>/);
   assert.match(portfolio, /<input id="fold-share-url" type="url" readonly data-fold-share-url>/);
-  assert.match(portfolio, /href="\/contact\/#quote-web">Discuss a fix for your site/);
+  assert.match(portfolio, /href="\/contact\/\?project=one-page#quote-web">Discuss a fix for your site/);
+});
+
+test('phone proof carries one-page scope, while the general quote link stays unscoped', () => {
+  const portfolio = readFileSync(join(__dirname, '../public/portfolio/index.html'), 'utf8');
+  assert.match(portfolio, /href="\/contact\/\?project=one-page#quote-web">Discuss a mobile fix for your site/);
+  assert.match(portfolio, /href="\/contact\/#quote-web">Get a quote for your site/);
 });
